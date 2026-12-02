@@ -187,6 +187,8 @@ Exact project names inside each demo folder are decided in M0. Demos share no co
 
 ### Planning sessions
 1. **Kick-off**, in Claude Code, using this brief. Output: `docs/ROADMAP.md`, `CLAUDE.md`, the notes template, the guide skeleton, and GitHub issues for M0 and M1.
+*Note (2026-12-02): with standalone demos ([ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md)) and the 15-minute planning cap, the two deep dives below are replaced by planning each demo when its issue is written.*
+
 2. **M3 deep dive: domain.** Model the order, inventory and payment concepts, invariants and events before writing M3 issues.
 3. **M5 deep dive: reliability.** Decide the outbox publishing approach, message format, consumer deduplication storage, and exactly how crashes and duplicates are simulated.
 4. Other milestones get their issues written at the end of the previous milestone, without a separate session.
