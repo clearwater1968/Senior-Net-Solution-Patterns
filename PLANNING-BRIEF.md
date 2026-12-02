@@ -20,13 +20,14 @@ Success means I can answer the interview questions in each pattern's notes witho
 ## 2. Scope
 
 **In scope**
-- The 20 senior patterns, demonstrated in one realistic business application plus a few small isolated exercises ("katas").
+- The 20 senior patterns, each in its own small, standalone **demo** (`demos/NN-name/`) that uses the shared OrderFlow vocabulary. See [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md).
 - Interview notes for every pattern.
 - A problem-first decision guide in the repo root.
 - Automated tests that *prove* each pattern's value.
 
 **Later (separate planning)**
 - The architect track: modular monolith, extracting a service, saga, strangler fig, and so on.
+- An optional **combined demo** showing several patterns working together (for example outbox, pub/sub and idempotent consumer in one flow), after all 20 demos exist.
 
 **Out of scope**
 - Any front end. The API is exercised with `.http` files and an OpenAPI UI (Scalar).
@@ -39,7 +40,7 @@ A pattern is done when all four of these exist and are merged:
 
 | Deliverable | What it contains |
 |---|---|
-| **Working code** | The pattern used where it naturally belongs in OrderFlow, or in a kata when isolation teaches it better. |
+| **Working code** | A standalone demo in `demos/NN-name/`: the smallest code that shows the pattern, using OrderFlow nouns. |
 | **Proof test** | A test that shows the problem *without* the pattern and the fix *with* it, or at minimum a test that fails if the pattern is removed. Examples are in section 8. |
 | **Interview notes** | `docs/patterns/NN-pattern-name.md`, using the template in section 5. |
 | **Guide entry** | One or more symptom rows in the root `PATTERN-GUIDE.md` that point to the notes and the code. |
@@ -87,7 +88,7 @@ Notes are short: about one to two screens. They are for rehearsal, not textbooks
 | Database | **PostgreSQL** in Docker | Light, cross-platform, works with Testcontainers. Optimistic concurrency uses Postgres' `xmin` system column or an explicit version column; the notes explain SQL Server's `rowversion` as well. |
 | Data access | **EF Core**, plus a lean read path (`AsNoTracking` projections, optionally Dapper) | Needed for #6, #13 and #14. |
 | Messaging | **RabbitMQ** in Docker with the official client, **hand-rolled outbox and consumer** | Hand-rolling teaches #16, #17 and #19 directly. MassTransit v9 is commercial; it is mentioned in the notes only. |
-| Mediator | **Hand-rolled** dispatcher with pipeline steps | Teaches #7 without the MediatR licence question. MediatR appears in the notes and in one comparison kata. |
+| Mediator | **Hand-rolled** dispatcher with pipeline steps | Teaches #7 without the MediatR licence question. MediatR appears in the notes only. |
 | Result type | Small in-repo `Result`/`Error` type | Teaches #8. Libraries such as ErrorOr or FluentResults are mentioned in the notes. |
 | Validation | FluentValidation, run in the dispatcher pipeline | Common in .NET business apps. |
 | Resilience | `Microsoft.Extensions.Http.Resilience` (Polly v8) | The current Microsoft-recommended package; `Microsoft.Extensions.Http.Polly` is deprecated. |
@@ -99,9 +100,9 @@ Notes are short: about one to two screens. They are for rehearsal, not textbooks
 
 **Reviewable as of M0.** Any of these can change at the kick-off. If one does, update this table.
 
-## 7. The demo domain: OrderFlow
+## 7. The shared vocabulary: OrderFlow
 
-The domain is a small order-management back end. It is realistic enough that every pattern has a natural home, and small enough to understand in an afternoon.
+OrderFlow is a made-up order-management business. It is **not an application**: each demo borrows its nouns and scenario from it, so the demos read as one story without sharing code (see [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md) and [`GLOSSARY.md`](GLOSSARY.md)). The areas below show which demo takes its scenario from where.
 
 - **Catalogue:** products and prices. Read-heavy, which gives a home to caching (#20), the read side of CQRS (#6) and Specification (#14).
 - **Ordering:** place, confirm and cancel orders. This is the core aggregate with invariants (#11), domain events (#12) and the main vertical slices (#9).
@@ -110,13 +111,13 @@ The domain is a small order-management back end. It is realistic enough that eve
 - **Payments:** calls the fake external Payment API through an adapter (#5), with resilience (#18) and idempotency keys (#17).
 - **Notifications:** consumes `OrderPlaced` integration events from RabbitMQ (#19), published through the outbox (#16) and handled idempotently (#17).
 
-The detailed domain model is decided in the **M3 deep-dive planning session**, not here.
+Each demo models only the slice of OrderFlow its pattern needs.
 
 ## 8. Proof scenarios (one per pattern)
 
 | # | Pattern | Proof idea |
 |---|---|---|
-| 1 | DI & lifetimes | A kata reproduces a captive dependency (a scoped service inside a singleton). Container scope validation catches it, and the fixed version passes. |
+| 1 | DI & lifetimes | A demo reproduces a captive dependency (a scoped service inside a singleton). Container scope validation catches it, and the fixed version passes. |
 | 2 | Options | A missing or invalid setting stops the app at startup through `ValidateOnStart`, instead of failing on the first request. |
 | 3 | Strategy | A new customer type is added by registering one class, with no change to existing code. Tests cover each strategy. |
 | 4 | Decorator | A caching or logging decorator is added around a service. Tests show the inner service is called once for repeated requests. |
@@ -137,14 +138,14 @@ The detailed domain model is decided in the **M3 deep-dive planning session**, n
 | 19 | Pub/Sub | The notification consumer reacts to `OrderPlaced` without Ordering knowing it exists. Adding a second subscriber needs no change in Ordering. |
 | 20 | Cache-aside | Repeated catalogue reads hit the database once. Updating a product invalidates the cached entry. |
 
-The "without the pattern" half of a proof can be a separate naive implementation kept in a test or kata, so production code stays clean.
+The "without the pattern" half of a proof can be a separate naive implementation kept in the demo's test project, so the demo's main code stays clean.
 
 ## 9. Milestones
 
 | Milestone | Content | Patterns | Planning needed |
 |---|---|---|---|
 | **M0 Foundation** | Solution skeleton, Docker Compose, CI workflow running build and tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md | – | **Kick-off session** (this brief is its input) |
-| **M1 Katas** | Small isolated exercises in `katas/` | 1, 2, 3, 4, 5 | No; issues follow from the roadmap |
+| **M1 First demos** | Standalone demos in `demos/` | 1, 2, 3, 4, 5 | No; issues follow from the roadmap |
 | **M2 First slice: Place order** | Feature folder, dispatcher with validation and logging steps, Result, global error handling | 6 (write side), 7, 8, 9, 10 | Light: covered by the kick-off |
 | **M3 Domain** | Order aggregate, value objects, domain events, stock concurrency | 11, 12, 15 | **Deep-dive session**: domain modelling |
 | **M4 Data access** | Repository and direct `DbContext` side by side, Specification, CQRS read side for the catalogue | 6, 13, 14 | Light |
@@ -154,6 +155,8 @@ The "without the pattern" half of a proof can be a separate naive implementation
 | **Later: Architect track** | Separate brief and plan | Architect list | Own kick-off |
 
 Milestones run in order. Each one is split into **small GitHub issues**.
+
+*Note (2026-12-02): this table was written for a single shared application. With standalone demos (ADR 0001) the grouping and order of milestones M2–M6 is being re-decided at the kick-off.*
 
 **Sizing rule (decided at the kick-off, 2026-12-02).** This is a demo app for learning, so the plan stays small:
 - **One PR per pattern**, built at the smallest size that still shows the concept.
@@ -171,16 +174,14 @@ Milestones run in order. Each one is split into **small GitHub issues**.
 /CLAUDE.md                   Conventions for Claude sessions and the GitHub Action
 /docs/ROADMAP.md             Milestones, status, links to issues
 /docs/patterns/              One interview note per pattern (01-…md to 20-…md)
-/GLOSSARY.md                 OrderFlow domain terms (created when the first term is settled)
+/GLOSSARY.md                 Project terms: demo, proof test, pattern note, OrderFlow
 /docs/adr/                   Architecture decision records (ADRs), including decisions that change this brief
 /docker-compose.yml          Postgres and RabbitMQ
-/src/                        OrderFlow application and the fake Payment API
-/katas/                      Small isolated pattern exercises
-/tests/                      Unit, integration and architecture tests
+/demos/NN-name/              One standalone demo per pattern: a class library (or Minimal API) plus its xUnit test project
 /.github/workflows/          CI and the Claude Code action
 ```
 
-Exact project names inside `src/` and `tests/` are decided in M0.
+Exact project names inside each demo folder are decided in M0. Demos share no code; small types are copied on purpose.
 
 ## 11. Way of working
 
@@ -218,7 +219,8 @@ Merging without understanding defeats the purpose. Before merging each PR:
 - Prefer clarity over cleverness: this is teaching code. Comment *why*, not *what*.
 - Don't add libraries that hide the pattern being taught; hand-roll it, and mention the library in the notes.
 - Don't add Azure, cloud services or front-end code.
-- Keep naive "without the pattern" versions in tests or katas, never in production code paths.
+- Keep naive "without the pattern" versions in the demo's test project, never in its main code.
+- Demos share no code. Don't add a shared library to remove copied types.
 - If a decision in this brief has to change, add a short ADR in `docs/adr/` and update the brief.
 
 ## 13. Open questions for the kick-off
