@@ -140,7 +140,7 @@ Each demo models only the slice of OrderFlow its pattern needs.
 | 19 | Pub/Sub | The notification consumer reacts to `OrderPlaced` without Ordering knowing it exists. Adding a second subscriber needs no change in Ordering. |
 | 20 | Cache-aside | Repeated catalogue reads hit the database once. Updating a product invalidates the cached entry. |
 
-The "without the pattern" half of a proof can be a separate naive implementation kept in the demo's test project, so the demo's main code stays clean.
+The "without the pattern" half of a proof uses a **naive version**: the same feature written the obvious way, *without* the pattern, so the test can show the problem the pattern solves. For example, `NaiveReserveStock` reads the stock, subtracts one and saves with no version check, so two parallel orders oversell. The naive version is deliberately not wrong-looking; it is what most people would write first. It lives only in the demo's test project (see section 10.1), never in the demo's main code. The term is defined in [`GLOSSARY.md`](GLOSSARY.md).
 
 ## 9. Milestones
 
@@ -181,7 +181,28 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 /.github/workflows/          CI and the Claude Code action
 ```
 
-Exact project names inside each demo folder are decided in M0. Demos share no code; small types are copied on purpose.
+Demos share no code; small types are copied on purpose.
+
+### 10.1 Inside a demo (decided at the kick-off, 2026-12-02)
+
+```
+demos/15-optimistic-concurrency/
+  README.md                         At most ~8 lines: what it shows, how to run it, links
+  OptimisticConcurrency/            Class library, or a Minimal API for HTTP-edge patterns
+  OptimisticConcurrency.Tests/      xUnit v3
+    ProofTests.cs                   The proof
+    Naive/NaiveReserveStock.cs      The naive version (only here, never in the main project)
+```
+
+- **Project names** are the pattern name in PascalCase, with no `src/` or `tests/` levels. The namespaces match the project names.
+- **Proof tests:** one `ProofTests` class with a pair of tests that read as the proof, and both pass:
+  - `Without_<pattern>_<bad outcome>` runs the naive version and asserts the problem happens, for example `Without_version_check_two_parallel_reservations_oversell`.
+  - `With_<pattern>_<good outcome>` runs the demo's code and asserts the fix, for example `With_version_check_second_reservation_gets_conflict`.
+  - Where a naive version makes no sense (for example the #9 architecture test), there is a single test that would fail if the pattern were removed.
+- **Naive version:** in the test project's `Naive/` folder, with type names starting with `Naive`.
+- **Other tests:** only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
+- **`// PATTERN:` comments** mark the one to three lines where the pattern actually happens, and say *why*. Searching the repo for `PATTERN:` lists them all.
+- **README:** one line on what the demo shows, the run command (`dotnet test demos/15-optimistic-concurrency`), and links to the pattern note, the guide row and the proof test. No explanation; the note does that.
 
 ## 11. Way of working
 
@@ -221,7 +242,8 @@ Merging without understanding defeats the purpose. Before merging each PR:
 - Prefer clarity over cleverness: this is teaching code. Comment *why*, not *what*.
 - Don't add libraries that hide the pattern being taught; hand-roll it, and mention the library in the notes.
 - Don't add Azure, cloud services or front-end code.
-- Keep naive "without the pattern" versions in the demo's test project, never in its main code.
+- Keep the naive version in the demo's test project (`Naive/` folder, `Naive…` type names), never in its main code.
+- Follow the demo layout in section 10.1: `ProofTests` with a Without_/With_ pair, `// PATTERN:` comments on the key lines, and a README of at most ~8 lines.
 - Demos share no code. Don't add a shared library to remove copied types.
 - If a decision in this brief has to change, add a short ADR in `docs/adr/` and update the brief.
 

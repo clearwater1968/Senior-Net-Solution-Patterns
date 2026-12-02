@@ -12,6 +12,10 @@ _Avoid_: Kata, exercise, sample, OrderFlow app
 The test inside a demo that shows the problem without the pattern and the fix with it, or at least fails if the pattern is removed.
 _Avoid_: Demo test, example test
 
+**Naive version**:
+The same feature as the demo, written the obvious way without the pattern, so its proof test can show the problem the pattern solves (for example `NaiveReserveStock`, which oversells). It lives only in the demo's test project, in a `Naive/` folder, and its type names start with `Naive`.
+_Avoid_: Bad version, before version, anti-pattern, without-pattern code
+
 **Pattern note**:
 The short interview-rehearsal document for one pattern (`docs/patterns/NN-name.md`).
 _Avoid_: Write-up, article
