@@ -95,7 +95,7 @@ Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about
 | Validation | FluentValidation, run in the dispatcher pipeline | Common in .NET business apps. |
 | Resilience | `Microsoft.Extensions.Http.Resilience` (Polly v8) | The current Microsoft-recommended package; `Microsoft.Extensions.Http.Polly` is deprecated. |
 | Caching | `HybridCache`, in-memory only (no Redis) | Keeps the setup local and simple while still teaching #20. Redis can be added later. |
-| Local run | **Docker Compose** for Postgres and RabbitMQ | Simplest option. Revisit .NET Aspire when the architect track starts. |
+| Local run | **Testcontainers only**: no Docker Compose, no Aspire | Decided at the kick-off (2026-12-02, [ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md)). Demos run through their proof tests, and each container demo starts its own Postgres or RabbitMQ. Prerequisite: Docker Desktop with Linux containers. Aspire belongs to the architect track. |
 | Tests | **xUnit**, **Testcontainers**, ASP.NET Core `WebApplicationFactory` | Real infrastructure in integration tests, both locally and in CI. |
 | Fake external services | A small fake Payment API inside the solution, with switchable fault injection (delays, 500s, timeouts) | Needed to prove #5 and #18. |
 | Language of docs | English | |
@@ -146,7 +146,7 @@ The "without the pattern" half of a proof uses a **naive version**: the same fea
 
 | Milestone | Content (recommended build order) | Infrastructure | Planning needed |
 |---|---|---|---|
-| **M0 Foundation** | Repo skeleton, CI workflow running build and all proof tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md. Local-run setup per the kick-off decision on Compose, Aspire or Testcontainers only | – | **Kick-off session** (this brief is its input) |
+| **M0 Foundation** | Repo skeleton, CI workflow running build and all proof tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md. README lists the prerequisites (.NET 11 SDK, Docker Desktop with Linux containers); CI runs on `ubuntu-24.04` | – | **Kick-off session** (this brief is its input) |
 | **M1 Composition & configuration** | #1 DI & lifetimes → #2 Options → #3 Strategy → #4 Decorator → #5 Adapter | None | Kick-off writes the issues |
 | **M2 Request flow & structure** | #10 Global error handling → #8 Result → #7 Mediator + pipeline → #9 Vertical slices | None (Minimal API, `WebApplicationFactory`) | Each demo planned when its issue is written (≤ 15 min) |
 | **M3 Domain & data** | #11 Aggregate & value objects → #12 Domain events → #14 Specification → #13 Repository vs DbContext → #6 CQRS → #15 Optimistic concurrency | None at first, then Postgres via Testcontainers | Same |
@@ -176,7 +176,6 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 /docs/patterns/              One interview note per pattern (01-…md to 20-…md)
 /GLOSSARY.md                 Project terms: demo, proof test, pattern note, OrderFlow
 /docs/adr/                   Architecture decision records (ADRs), including decisions that change this brief
-/docker-compose.yml          Postgres and RabbitMQ
 /demos/NN-name/              One standalone demo per pattern: a class library (or Minimal API) plus its xUnit test project
 /.github/workflows/          CI and the Claude Code action
 ```
@@ -249,7 +248,7 @@ Merging without understanding defeats the purpose. Before merging each PR:
 
 ## 13. Open questions for the kick-off
 
-1. Docker Compose now and Aspire later, or Aspire from the start?
+1. ~~Docker Compose now and Aspire later, or Aspire from the start?~~ Decided 2026-12-02: **Testcontainers only**, no Compose and no Aspire ([ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md)).
 2. Should the outbox crash proof use process-level simulation (stop the publisher) or an in-test fault hook?
 3. How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?
 4. Should the junior-level patterns get short notes too, or only a mention in the guide?
