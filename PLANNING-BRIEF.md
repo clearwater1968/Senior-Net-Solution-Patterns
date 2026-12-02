@@ -224,6 +224,13 @@ Every run of the Action starts with no memory, so each issue must be **self-cont
 - Which docs to update: the pattern notes and the guide rows.
 - Links to this brief, the roadmap and any relevant ADR in `docs/adr/`.
 
+**How the Action is set up (decided at the kick-off, 2026-12-02).**
+- It authenticates with a **subscription token** (`CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`), not an API key. The ceiling is **$0 on top of the Claude plan**: paid usage credits stay off, so a run that hits a limit stops. GitHub Actions minutes stay inside the free allowance.
+- Only the **`@claude` mention workflow** is installed. There is no automatic PR review, because my own review is the learning step.
+- A run starts only from an **`@claude` comment by the owner** on an issue or PR. The workflow has no `issues:` events, checks `author_association == 'OWNER'`, and skips any issue with a `wayfinder:` label.
+- Per-run limits: `timeout-minutes: 30`, `--max-turns 40`, `--model claude-sonnet-5-5`, and one run at a time (`concurrency`).
+- The token expires after one year. `docs/ROADMAP.md` carries the rotation date.
+
 ### Pull requests
 - One issue per PR. Keep PRs small enough to review in one sitting.
 - CI (build plus all tests, including Testcontainers integration tests) must pass.
@@ -253,7 +260,7 @@ Merging without understanding defeats the purpose. Before merging each PR:
 
 1. ~~Docker Compose now and Aspire later, or Aspire from the start?~~ Decided 2026-12-02: **Testcontainers only**, no Compose and no Aspire ([ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md)).
 2. Should the outbox crash proof use process-level simulation (stop the publisher) or an in-test fault hook?
-3. How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?
+3. ~~How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?~~ Decided 2026-12-02: a **subscription token**, $0 extra, owner-only `@claude` comments. See "How the Action is set up" in section 11.
 4. ~~Should the junior-level patterns get short notes too, or only a mention in the guide?~~ Decided 2026-12-02: one combined **prerequisites note** (`docs/patterns/00-prerequisites.md`, all seven, no demos), written in M0, plus one line in the guide. See section 5.
 5. ~~Any personal time budget per milestone to keep issues sized right?~~ Decided 2026-12-02: about **3 hours per week**.
 
@@ -262,4 +269,4 @@ Merging without understanding defeats the purpose. Before merging each PR:
 1. Create an empty GitHub repository and clone it.
 2. Add `PLANNING-BRIEF.md` (this file) and `dotnet-senior-patterns.md` to the root and commit them.
 3. Open Claude Code in the repository and start the kick-off: *"Read PLANNING-BRIEF.md and dotnet-senior-patterns.md. Run the kick-off planning: resolve the open questions with me, then create docs/ROADMAP.md, CLAUDE.md, the notes template, the PATTERN-GUIDE.md skeleton, and GitHub issues for M0 and M1. No application code yet."*
-4. After M0 is merged, run `/install-github-app` in Claude Code to set up the GitHub Action, then assign issues with `@claude`.
+4. After M0 is merged, run `/install-github-app` in Claude Code to set up the GitHub Action, choose the subscription token and only the `@claude` mention workflow, then start work by commenting `@claude` on an issue.
