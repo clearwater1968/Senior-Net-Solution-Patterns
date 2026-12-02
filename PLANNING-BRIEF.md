@@ -1,0 +1,231 @@
+# Planning Brief: .NET Senior Patterns Learning Repository
+
+*Written 2026-12-02 · Status: agreed direction, ready for the kick-off planning session*
+
+This brief records the decisions made before any code was written. Any person or Claude session working in this repo, including the GitHub Action, should read this file first. If something here conflicts with a later document (roadmap, CLAUDE.md, an issue), the later document wins, but it should say so and update this brief.
+
+Companion file: [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md) is the list of the 20 senior patterns, plus the junior and architect lists, with descriptions and learning links. Pattern numbers (#1–#20) in this brief refer to that file.
+
+---
+
+## 1. Purpose
+
+This is a **personal learning project**. It has two goals:
+
+1. **Interview readiness.** In a senior .NET interview, I can explain each pattern: what it is, which problem it solves, how it looks in .NET, its trade-offs and when *not* to use it. I can back this up with something I have actually built.
+2. **A reminder for real work.** When I meet a problem in a real project, I can open one document in the repo root, find my symptom and see which pattern fits, with links to my own working example.
+
+Success means I can answer the interview questions in each pattern's notes without looking, and the root guide sends me to the right pattern for a real problem within a minute.
+
+## 2. Scope
+
+**In scope**
+- The 20 senior patterns, demonstrated in one realistic business application plus a few small isolated exercises ("katas").
+- Interview notes for every pattern.
+- A problem-first decision guide in the repo root.
+- Automated tests that *prove* each pattern's value.
+
+**Later (separate planning)**
+- The architect track: modular monolith, extracting a service, saga, strangler fig, and so on.
+
+**Out of scope**
+- Any front end. The API is exercised with `.http` files and an OpenAPI UI (Scalar).
+- Azure or any other cloud service. Everything runs locally and in GitHub Actions CI.
+- Production concerns that teach no pattern: authentication, deployment pipelines beyond CI, UI polish.
+
+## 3. What "done" means for each pattern
+
+A pattern is done when all four of these exist and are merged:
+
+| Deliverable | What it contains |
+|---|---|
+| **Working code** | The pattern used where it naturally belongs in OrderFlow, or in a kata when isolation teaches it better. |
+| **Proof test** | A test that shows the problem *without* the pattern and the fix *with* it, or at minimum a test that fails if the pattern is removed. Examples are in section 8. |
+| **Interview notes** | `docs/patterns/NN-pattern-name.md`, using the template in section 5. |
+| **Guide entry** | One or more symptom rows in the root `PATTERN-GUIDE.md` that point to the notes and the code. |
+
+## 4. The root decision guide (`PATTERN-GUIDE.md`)
+
+- It lives in the **repository root** and is linked at the top of the README.
+- It is **organised by problem or symptom, not by pattern name**. Example rows:
+
+| I notice that… | Consider | Main trade-off | Details |
+|---|---|---|---|
+| Two users overwrote each other's changes | Optimistic concurrency (#15) | Callers must handle 409 and retry | notes · code · proof |
+| We saved the order but the event was never published | Transactional outbox (#16) | Extra table, background publisher, at-least-once delivery | notes · code · proof |
+| The same message was processed twice | Idempotent consumer (#17) | Must store processed message IDs | notes · code · proof |
+| An `if`/`switch` on customer type keeps growing | Strategy (#3) | More types to navigate | notes · code · proof |
+| A flaky external API takes our service down | Retry + circuit breaker + timeout (#18) | Retries can duplicate non-idempotent calls | notes · code · proof |
+
+- Symptoms are grouped into sections such as *Configuration & wiring*, *Request flow & errors*, *Business rules & data*, *Integration & reliability* and *Performance*.
+- One pattern may appear under several symptoms, and one symptom may list alternatives.
+- The guide also includes a short **"When NOT to"** section listing common over-engineering traps: generic repositories, CQRS everywhere, microservices too early, a mediator in a tiny app.
+- The guide is built **incrementally**. Every pattern PR adds its own rows. Milestone 7 polishes it.
+
+## 5. Interview notes template (`docs/patterns/NN-name.md`)
+
+Each note has these sections, in this order:
+
+1. **In one sentence.** The elevator answer.
+2. **The problem.** A concrete business scenario, ideally taken from OrderFlow.
+3. **How it looks in .NET.** The key types and APIs, and where the code lives in this repo.
+4. **Trade-offs.** What it costs: complexity, performance, operations.
+5. **When NOT to use it.**
+6. **Junior vs senior vs architect view.** One line each, showing how the understanding deepens.
+7. **Interview questions.** Three to five likely questions, each with a short model answer.
+8. **Proof in this repo.** The test name and what it demonstrates.
+9. **Learn more.** Links copied from `dotnet-senior-patterns.md`, plus any found during the work.
+
+Notes are short: about one to two screens. They are for rehearsal, not textbooks.
+
+## 6. Technical decisions
+
+| Area | Decision | Reason |
+|---|---|---|
+| Runtime | **.NET 10** (LTS) | Current long-term support release. |
+| API style | ASP.NET Core **Minimal APIs**, feature folders (vertical slices) | Matches pattern #9 and keeps endpoints next to their handlers. |
+| Database | **PostgreSQL** in Docker | Light, cross-platform, works with Testcontainers. Optimistic concurrency uses Postgres' `xmin` system column or an explicit version column; the notes explain SQL Server's `rowversion` as well. |
+| Data access | **EF Core**, plus a lean read path (`AsNoTracking` projections, optionally Dapper) | Needed for #6, #13 and #14. |
+| Messaging | **RabbitMQ** in Docker with the official client, **hand-rolled outbox and consumer** | Hand-rolling teaches #16, #17 and #19 directly. MassTransit v9 is commercial; it is mentioned in the notes only. |
+| Mediator | **Hand-rolled** dispatcher with pipeline steps | Teaches #7 without the MediatR licence question. MediatR appears in the notes and in one comparison kata. |
+| Result type | Small in-repo `Result`/`Error` type | Teaches #8. Libraries such as ErrorOr or FluentResults are mentioned in the notes. |
+| Validation | FluentValidation, run in the dispatcher pipeline | Common in .NET business apps. |
+| Resilience | `Microsoft.Extensions.Http.Resilience` (Polly v8) | The current Microsoft-recommended package; `Microsoft.Extensions.Http.Polly` is deprecated. |
+| Caching | `HybridCache`, in-memory only (no Redis) | Keeps the setup local and simple while still teaching #20. Redis can be added later. |
+| Local run | **Docker Compose** for Postgres and RabbitMQ | Simplest option. Revisit .NET Aspire when the architect track starts. |
+| Tests | **xUnit**, **Testcontainers**, ASP.NET Core `WebApplicationFactory` | Real infrastructure in integration tests, both locally and in CI. |
+| Fake external services | A small fake Payment API inside the solution, with switchable fault injection (delays, 500s, timeouts) | Needed to prove #5 and #18. |
+| Language of docs | English | |
+
+**Reviewable as of M0.** Any of these can change at the kick-off. If one does, update this table.
+
+## 7. The demo domain: OrderFlow
+
+The domain is a small order-management back end. It is realistic enough that every pattern has a natural home, and small enough to understand in an afternoon.
+
+- **Catalogue:** products and prices. Read-heavy, which gives a home to caching (#20), the read side of CQRS (#6) and Specification (#14).
+- **Ordering:** place, confirm and cancel orders. This is the core aggregate with invariants (#11), domain events (#12) and the main vertical slices (#9).
+- **Inventory:** stock levels reserved by orders. Concurrent updates give a home to optimistic concurrency (#15).
+- **Pricing & shipping rules:** rules that vary by customer type, country or weight. A home for Strategy (#3).
+- **Payments:** calls the fake external Payment API through an adapter (#5), with resilience (#18) and idempotency keys (#17).
+- **Notifications:** consumes `OrderPlaced` integration events from RabbitMQ (#19), published through the outbox (#16) and handled idempotently (#17).
+
+The detailed domain model is decided in the **M3 deep-dive planning session**, not here.
+
+## 8. Proof scenarios (one per pattern)
+
+| # | Pattern | Proof idea |
+|---|---|---|
+| 1 | DI & lifetimes | A kata reproduces a captive dependency (a scoped service inside a singleton). Container scope validation catches it, and the fixed version passes. |
+| 2 | Options | A missing or invalid setting stops the app at startup through `ValidateOnStart`, instead of failing on the first request. |
+| 3 | Strategy | A new customer type is added by registering one class, with no change to existing code. Tests cover each strategy. |
+| 4 | Decorator | A caching or logging decorator is added around a service. Tests show the inner service is called once for repeated requests. |
+| 5 | Adapter | Swapping the fake payment provider for a second fake needs no change in business code. |
+| 6 | CQRS | Write and read models are tested separately. The read query returns a projection without loading the aggregate. |
+| 7 | Mediator + pipeline | One validation step and one logging step apply to every handler, proven by tests with no per-handler code. |
+| 8 | Result | An expected business failure returns a typed error mapped to `ProblemDetails` with the correct status code, without an exception being thrown. |
+| 9 | Vertical slices | An architecture test (for example NetArchTest) checks that feature folders don't reference each other's internals. |
+| 10 | Global error handling | An unhandled exception anywhere returns a consistent `ProblemDetails` response with a correlation ID. |
+| 11 | Aggregate & value objects | Invalid state, such as a negative quantity or modifying a confirmed order, cannot be created. Domain unit tests need no database. |
+| 12 | Domain events | Placing an order raises `OrderPlaced`, and its handler runs as part of the same unit of work. |
+| 13 | Repository vs DbContext | The same feature is implemented both ways, with a short comparison in the notes. |
+| 14 | Specification | One specification is reused by two queries and tested in isolation. |
+| 15 | Optimistic concurrency | Two parallel stock reservations for the last item: without the version check both succeed (overselling); with it, one gets a conflict. |
+| 16 | Outbox | A simulated crash after saving but before publishing: the naive version loses the event, the outbox version delivers it after restart. |
+| 17 | Idempotency | The same message is delivered twice. The naive consumer creates two notifications, the idempotent one creates one. Also: the same POST with the same `Idempotency-Key` charges payment once. |
+| 18 | Resilience | Fault injection makes the payment API fail transiently. Without resilience the order fails; with it, the order succeeds. Under sustained failure the circuit opens and the app fails fast. |
+| 19 | Pub/Sub | The notification consumer reacts to `OrderPlaced` without Ordering knowing it exists. Adding a second subscriber needs no change in Ordering. |
+| 20 | Cache-aside | Repeated catalogue reads hit the database once. Updating a product invalidates the cached entry. |
+
+The "without the pattern" half of a proof can be a separate naive implementation kept in a test or kata, so production code stays clean.
+
+## 9. Milestones
+
+| Milestone | Content | Patterns | Planning needed |
+|---|---|---|---|
+| **M0 Foundation** | Solution skeleton, Docker Compose, CI workflow running build and tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md | – | **Kick-off session** (this brief is its input) |
+| **M1 Katas** | Small isolated exercises in `katas/` | 1, 2, 3, 4, 5 | No; issues follow from the roadmap |
+| **M2 First slice: Place order** | Feature folder, dispatcher with validation and logging steps, Result, global error handling | 6 (write side), 7, 8, 9, 10 | Light: covered by the kick-off |
+| **M3 Domain** | Order aggregate, value objects, domain events, stock concurrency | 11, 12, 15 | **Deep-dive session**: domain modelling |
+| **M4 Data access** | Repository and direct `DbContext` side by side, Specification, CQRS read side for the catalogue | 6, 13, 14 | Light |
+| **M5 Messaging** | Outbox, RabbitMQ publish and subscribe, idempotent consumer, crash and duplicate proofs | 16, 17, 19 | **Deep-dive session**: reliability and failure scenarios |
+| **M6 External calls & caching** | Fake payment API with fault injection, resilience pipeline, idempotency key on payment, HybridCache on the catalogue | 5 (in context), 17, 18, 20 | Light |
+| **M7 Interview pack** | Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md` (one page, all 20), consolidate the question bank | All | No |
+| **Later: Architect track** | Separate brief and plan | Architect list | Own kick-off |
+
+Milestones run in order. Each one is split into **small GitHub issues**, typically three to six per milestone.
+
+## 10. Proposed repository layout
+
+```
+/README.md                   What this is, how to run it, links to the guide
+/PATTERN-GUIDE.md            Problem-first decision guide (root, easy to find)
+/PLANNING-BRIEF.md           This document
+/dotnet-senior-patterns.md   Pattern list with learning links
+/CLAUDE.md                   Conventions for Claude sessions and the GitHub Action
+/docs/ROADMAP.md             Milestones, status, links to issues
+/docs/patterns/              One interview note per pattern (01-…md to 20-…md)
+/GLOSSARY.md                 OrderFlow domain terms (created when the first term is settled)
+/docs/adr/                   Architecture decision records (ADRs), including decisions that change this brief
+/docker-compose.yml          Postgres and RabbitMQ
+/src/                        OrderFlow application and the fake Payment API
+/katas/                      Small isolated pattern exercises
+/tests/                      Unit, integration and architecture tests
+/.github/workflows/          CI and the Claude Code action
+```
+
+Exact project names inside `src/` and `tests/` are decided in M0.
+
+## 11. Way of working
+
+### Planning sessions
+1. **Kick-off**, in Claude Code, using this brief. Output: `docs/ROADMAP.md`, `CLAUDE.md`, the notes template, the guide skeleton, and GitHub issues for M0 and M1.
+2. **M3 deep dive: domain.** Model the order, inventory and payment concepts, invariants and events before writing M3 issues.
+3. **M5 deep dive: reliability.** Decide the outbox publishing approach, message format, consumer deduplication storage, and exactly how crashes and duplicates are simulated.
+4. Other milestones get their issues written at the end of the previous milestone, without a separate session.
+
+### Issues (for the GitHub Action)
+Every run of the Action starts with no memory, so each issue must be **self-contained**:
+- Goal, and which pattern numbers it covers.
+- Scope: what is in and what is explicitly out.
+- Acceptance criteria, including the proof test that must pass.
+- Which docs to update: the pattern notes and the guide rows.
+- Links to this brief, the roadmap and any relevant ADR in `docs/adr/`.
+
+### Pull requests
+- One issue per PR. Keep PRs small enough to review in one sitting.
+- CI (build plus all tests, including Testcontainers integration tests) must pass.
+- The PR description explains **the decisions and trade-offs made**, not just what changed. This is learning material.
+- The PR updates the pattern notes and the `PATTERN-GUIDE.md` rows for its pattern.
+
+### My review is the learning step
+Merging without understanding defeats the purpose. Before merging each PR:
+- I read the code and the notes.
+- I ask questions as review comments, and Claude answers or adjusts.
+- I can explain the pattern in my own words using the notes' interview questions.
+
+## 12. Conventions to carry into CLAUDE.md
+
+- Read `PLANNING-BRIEF.md`, `docs/ROADMAP.md` and the issue before starting.
+- Stay within the issue's scope. Raise anything else as a suggested follow-up issue in the PR description.
+- Every pattern PR delivers code, a proof test, interview notes and guide rows (section 3).
+- Prefer clarity over cleverness: this is teaching code. Comment *why*, not *what*.
+- Don't add libraries that hide the pattern being taught; hand-roll it, and mention the library in the notes.
+- Don't add Azure, cloud services or front-end code.
+- Keep naive "without the pattern" versions in tests or katas, never in production code paths.
+- If a decision in this brief has to change, add a short ADR in `docs/adr/` and update the brief.
+
+## 13. Open questions for the kick-off
+
+1. Docker Compose now and Aspire later, or Aspire from the start?
+2. Should the outbox crash proof use process-level simulation (stop the publisher) or an in-test fault hook?
+3. How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?
+4. Should the junior-level patterns get short notes too, or only a mention in the guide?
+5. ~~Any personal time budget per milestone to keep issues sized right?~~ Decided 2026-12-02: about **3 hours per week**.
+
+## 14. Getting started
+
+1. Create an empty GitHub repository and clone it.
+2. Add `PLANNING-BRIEF.md` (this file) and `dotnet-senior-patterns.md` to the root and commit them.
+3. Open Claude Code in the repository and start the kick-off: *"Read PLANNING-BRIEF.md and dotnet-senior-patterns.md. Run the kick-off planning: resolve the open questions with me, then create docs/ROADMAP.md, CLAUDE.md, the notes template, the PATTERN-GUIDE.md skeleton, and GitHub issues for M0 and M1. No application code yet."*
+4. After M0 is merged, run `/install-github-app` in Claude Code to set up the GitHub Action, then assign issues with `@claude`.
