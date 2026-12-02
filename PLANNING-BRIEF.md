@@ -149,7 +149,7 @@ The "without the pattern" half of a proof uses a **naive version**: the same fea
 
 | Milestone | Content (recommended build order) | Infrastructure | Planning needed |
 |---|---|---|---|
-| **M0 Foundation** | Repo skeleton, CI workflow running build and all proof tests, README, empty `PATTERN-GUIDE.md`, notes template, `docs/patterns/00-prerequisites.md` (the seven junior patterns), CLAUDE.md. README lists the prerequisites (.NET 11 SDK, Docker Desktop with Linux containers); CI runs on `ubuntu-24.04` | – | **Kick-off session** (this brief is its input) |
+| **M0 Foundation** | Three issues, built in local Claude Code sessions (the Action is not installed yet): (1) **build skeleton, CI and README** (`global.json`, `Directory.Build.props`, `Directory.Packages.props`, empty `SeniorNetPatterns.slnx`, `ci.yml`, README); (2) **prerequisites note** (`docs/patterns/00-prerequisites.md`, can run in parallel); (3) **install the @claude Action**, after (1), plus `docs/WORKING-WITH-CLAUDE.md` and the token rotation date. See section 10.2. `CLAUDE.md`, `docs/ROADMAP.md`, the notes template and the empty `PATTERN-GUIDE.md` are written by the kick-off hand-off session, not M0 | – | **Kick-off session** (this brief is its input) |
 | **M1 Composition & configuration** | #1 DI & lifetimes → #2 Options → #3 Strategy → #4 Decorator → #5 Adapter | None | Kick-off writes the issues |
 | **M2 Request flow & structure** | #10 Global error handling → #8 Result → #7 Mediator + pipeline → #9 Vertical slices | None (Minimal API, `WebApplicationFactory`) | Each demo planned when its issue is written (≤ 15 min) |
 | **M3 Domain & data** | #11 Aggregate & value objects → #12 Domain events → #14 Specification → #13 Repository vs DbContext → #6 CQRS → #15 Optimistic concurrency | None at first, then Postgres via Testcontainers | Same |
@@ -171,6 +171,11 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 
 ```
 /README.md                   What this is, how to run it, links to the guide
+/SeniorNetPatterns.slnx      The one solution; each demo adds its projects under a /demos/NN-name/ solution folder
+/global.json                 .NET SDK pin and the Microsoft Testing Platform runner
+/Directory.Build.props       Shared build settings (net11.0, nullable, warnings as errors)
+/Directory.Packages.props    Central Package Management: every package version in one place
+/docs/WORKING-WITH-CLAUDE.md How to work with the @claude Action in this repo
 /PATTERN-GUIDE.md            Problem-first decision guide (root, easy to find)
 /PLANNING-BRIEF.md           This document
 /dotnet-senior-patterns.md   Pattern list with learning links
@@ -204,12 +209,22 @@ demos/15-optimistic-concurrency/
 - **Naive version:** in the test project's `Naive/` folder, with type names starting with `Naive`.
 - **Other tests:** only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
 - **`// PATTERN:` comments** mark the one to three lines where the pattern actually happens, and say *why*. Searching the repo for `PATTERN:` lists them all.
-- **README:** one line on what the demo shows, the run command (`dotnet test demos/15-optimistic-concurrency`), and links to the pattern note, the guide row and the proof test. No explanation; the note does that.
+- **README:** one line on what the demo shows, the run command (`dotnet test --project demos/15-optimistic-concurrency/OptimisticConcurrency.Tests`; the Testing Platform needs `--project`), and links to the pattern note, the guide row and the proof test. No explanation; the note does that.
+
+### 10.2 Build and CI (decided at the kick-off, 2026-12-02)
+
+- `global.json` pins SDK `11.0.100` with `rollForward: latestFeature` and sets `"test": { "runner": "Microsoft.Testing.Platform" }` for xunit.v3.
+- `Directory.Build.props`: `net11.0`, nullable, implicit usings, `TreatWarningsAsErrors`.
+- `Directory.Packages.props` (Central Package Management) starts with `xunit.v3` 4.x only. Every other package is added by the first demo that needs it.
+- Each demo PR adds its two projects to `SeniorNetPatterns.slnx` with `dotnet sln add --solution-folder`.
+- `.github/workflows/ci.yml` runs on pull requests and pushes to `main`, on `ubuntu-24.04`. It uses `actions/setup-dotnet` with `global-json-file`, runs `dotnet build -c Release`, then `dotnet test --solution SeniorNetPatterns.slnx -c Release --no-build`. The test step is skipped while no `*.Tests.csproj` exists, because `dotnet test` crashes on a solution with no test projects. No coverage and no caching. The owner makes CI a required check on `main`.
+- The Action's install PR from `/install-github-app` is edited **before it is merged** to add the section 11 guards, so they are live from the first run. Acceptance includes: an `@claude` comment on a `wayfinder:` issue starts no run.
+- The README has one paragraph on what the repo is, links (guide first, then the roadmap, this brief, the prerequisites note and `docs/WORKING-WITH-CLAUDE.md`), the prerequisites, how to run everything and one demo, and a 20-row demo table with a status column.
 
 ## 11. Way of working
 
 ### Planning sessions
-1. **Kick-off**, in Claude Code, using this brief. Output: `docs/ROADMAP.md`, `CLAUDE.md`, the notes template, the guide skeleton, and GitHub issues for M0 and M1.
+1. **Kick-off**, in Claude Code, using this brief. Output: `docs/ROADMAP.md`, `CLAUDE.md`, the notes template and the guide skeleton, committed straight to `main`, and GitHub issues for M0 and M1.
 *Note (2026-12-02): with standalone demos ([ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md)) and the 15-minute planning cap, the two deep dives below are replaced by planning each demo when its issue is written.*
 
 2. ~~**Domain deep dive.**~~ *(superseded)* Model the order, inventory and payment concepts, invariants and events before writing M3 issues.
@@ -255,6 +270,12 @@ Merging without understanding defeats the purpose. Before merging each PR:
 - Follow the demo layout in section 10.1: `ProofTests` with a Without_/With_ pair, `// PATTERN:` comments on the key lines, and a README of at most ~8 lines.
 - Demos share no code. Don't add a shared library to remove copied types.
 - If a decision in this brief has to change, add a short ADR in `docs/adr/` and update the brief.
+- The root build files (`global.json`, `Directory.Build.props`, `Directory.Packages.props`) are the one thing demos share. They hold settings, never code.
+- Never work on an issue with a `wayfinder:` label. If asked, reply once and stop.
+- Don't edit `.github/workflows/`, `PLANNING-BRIEF.md`, `docs/adr/` or `global.json`, and don't change package versions, unless the issue says so.
+- Run `dotnet build` and the demo's `dotnet test --project …` before pushing.
+- Finish with a branch and a PR (or the Create-PR link). Never merge.
+- When the issue is unclear, ask in a comment instead of guessing.
 
 ## 13. Open questions for the kick-off
 
