@@ -82,7 +82,7 @@ Notes are short: about one to two screens. They are for rehearsal, not textbooks
 
 | Area | Decision | Reason |
 |---|---|---|
-| Runtime | **.NET 10** (LTS) | Current long-term support release. |
+| Runtime | **.NET 11**, pinned with `global.json` | Decided at the kick-off (2026-12-02), replacing .NET 10 LTS: the newest release, already installed. The notes point out where .NET 10 LTS differs. |
 | API style | ASP.NET Core **Minimal APIs**, feature folders (vertical slices) | Matches pattern #9 and keeps endpoints next to their handlers. |
 | Database | **PostgreSQL** in Docker | Light, cross-platform, works with Testcontainers. Optimistic concurrency uses Postgres' `xmin` system column or an explicit version column; the notes explain SQL Server's `rowversion` as well. |
 | Data access | **EF Core**, plus a lean read path (`AsNoTracking` projections, optionally Dapper) | Needed for #6, #13 and #14. |
@@ -153,7 +153,12 @@ The "without the pattern" half of a proof can be a separate naive implementation
 | **M7 Interview pack** | Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md` (one page, all 20), consolidate the question bank | All | No |
 | **Later: Architect track** | Separate brief and plan | Architect list | Own kick-off |
 
-Milestones run in order. Each one is split into **small GitHub issues**, typically three to six per milestone.
+Milestones run in order. Each one is split into **small GitHub issues**.
+
+**Sizing rule (decided at the kick-off, 2026-12-02).** This is a demo app for learning, so the plan stays small:
+- **One PR per pattern**, built at the smallest size that still shows the concept.
+- Understanding one pattern from its PR should take about **30 minutes**.
+- Infrastructure work (M0) is kept to as few PRs as possible.
 
 ## 10. Proposed repository layout
 
