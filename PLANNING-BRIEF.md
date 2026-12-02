@@ -123,8 +123,8 @@ Each demo models only the slice of OrderFlow its pattern needs.
 | 2 | Options | A missing or invalid setting stops the app at startup through `ValidateOnStart`, instead of failing on the first request. |
 | 3 | Strategy | A new customer type is added by registering one class, with no change to existing code. Tests cover each strategy. |
 | 4 | Decorator | A caching or logging decorator is added around a service. Tests show the inner service is called once for repeated requests. |
-| 5 | Adapter | Swapping the fake payment provider for a second fake needs no change in business code. |
-| 6 | CQRS | Write and read models are tested separately. The read query returns a projection without loading the aggregate. |
+| 5 | Adapter | Business code calls `IPaymentGateway`. Two in-process fake providers (`AcmePay`, `ZetaPay`) each sit behind their own adapter. Swapping them is a one-line DI change with no change to business code. The naive version calls `AcmePay`'s types directly. |
+| 6 | CQRS | Both halves in one demo, against Postgres. The command `ChangeProductPrice` goes through a tracked entity and `SaveChanges`. The query `GetCatalogue` is an `AsNoTracking` projection into a DTO: one `SELECT` of only the projected columns, with nothing in the change tracker. The naive version reads through the tracked entity and maps it afterwards. |
 | 7 | Mediator + pipeline | One validation step and one logging step apply to every handler, proven by tests with no per-handler code. |
 | 8 | Result | An expected business failure returns a typed error mapped to `ProblemDetails` with the correct status code, without an exception being thrown. |
 | 9 | Vertical slices | An architecture test (for example NetArchTest) checks that feature folders don't reference each other's internals. |
@@ -135,7 +135,7 @@ Each demo models only the slice of OrderFlow its pattern needs.
 | 14 | Specification | One specification is reused by two queries and tested in isolation. |
 | 15 | Optimistic concurrency | Two parallel stock reservations for the last item: without the version check both succeed (overselling); with it, one gets a conflict. |
 | 16 | Outbox | A simulated crash after saving but before publishing: the naive version loses the event, the outbox version delivers it after restart. |
-| 17 | Idempotency | The same message is delivered twice. The naive consumer creates two notifications, the idempotent one creates one. Also: the same POST with the same `Idempotency-Key` charges payment once. |
+| 17 | Idempotency | **Both scenarios, as two proof pairs in one demo** (a Minimal API plus Postgres). (1) `OrderPlacedHandler` is called twice with the same message ID: the naive consumer creates two notifications, and the idempotent one stores processed IDs and creates one. No RabbitMQ is needed; the duplicate delivery is simulated. (2) `POST /payments` is sent twice with the same `Idempotency-Key`: the payment is charged once. This demo is a deliberate exception to the 30-minute budget and to the single proof pair. |
 | 18 | Resilience | Fault injection makes the payment API fail transiently. Without resilience the order fails; with it, the order succeeds. Under sustained failure the circuit opens and the app fails fast. |
 | 19 | Pub/Sub | The notification consumer reacts to `OrderPlaced` without Ordering knowing it exists. Adding a second subscriber needs no change in Ordering. |
 | 20 | Cache-aside | Repeated catalogue reads hit the database once. Updating a product invalidates the cached entry. |
