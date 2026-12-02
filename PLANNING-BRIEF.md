@@ -61,7 +61,7 @@ A pattern is done when all four of these exist and are merged:
 - Symptoms are grouped into sections such as *Configuration & wiring*, *Request flow & errors*, *Business rules & data*, *Integration & reliability* and *Performance*.
 - One pattern may appear under several symptoms, and one symptom may list alternatives.
 - The guide also includes a short **"When NOT to"** section listing common over-engineering traps: generic repositories, CQRS everywhere, microservices too early, a mediator in a tiny app.
-- The guide is built **incrementally**. Every pattern PR adds its own rows. Milestone 7 polishes it.
+- The guide is built **incrementally**. Every pattern PR adds its own rows. M5 (Interview pack) polishes it.
 
 ## 5. Interview notes template (`docs/patterns/NN-name.md`)
 
@@ -142,21 +142,19 @@ The "without the pattern" half of a proof can be a separate naive implementation
 
 ## 9. Milestones
 
-| Milestone | Content | Patterns | Planning needed |
+| Milestone | Content (recommended build order) | Infrastructure | Planning needed |
 |---|---|---|---|
-| **M0 Foundation** | Solution skeleton, Docker Compose, CI workflow running build and tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md | – | **Kick-off session** (this brief is its input) |
-| **M1 First demos** | Standalone demos in `demos/` | 1, 2, 3, 4, 5 | No; issues follow from the roadmap |
-| **M2 First slice: Place order** | Feature folder, dispatcher with validation and logging steps, Result, global error handling | 6 (write side), 7, 8, 9, 10 | Light: covered by the kick-off |
-| **M3 Domain** | Order aggregate, value objects, domain events, stock concurrency | 11, 12, 15 | **Deep-dive session**: domain modelling |
-| **M4 Data access** | Repository and direct `DbContext` side by side, Specification, CQRS read side for the catalogue | 6, 13, 14 | Light |
-| **M5 Messaging** | Outbox, RabbitMQ publish and subscribe, idempotent consumer, crash and duplicate proofs | 16, 17, 19 | **Deep-dive session**: reliability and failure scenarios |
-| **M6 External calls & caching** | Fake payment API with fault injection, resilience pipeline, idempotency key on payment, HybridCache on the catalogue | 5 (in context), 17, 18, 20 | Light |
-| **M7 Interview pack** | Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md` (one page, all 20), consolidate the question bank | All | No |
-| **Later: Architect track** | Separate brief and plan | Architect list | Own kick-off |
+| **M0 Foundation** | Repo skeleton, CI workflow running build and all proof tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md. Local-run setup per the kick-off decision on Compose, Aspire or Testcontainers only | – | **Kick-off session** (this brief is its input) |
+| **M1 Composition & configuration** | #1 DI & lifetimes → #2 Options → #3 Strategy → #4 Decorator → #5 Adapter | None | Kick-off writes the issues |
+| **M2 Request flow & structure** | #10 Global error handling → #8 Result → #7 Mediator + pipeline → #9 Vertical slices | None (Minimal API, `WebApplicationFactory`) | Each demo planned when its issue is written (≤ 15 min) |
+| **M3 Domain & data** | #11 Aggregate & value objects → #12 Domain events → #14 Specification → #13 Repository vs DbContext → #6 CQRS → #15 Optimistic concurrency | None at first, then Postgres via Testcontainers | Same |
+| **M4 Integration & reliability** | #20 Cache-aside → #18 Resilience → #19 Pub/Sub → #16 Outbox → #17 Idempotency | In-memory, fake API, then RabbitMQ and Postgres | Same |
+| **M5 Interview pack** | Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md` (one page, all 20), consolidate the question bank | – | No |
+| **Later: Architect track** | Separate brief and plan | – | Own kick-off |
 
-Milestones run in order. Each one is split into **small GitHub issues**.
+Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md), ordered so infrastructure grows gradually: the first eleven demos need no containers. Within a milestone, each demo builds on the *idea* of the one before (for example #19 Pub/Sub → #16 Outbox → #17 Idempotency).
 
-*Note (2026-12-02): this table was written for a single shared application. With standalone demos (ADR 0001) the grouping and order of milestones M2–M6 is being re-decided at the kick-off.*
+**The order is a recommendation, not a dependency chain** (decided at the kick-off, 2026-12-02). Only M0 must come first. Demos share no code, so any demo can be pulled forward, for example before an interview. Issues are still written one milestone at a time. Demo folders keep their **pattern number** (`demos/15-optimistic-concurrency/`), not their build position, so they match `docs/patterns/15-…` and the guide.
 
 **Sizing rule (decided at the kick-off, 2026-12-02).** This is a demo app for learning, so the plan stays small:
 - **One PR per pattern**, built at the smallest size that still shows the concept.
@@ -189,8 +187,8 @@ Exact project names inside each demo folder are decided in M0. Demos share no co
 1. **Kick-off**, in Claude Code, using this brief. Output: `docs/ROADMAP.md`, `CLAUDE.md`, the notes template, the guide skeleton, and GitHub issues for M0 and M1.
 *Note (2026-12-02): with standalone demos ([ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md)) and the 15-minute planning cap, the two deep dives below are replaced by planning each demo when its issue is written.*
 
-2. **M3 deep dive: domain.** Model the order, inventory and payment concepts, invariants and events before writing M3 issues.
-3. **M5 deep dive: reliability.** Decide the outbox publishing approach, message format, consumer deduplication storage, and exactly how crashes and duplicates are simulated.
+2. ~~**Domain deep dive.**~~ *(superseded)* Model the order, inventory and payment concepts, invariants and events before writing M3 issues.
+3. ~~**Reliability deep dive.**~~ *(superseded)* Decide the outbox publishing approach, message format, consumer deduplication storage, and exactly how crashes and duplicates are simulated.
 4. Other milestones get their issues written at the end of the previous milestone, without a separate session.
 
 ### Issues (for the GitHub Action)
