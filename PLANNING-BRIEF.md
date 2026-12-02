@@ -50,26 +50,28 @@ A pattern is done when all four of these exist and are merged:
 - It lives in the **repository root** and is linked at the top of the README.
 - It is **organised by problem or symptom, not by pattern name**. Example rows:
 
-| I notice that… | Consider | Main trade-off | Details |
+| I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
-| Two users overwrote each other's changes | Optimistic concurrency (#15) | Callers must handle 409 and retry | notes · code · proof |
-| We saved the order but the event was never published | Transactional outbox (#16) | Extra table, background publisher, at-least-once delivery | notes · code · proof |
-| The same message was processed twice | Idempotent consumer (#17) | Must store processed message IDs | notes · code · proof |
-| An `if`/`switch` on customer type keeps growing | Strategy (#3) | More types to navigate | notes · code · proof |
-| A flaky external API takes our service down | Retry + circuit breaker + timeout (#18) | Retries can duplicate non-idempotent calls | notes · code · proof |
+| Two users overwrote each other's changes | Optimistic concurrency (#15) | Callers must handle 409 and retry | note · demo · proof |
+| We saved the order but the event was never published | Transactional outbox (#16) | Extra table, background publisher, at-least-once delivery | note · demo · proof |
+| The same message was processed twice | Idempotent consumer (#17) | Must store processed message IDs | note · demo · proof |
+| An `if`/`switch` on customer type keeps growing | Strategy (#3) | More types to navigate | note · demo · proof |
+| A flaky external API takes our service down | Retry + circuit breaker + timeout (#18) | Retries can duplicate non-idempotent calls | note · demo · proof |
 
 - Symptoms are grouped into sections such as *Configuration & wiring*, *Request flow & errors*, *Business rules & data*, *Integration & reliability* and *Performance*.
 - One pattern may appear under several symptoms, and one symptom may list alternatives.
-- The guide also includes a short **"When NOT to"** section listing common over-engineering traps: generic repositories, CQRS everywhere, microservices too early, a mediator in a tiny app.
+- The **Links** column holds `note · demo · proof`: the pattern note, the demo folder, and the proof test file itself.
+- The guide also includes a short **"When NOT to"** table with three columns, *Temptation · Why it hurts · Do this instead*, covering common over-engineering traps: generic repositories, CQRS everywhere, microservices too early, a mediator in a tiny app.
+- Agreed shape: [prototype guide](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/blob/prototype/pattern-note/PATTERN-GUIDE.md) (throwaway branch, never merged).
 - The guide is built **incrementally**. Every pattern PR adds its own rows. M5 (Interview pack) polishes it.
 
 ## 5. Interview notes template (`docs/patterns/NN-name.md`)
 
-Each note has these sections, in this order:
+Under the title, each note has one header line: **Category · Demo link · Guide link**. Then these sections, in this order:
 
 1. **In one sentence.** The elevator answer.
 2. **The problem.** A concrete business scenario, ideally taken from OrderFlow.
-3. **How it looks in .NET.** The key types and APIs, and where the code lives in this repo.
+3. **How it looks in .NET.** The key types and APIs, where the code lives in this repo, and **one snippet of 15 lines at most** showing the core of the pattern.
 4. **Trade-offs.** What it costs: complexity, performance, operations.
 5. **When NOT to use it.**
 6. **Junior vs senior vs architect view.** One line each, showing how the understanding deepens.
@@ -77,7 +79,7 @@ Each note has these sections, in this order:
 8. **Proof in this repo.** The test name and what it demonstrates.
 9. **Learn more.** Links copied from `dotnet-senior-patterns.md`, plus any found during the work.
 
-Notes are short: about one to two screens. They are for rehearsal, not textbooks.
+Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about 10 minutes to read). They are for rehearsal, not textbooks. Agreed example: [prototype note for #15](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/blob/prototype/pattern-note/docs/patterns/15-optimistic-concurrency.md) (throwaway branch, never merged).
 
 ## 6. Technical decisions
 
