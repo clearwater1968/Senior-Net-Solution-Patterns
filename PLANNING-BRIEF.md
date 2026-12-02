@@ -158,6 +158,7 @@ Milestones run in order. Each one is split into **small GitHub issues**.
 **Sizing rule (decided at the kick-off, 2026-12-02).** This is a demo app for learning, so the plan stays small:
 - **One PR per pattern**, built at the smallest size that still shows the concept.
 - Understanding one pattern from its PR should take about **30 minutes**.
+- Planning one pattern's demo should take **no more than 15 minutes**.
 - Infrastructure work (M0) is kept to as few PRs as possible.
 
 ## 10. Proposed repository layout
