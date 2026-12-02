@@ -64,6 +64,7 @@ A pattern is done when all four of these exist and are merged:
 - The guide also includes a short **"When NOT to"** table with three columns, *Temptation · Why it hurts · Do this instead*, covering common over-engineering traps: generic repositories, CQRS everywhere, microservices too early, a mediator in a tiny app.
 - Agreed shape: [prototype guide](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/blob/prototype/pattern-note/PATTERN-GUIDE.md) (throwaway branch, never merged).
 - The guide is built **incrementally**. Every pattern PR adds its own rows. M5 (Interview pack) polishes it.
+- One line under the guide's title points beginners to the seven junior patterns in the **prerequisites note**. The guide has no junior rows.
 
 ## 5. Interview notes template (`docs/patterns/NN-name.md`)
 
@@ -80,6 +81,8 @@ Under the title, each note has one header line: **Category · Demo link · Guide
 9. **Learn more.** Links copied from `dotnet-senior-patterns.md`, plus any found during the work.
 
 Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about 10 minutes to read). They are for rehearsal, not textbooks. Agreed example: [prototype note for #15](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/blob/prototype/pattern-note/docs/patterns/15-optimistic-concurrency.md) (throwaway branch, never merged).
+
+**Prerequisites note** (decided at the kick-off, 2026-12-02). The seven junior patterns in `dotnet-senior-patterns.md` (Layered, MVC, Factory Method, Builder, Singleton, Observer, Template Method) share one file, `docs/patterns/00-prerequisites.md`, with about 15 lines each and no demos or proof tests. Each senior note's **Junior** line (section 6) names the junior pattern it grows out of and links to its section: Singleton → #1, Factory Method and Template Method → #3, Observer → #12, Layered and MVC → #9. Builder is linked from no note; it appears only as test-data builders in proof tests.
 
 ## 6. Technical decisions
 
@@ -146,7 +149,7 @@ The "without the pattern" half of a proof uses a **naive version**: the same fea
 
 | Milestone | Content (recommended build order) | Infrastructure | Planning needed |
 |---|---|---|---|
-| **M0 Foundation** | Repo skeleton, CI workflow running build and all proof tests, README, empty `PATTERN-GUIDE.md`, notes template, CLAUDE.md. README lists the prerequisites (.NET 11 SDK, Docker Desktop with Linux containers); CI runs on `ubuntu-24.04` | – | **Kick-off session** (this brief is its input) |
+| **M0 Foundation** | Repo skeleton, CI workflow running build and all proof tests, README, empty `PATTERN-GUIDE.md`, notes template, `docs/patterns/00-prerequisites.md` (the seven junior patterns), CLAUDE.md. README lists the prerequisites (.NET 11 SDK, Docker Desktop with Linux containers); CI runs on `ubuntu-24.04` | – | **Kick-off session** (this brief is its input) |
 | **M1 Composition & configuration** | #1 DI & lifetimes → #2 Options → #3 Strategy → #4 Decorator → #5 Adapter | None | Kick-off writes the issues |
 | **M2 Request flow & structure** | #10 Global error handling → #8 Result → #7 Mediator + pipeline → #9 Vertical slices | None (Minimal API, `WebApplicationFactory`) | Each demo planned when its issue is written (≤ 15 min) |
 | **M3 Domain & data** | #11 Aggregate & value objects → #12 Domain events → #14 Specification → #13 Repository vs DbContext → #6 CQRS → #15 Optimistic concurrency | None at first, then Postgres via Testcontainers | Same |
@@ -173,7 +176,7 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 /dotnet-senior-patterns.md   Pattern list with learning links
 /CLAUDE.md                   Conventions for Claude sessions and the GitHub Action
 /docs/ROADMAP.md             Milestones, status, links to issues
-/docs/patterns/              One interview note per pattern (01-…md to 20-…md)
+/docs/patterns/              One interview note per pattern (01-…md to 20-…md), plus 00-prerequisites.md for the junior patterns
 /GLOSSARY.md                 Project terms: demo, proof test, pattern note, OrderFlow
 /docs/adr/                   Architecture decision records (ADRs), including decisions that change this brief
 /demos/NN-name/              One standalone demo per pattern: a class library (or Minimal API) plus its xUnit test project
@@ -251,7 +254,7 @@ Merging without understanding defeats the purpose. Before merging each PR:
 1. ~~Docker Compose now and Aspire later, or Aspire from the start?~~ Decided 2026-12-02: **Testcontainers only**, no Compose and no Aspire ([ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md)).
 2. Should the outbox crash proof use process-level simulation (stop the publisher) or an in-test fault hook?
 3. How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?
-4. Should the junior-level patterns get short notes too, or only a mention in the guide?
+4. ~~Should the junior-level patterns get short notes too, or only a mention in the guide?~~ Decided 2026-12-02: one combined **prerequisites note** (`docs/patterns/00-prerequisites.md`, all seven, no demos), written in M0, plus one line in the guide. See section 5.
 5. ~~Any personal time budget per milestone to keep issues sized right?~~ Decided 2026-12-02: about **3 hours per week**.
 
 ## 14. Getting started

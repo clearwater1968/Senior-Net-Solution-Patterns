@@ -20,6 +20,10 @@ _Avoid_: Bad version, before version, anti-pattern, without-pattern code
 The short interview-rehearsal document for one pattern (`docs/patterns/NN-name.md`).
 _Avoid_: Write-up, article
 
+**Prerequisites note**:
+The one document covering the seven junior patterns (`docs/patterns/00-prerequisites.md`), with a short section each and no demo. Senior pattern notes link to it from their junior view.
+_Avoid_: Junior note, junior pattern note
+
 **OrderFlow**:
 The made-up order-management business that every demo takes its nouns from (Order, Product, Stock, Customer, Payment). It is a shared vocabulary, not an application.
 _Avoid_: OrderFlow app, the domain app
