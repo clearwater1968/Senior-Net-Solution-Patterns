@@ -1,2 +1,7 @@
 <Solution>
+  <Folder Name="/demos/" />
+  <Folder Name="/demos/01-dependency-injection/">
+    <Project Path="demos/01-dependency-injection/DependencyInjection.Tests/DependencyInjection.Tests.csproj" />
+    <Project Path="demos/01-dependency-injection/DependencyInjection/DependencyInjection.csproj" />
+  </Folder>
 </Solution>
