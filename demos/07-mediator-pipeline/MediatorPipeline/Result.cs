@@ -9,22 +9,27 @@ public sealed record Error(string Code, string Message, ErrorKind Kind);
 
 public sealed class Result<T>
 {
-    private readonly T? value;
-
-    private Result(T? value, Error? error)
+    private Result(T value)
     {
-        this.value = value;
+        IsSuccess = true;
+        Value = value;
+    }
+
+    private Result(Error error)
+    {
+        IsSuccess = false;
         Error = error;
     }
 
+    [MemberNotNullWhen(true, nameof(Value))]
     [MemberNotNullWhen(false, nameof(Error))]
-    public bool IsSuccess => Error is null;
+    public bool IsSuccess { get; }
 
-    public T Value => IsSuccess ? value! : throw new InvalidOperationException("A failed result has no value.");
+    public T? Value { get; }
 
     public Error? Error { get; }
 
-    public static Result<T> Success(T value) => new(value, null);
+    public static Result<T> Success(T value) => new(value);
 
-    public static Result<T> Failure(Error error) => new(default, error);
+    public static Result<T> Failure(Error error) => new(error);
 }
