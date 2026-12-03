@@ -28,4 +28,8 @@
     <Project Path="demos/09-vertical-slices/VerticalSlices.Tests/VerticalSlices.Tests.csproj" />
     <Project Path="demos/09-vertical-slices/VerticalSlices/VerticalSlices.csproj" />
   </Folder>
+  <Folder Name="/demos/10-global-error-handling/">
+    <Project Path="demos/10-global-error-handling/GlobalErrorHandling.Tests/GlobalErrorHandling.Tests.csproj" />
+    <Project Path="demos/10-global-error-handling/GlobalErrorHandling/GlobalErrorHandling.csproj" />
+  </Folder>
 </Solution>
