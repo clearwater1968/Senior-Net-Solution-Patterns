@@ -2,16 +2,12 @@ namespace Strategy;
 
 // Prices an order subtotal for a customer type. It knows no customer types itself:
 // it receives every registered IDiscountStrategy and picks the one that matches.
-public class PriceCalculator
+public class PriceCalculator(IEnumerable<IDiscountStrategy> strategies)
 {
-    private readonly Dictionary<string, IDiscountStrategy> _strategiesByCustomerType;
-
-    public PriceCalculator(IEnumerable<IDiscountStrategy> strategies)
-    {
-        // Two rules for one customer type is a wiring mistake: ToDictionary throws at startup
-        // instead of letting registration order decide which discount wins.
-        _strategiesByCustomerType = strategies.ToDictionary(s => s.CustomerType);
-    }
+    // Two rules for one customer type is a wiring mistake: ToDictionary throws when the calculator
+    // is built instead of letting registration order decide which discount wins.
+    private readonly Dictionary<string, IDiscountStrategy> _strategiesByCustomerType =
+        strategies.ToDictionary(s => s.CustomerType);
 
     public decimal Price(string customerType, decimal subtotal)
     {

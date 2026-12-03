@@ -9,18 +9,21 @@ public class DiscountStrategyTests
     [Fact]
     public void Regular_customer_pays_full_price()
     {
-        Assert.Equal(100m, CreateCalculator().Price("Regular", 100m));
+        using var provider = BuildProvider();
+
+        Assert.Equal(100m, provider.GetRequiredService<PriceCalculator>().Price("Regular", 100m));
     }
 
     [Fact]
     public void Gold_customer_gets_10_percent_off()
     {
-        Assert.Equal(90m, CreateCalculator().Price("Gold", 100m));
+        using var provider = BuildProvider();
+
+        Assert.Equal(90m, provider.GetRequiredService<PriceCalculator>().Price("Gold", 100m));
     }
 
-    private static PriceCalculator CreateCalculator() =>
+    private static ServiceProvider BuildProvider() =>
         new ServiceCollection()
             .AddPricing()
-            .BuildServiceProvider()
-            .GetRequiredService<PriceCalculator>();
+            .BuildServiceProvider();
 }

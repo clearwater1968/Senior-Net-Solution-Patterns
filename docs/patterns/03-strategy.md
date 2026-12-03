@@ -20,18 +20,26 @@ services.AddSingleton<IDiscountStrategy, WholesaleDiscount>();   // the new type
 
 public class PriceCalculator(IEnumerable<IDiscountStrategy> strategies)
 {
-    private readonly Dictionary<string, IDiscountStrategy> _byType = strategies.ToDictionary(s => s.CustomerType);
+    // Two strategies for one customer type throw here, when the calculator is built.
+    private readonly Dictionary<string, IDiscountStrategy> _strategiesByCustomerType =
+        strategies.ToDictionary(s => s.CustomerType);
 
-    public decimal Price(string customerType, decimal subtotal) =>
-        _byType.TryGetValue(customerType, out var s) ? s.Apply(subtotal)
-            : throw new InvalidOperationException($"No discount for '{customerType}'.");
+    public decimal Price(string customerType, decimal subtotal)
+    {
+        if (!_strategiesByCustomerType.TryGetValue(customerType, out var strategy))
+        {
+            throw new InvalidOperationException($"No discount strategy is registered for customer type '{customerType}'.");
+        }
+
+        return strategy.Apply(subtotal);
+    }
 }
 ```
 
 ## Trade-offs
 - More types to navigate: three small classes and a registration replace one readable `switch`. The whole rule set is no longer on one screen.
 - The lookup must decide what an unknown type means. The demo throws; a silent fallback rebuilds the naive bug.
-- Keyed services (`AddKeyedSingleton<IDiscountStrategy, GoldDiscount>("Gold")`, .NET 8+) are an alternative lookup: no dictionary, but the key lives in the registration instead of on the class, and a missing key only fails at resolve time.
+- Keyed services (`AddKeyedSingleton<IDiscountStrategy, GoldDiscount>("Gold")`, .NET 8+) are an alternative lookup: no dictionary, but the key lives in the registration instead of on the class, and duplicates go unnoticed. The demo's dictionary throws when the calculator is built if two strategies claim one customer type; two keyed registrations for `"Gold"` raise no error (not even with `ValidateOnBuild`), and resolving the key quietly returns the last one registered.
 
 ## When NOT to use it
 - Two or three stable variants that never change: a `switch` expression is clearer.
