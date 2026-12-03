@@ -24,4 +24,8 @@
     <Project Path="demos/07-mediator-pipeline/MediatorPipeline.Tests/MediatorPipeline.Tests.csproj" />
     <Project Path="demos/07-mediator-pipeline/MediatorPipeline/MediatorPipeline.csproj" />
   </Folder>
+  <Folder Name="/demos/09-vertical-slices/">
+    <Project Path="demos/09-vertical-slices/VerticalSlices.Tests/VerticalSlices.Tests.csproj" />
+    <Project Path="demos/09-vertical-slices/VerticalSlices/VerticalSlices.csproj" />
+  </Folder>
 </Solution>
