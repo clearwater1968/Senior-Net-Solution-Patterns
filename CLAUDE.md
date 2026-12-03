@@ -38,7 +38,7 @@ Follow [brief section 10.1](PLANNING-BRIEF.md#101-inside-a-demo-decided-at-the-k
   - Where a naive version makes no sense, one test that fails if the pattern is removed.
 - The naive version lives in the test project's `Naive/` folder, with type names starting with `Naive`, never in the demo's main project.
 - Only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
-- An issue may set a different proof shape; follow it (for example #17 has two proof pairs, and #9 has a single test).
+- An issue may set a different proof shape; follow it (for example #17 has two proof pairs).
 - `// PATTERN:` comments mark the one to three lines where the pattern happens, and say why.
 - The demo `README.md` is at most ~8 lines: what it shows, the run command (`dotnet test --project demos/NN-name/<Name>.Tests`), links to the pattern note, guide row and proof test.
 - Add both projects to `SeniorNetPatterns.slnx` in one call: `dotnet sln SeniorNetPatterns.slnx add --solution-folder demos/NN-name --include-references false demos/NN-name/<Name> demos/NN-name/<Name>.Tests`. On SDK 11.0.100, leave out the leading slash (`/demos/NN-name/` fails; the folder still comes out as `/demos/NN-name/`), and keep `--include-references false`: without it, adding the test project also re-adds the project it references, which fails with "already contains a project with the filename" and leaves the test project out.
