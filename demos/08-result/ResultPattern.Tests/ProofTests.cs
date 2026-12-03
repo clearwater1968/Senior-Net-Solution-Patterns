@@ -43,13 +43,13 @@ public class ProofTests
         // Count exceptions thrown by the demo's own code while the request runs. Framework code
         // may throw and catch internally; filtering on the demo's assembly keeps that out.
         var thrownByDemo = 0;
-        EventHandler<System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs> count = (_, e) =>
+        EventHandler<System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs> countDemoThrows = (_, e) =>
         {
             if (e.Exception.TargetSite?.DeclaringType?.Assembly == typeof(Program).Assembly)
                 Interlocked.Increment(ref thrownByDemo);
         };
 
-        AppDomain.CurrentDomain.FirstChanceException += count;
+        AppDomain.CurrentDomain.FirstChanceException += countDemoThrows;
         HttpResponseMessage response;
         try
         {
@@ -57,7 +57,7 @@ public class ProofTests
         }
         finally
         {
-            AppDomain.CurrentDomain.FirstChanceException -= count;
+            AppDomain.CurrentDomain.FirstChanceException -= countDemoThrows;
         }
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
