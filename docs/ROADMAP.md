@@ -27,7 +27,7 @@ Infrastructure: none.
 
 | # | Pattern | Issue | Status |
 |---|---|---|---|
-| #1 | DI & lifetimes | [#24](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/24) | not started |
+| #1 | DI & lifetimes | [#24](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/24) | done |
 | #2 | Options | [#25](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/25) | not started |
 | #3 | Strategy | [#26](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/26) | not started |
 | #4 | Decorator | [#27](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/27) | not started |

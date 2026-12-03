@@ -16,6 +16,9 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| A request sees another request's data, or a `DbContext` throws "a second operation was started" under load | DI & lifetimes (#1): no scoped service inside a singleton | Lifetimes spread: a service that holds a scoped one must be scoped too | [note](docs/patterns/01-dependency-injection.md) · [demo](demos/01-dependency-injection/) · [proof](demos/01-dependency-injection/DependencyInjection.Tests/ProofTests.cs) |
+| A background singleton or hosted service needs a `DbContext` | DI & lifetimes (#1): create a scope per unit of work with `IServiceScopeFactory` | One more line of plumbing per unit of work | [note](docs/patterns/01-dependency-injection.md) · [demo](demos/01-dependency-injection/) · [proof](demos/01-dependency-injection/DependencyInjection.Tests/ProofTests.cs) |
+| A lifetime mistake only shows up in Production, never on my machine | DI & lifetimes (#1): `ValidateScopes` and `ValidateOnBuild` in a test | A little startup time where validation is on | [note](docs/patterns/01-dependency-injection.md) · [demo](demos/01-dependency-injection/) · [proof](demos/01-dependency-injection/DependencyInjection.Tests/ProofTests.cs) |
 
 ## Request flow & errors
 
