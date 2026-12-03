@@ -8,14 +8,12 @@ Organise code by feature, so one folder holds a use case's endpoint, request and
 ## The problem
 OrderFlow's Ordering API is laid out by layer: `Controllers/`, `Services/OrderService.cs`, `Repositories/`. Placing and cancelling an order share the service and its request types, so a refund rule for cancelling touches four folders, and a new required field added for placing an order quietly breaks cancelling. Moving to feature folders helps until the coupling creeps back: the cancel handler reuses `PlaceOrderRequest` because it is public and already has the customer and total. It compiles, every test passes, and the slices are no longer apart.
 
-## The rule in this demo
-- A slice is a namespace under `VerticalSlices.Features` (`PlaceOrder`, `CancelOrder`). A slice references **no other slice at all, public types included**, not just its "internals".
-- What both need (`Order`, `OrderStore`) lives outside the features in `VerticalSlices.Orders`, the only code slices may share. `Program.cs` is outside too and wires every slice.
-- Why a test: every slice is in one assembly, and [`internal`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/internal) means "visible in the same assembly", so the compiler cannot keep slices apart. `ProofTests` enforces the rule, and its failure message says how to fix a break.
-
 ## How it looks in .NET
+**The rule in this demo:** a slice is a namespace under `VerticalSlices.Features` (`PlaceOrder`, `CancelOrder`), and it references **no other slice at all, public types included**, not just its "internals". What both need (`Order`, `OrderStore`) lives outside the features in `VerticalSlices.Orders`, the only code slices may share; `Program.cs` is outside too and wires every slice. Why a test: every slice is in one assembly, and [`internal`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/internal) means "visible in the same assembly", so the compiler cannot keep slices apart. `ProofTests` enforces the rule, and its failure message says how to fix a break.
+
 - `Features/PlaceOrder/` and `Features/CancelOrder/` each hold a request record, a handler class and an endpoint (`MapPlaceOrder`, `MapCancelOrder`) that maps a [Minimal API](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis) route and calls its own handler directly, with no dispatcher.
 - The rule is one [NetArchTest.eNhancedEdition](https://github.com/NeVeSpl/NetArchTest.eNhancedEdition) chain in `ProofTests`; its `// PATTERN:` comment says why public types count.
+- `CancelOrderRequest` holds the main project's `// PATTERN:` comment: the slice keeps its own request type rather than reuse the public `PlaceOrderRequest`.
 
 ```csharp
 private static TestResult CheckNoDependenciesBetweenSlices(Assembly assembly, string featuresNamespace)
