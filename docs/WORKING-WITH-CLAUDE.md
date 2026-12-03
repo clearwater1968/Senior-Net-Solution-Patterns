@@ -21,7 +21,7 @@ Issues with a `wayfinder:` label are never worked on: an `@claude` comment there
 ## While a run works
 
 - Claude posts a comment with a progress checklist and updates it as it goes. The run shows in the repo's **Actions** tab under **Claude Code**.
-- CI runs on the PR like on any other; `build-and-test` must be green before merging.
+- CI runs on the PR like on any other. Check that `build-and-test` is green before merging: GitHub doesn't enforce it on this private repo ([ADR 0003](adr/0003-ci-is-advisory-no-required-check.md)).
 
 ## When a run stops
 
