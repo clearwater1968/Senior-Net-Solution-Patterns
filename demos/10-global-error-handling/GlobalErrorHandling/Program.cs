@@ -9,7 +9,12 @@ builder.Services.AddSingleton<IOrderStore, InMemoryOrderStore>();
 // PATTERN: the correlation ID is the request's trace ID, the one the caller sent in traceparent and every log
 // line of this request carries, so keep only that bare 32-hex part: it pastes straight into a log search.
 builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
-    context.ProblemDetails.Extensions["traceId"] = Activity.Current?.TraceId.ToString() ?? context.HttpContext.TraceIdentifier);
+{
+    // No Activity, no trace ID: leave the framework's value as it is rather than substitute HttpContext.TraceIdentifier,
+    // a server request id that is not a trace ID and that no trace-ID log search would find.
+    if (Activity.Current is { } activity)
+        context.ProblemDetails.Extensions["traceId"] = activity.TraceId.ToString();
+});
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
