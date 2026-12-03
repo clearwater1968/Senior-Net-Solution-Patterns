@@ -6,8 +6,7 @@ Each milestone is also a [GitHub milestone](https://github.com/clearwater1968/Se
 
 ## How to read this
 
-- **The order is a recommendation, not a dependency chain. Only M0 must come first.** Demos share no code ([ADR 0001](adr/0001-standalone-demos-instead-of-one-app.md)), so any demo can be pulled forward, for example before an interview.
-- **Sizing rule:** one PR per pattern, at the smallest size that still shows the concept. Understanding one pattern from its PR takes about 30 minutes; planning one pattern's demo takes at most 15 minutes.
+- **Order and sizing:** only M0 must come first; the rest is a recommended order, one small PR per pattern. See [brief section 9](../PLANNING-BRIEF.md#9-milestones).
 - **Issues for M2–M5 are written at the end of the previous milestone**, one milestone at a time. M0 and M1 issues are written by the kick-off hand-off.
 - **Status** is one of: not started / in progress / done. A pattern is done when its four deliverables are merged (brief section 3): working code, proof test, pattern note and guide rows. The status here matches the README's demo table.
 - Containers come in only from M3, through Testcontainers ([ADR 0002](adr/0002-testcontainers-only-no-compose-or-aspire.md)).
@@ -24,7 +23,7 @@ Built in local Claude Code sessions; the @claude Action is not installed until i
 |---|---|---|---|
 | 1 | Build skeleton, CI and README (brief section 10.2) | [#21](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/21) | not started |
 | 2 | Prerequisites note `docs/patterns/00-prerequisites.md` (can run in parallel with 1) | [#22](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/22) | not started |
-| 3 | Install the @claude Action, `docs/WORKING-WITH-CLAUDE.md`, token rotation date (after 1) | [#23](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/23) | not started |
+| 3 | Install the @claude Action, `docs/WORKING-WITH-CLAUDE.md`, fill in the [token rotation date](#claude-action-token) (after 1) | [#23](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/23) | not started |
 
 ## M1 Composition & configuration
 

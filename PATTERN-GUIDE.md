@@ -43,3 +43,5 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | Temptation | Why it hurts | Do this instead |
 |---|---|---|
+
+<!-- Rows are added by the pattern PR that meets the trap; M5 completes the four traps listed in PLANNING-BRIEF.md section 4. -->
