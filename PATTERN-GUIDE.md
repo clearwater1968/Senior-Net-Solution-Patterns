@@ -2,8 +2,6 @@
 
 New to design patterns? Start with the seven junior patterns in the [prerequisites note](docs/patterns/00-prerequisites.md).
 
-<!-- docs/patterns/00-prerequisites.md does not exist yet: M0 issue 2 creates it. -->
-
 Find what you're seeing, then follow the link. Each pattern has a **note** (rehearse it), a **demo** (the code) and a **proof** (the test that shows it matters).
 
 **Sections:** [Configuration & wiring](#configuration--wiring) · [Request flow & errors](#request-flow--errors) · [Business rules & data](#business-rules--data) · [Integration & reliability](#integration--reliability) · [Performance](#performance) · [When NOT to](#when-not-to)
