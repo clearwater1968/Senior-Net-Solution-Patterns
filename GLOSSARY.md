@@ -27,3 +27,7 @@ _Avoid_: Junior note, junior pattern note
 **OrderFlow**:
 The made-up order-management business that every demo takes its nouns from (Order, Product, Stock, Customer, Payment). It is a shared vocabulary, not an application.
 _Avoid_: OrderFlow app, the domain app
+
+**OrderFlow area**:
+One of the six parts of OrderFlow (Catalogue, Ordering, Inventory, Pricing & shipping, Payments, Notifications) that a demo takes its scenario from. A way of grouping the shared vocabulary, not a module or a deployable part.
+_Avoid_: Module, bounded context, service
