@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: dotnet build -c Release
+
+      # dotnet test (the pinned SDK) crashes on a solution with no test projects,
+      # so the test step runs only once a *.Tests.csproj exists.
+      - name: Look for test projects
+        id: find-tests
+        run: |
+          if find . -name '*.Tests.csproj' -not -path './.git/*' | grep -q .; then
+            echo "has_tests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No *.Tests.csproj found: the test step is skipped."
+            echo "has_tests=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test
+        if: steps.find-tests.outputs.has_tests == 'true'
+        run: dotnet test --solution SeniorNetPatterns.slnx -c Release --no-build
