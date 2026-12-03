@@ -30,7 +30,7 @@ Infrastructure: none.
 | #1 | DI & lifetimes | [#24](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/24) | done |
 | #2 | Options | [#25](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/25) | done |
 | #3 | Strategy | [#26](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/26) | done |
-| #4 | Decorator | [#27](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/27) | not started |
+| #4 | Decorator | [#27](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/27) | done |
 | #5 | Adapter | [#28](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/28) | not started |
 
 ## M2 Request flow & structure
