@@ -39,7 +39,7 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 |---|---|---|---|
 | #1 | DI & lifetimes | `demos/01-dependency-injection/` | done |
 | #2 | Options | `demos/02-options/` | done |
-| #3 | Strategy | `demos/03-strategy/` | not started |
+| #3 | Strategy | `demos/03-strategy/` | done |
 | #4 | Decorator | `demos/04-decorator/` | not started |
 | #5 | Adapter | `demos/05-adapter/` | not started |
 | #6 | CQRS | `demos/06-cqrs/` | not started |
