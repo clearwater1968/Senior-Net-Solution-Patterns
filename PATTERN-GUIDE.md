@@ -29,6 +29,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| One of my handlers lets invalid input through, because each handler validates for itself and one forgot | Mediator + pipeline (#7): one validation step, registered once as an open generic, runs before every handler | One more hop: the call goes through a dispatcher, so the handler is harder to find and step through | [note](docs/patterns/07-mediator-pipeline.md) · [demo](demos/07-mediator-pipeline/) · [proof](demos/07-mediator-pipeline/MediatorPipeline.Tests/ProofTests.cs) |
+| My handlers all start and end with the same logging lines, copied by hand, and the copies drift | Mediator + pipeline (#7): a logging step around every handler, outermost so it also sees validation failures | Step order is behaviour: registered in the wrong order, logging misses the failures | [note](docs/patterns/07-mediator-pipeline.md) · [demo](demos/07-mediator-pipeline/) · [proof](demos/07-mediator-pipeline/MediatorPipeline.Tests/ProofTests.cs) |
 
 ## Business rules & data
 
@@ -53,5 +55,6 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | Temptation | Why it hurts | Do this instead |
 |---|---|---|
+| A mediator and pipeline in a small app with a few endpoints | Every call goes through a dispatcher for steps the app doesn't need yet, and "go to definition" no longer finds the handler | Let the endpoint call the handler and validate there; add a pipeline when several handlers share the same steps ([note](docs/patterns/07-mediator-pipeline.md#when-not-to-use-it)) |
 
 <!-- Rows are added by the pattern PR that meets the trap; M5 completes the four traps listed in PLANNING-BRIEF.md section 4. -->
