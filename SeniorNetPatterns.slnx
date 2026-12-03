@@ -16,4 +16,8 @@
     <Project Path="demos/04-decorator/Decorator.Tests/Decorator.Tests.csproj" />
     <Project Path="demos/04-decorator/Decorator/Decorator.csproj" />
   </Folder>
+  <Folder Name="/demos/05-adapter/">
+    <Project Path="demos/05-adapter/Adapter.Tests/Adapter.Tests.csproj" />
+    <Project Path="demos/05-adapter/Adapter/Adapter.csproj" />
+  </Folder>
 </Solution>
