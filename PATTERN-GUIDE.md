@@ -22,6 +22,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 | A wrong or missing setting is only noticed when the first customer hits it, not when the app deploys | Options (#2): `.Validate(...)` plus `ValidateOnStart()` | One bad setting stops the whole app at startup, so deployments need a rollback on failed start | [note](docs/patterns/02-options.md) · [demo](demos/02-options/) · [proof](demos/02-options/OptionsPattern.Tests/ProofTests.cs) |
 | A missing setting silently becomes `0` or `null` and the app runs with it | Options (#2): bind a typed options class and validate each required value | A rule per value to write and keep in step with the settings | [note](docs/patterns/02-options.md#the-problem) |
 | A setting changes but the running app keeps the old value | Options (#2): `IOptionsMonitor<T>` or `IOptionsSnapshot<T>` instead of `IOptions<T>` | Code must cope with values changing while it runs | [note](docs/patterns/02-options.md#trade-offs) |
+| The same slow lookup runs again and again, and I want caching around the service without touching it | Decorator (#4): a caching class behind the same interface, wrapped around the service in the registration | One more class and a factory registration; the cache lives as long as the decorator | [note](docs/patterns/04-decorator.md) · [demo](demos/04-decorator/) · [proof](demos/04-decorator/Decorator.Tests/ProofTests.cs) |
+| I need logging, metrics or retries around one service, but the class keeps growing with code that isn't its job | Decorator (#4): one decorator per concern, each wrapping the next | Stacked decorators are harder to debug, and their order changes behaviour | [note](docs/patterns/04-decorator.md#trade-offs) |
 
 ## Request flow & errors
 
