@@ -1,4 +1,4 @@
-// Copied from demos/08-result, trimmed to what the pipeline needs.
+// Copied from demos/08-result with the same shape, all three ErrorKinds included, so the two demos read the same.
 using System.Diagnostics.CodeAnalysis;
 
 namespace MediatorPipeline;
