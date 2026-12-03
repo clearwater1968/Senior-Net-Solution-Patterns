@@ -42,7 +42,7 @@ A pattern is done when all four of these exist and are merged:
 |---|---|
 | **Working code** | A standalone demo in `demos/NN-name/`: the smallest code that shows the pattern, using OrderFlow nouns. |
 | **Proof test** | A test that shows the problem *without* the pattern and the fix *with* it, or at minimum a test that fails if the pattern is removed. Examples are in section 8. |
-| **Interview notes** | `docs/patterns/NN-pattern-name.md`, using the template in section 5. |
+| **Interview notes** | `docs/patterns/NN-name.md`, using the template in section 5. |
 | **Guide entry** | One or more symptom rows in the root `PATTERN-GUIDE.md` that point to the notes and the code. |
 
 ## 4. The root decision guide (`PATTERN-GUIDE.md`)
@@ -100,7 +100,7 @@ Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about
 | Caching | `HybridCache`, in-memory only (no Redis) | Keeps the setup local and simple while still teaching #20. Redis can be added later. |
 | Local run | **Testcontainers only**: no Docker Compose, no Aspire | Decided at the kick-off (2026-12-02, [ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md)). Demos run through their proof tests, and each container demo starts its own Postgres or RabbitMQ. Prerequisite: Docker Desktop with Linux containers. Aspire belongs to the architect track. |
 | Tests | **xUnit**, **Testcontainers**, ASP.NET Core `WebApplicationFactory` | Real infrastructure in integration tests, both locally and in CI. |
-| Fake external services | A small fake Payment API inside the solution, with switchable fault injection (delays, 500s, timeouts) | Needed to prove #5 and #18. |
+| Fake external services | A small fake Payment API inside the solution, with switchable fault injection (delays, 500s, timeouts) | Needed to prove #18. #5 uses two in-process fakes instead (section 8). |
 | Language of docs | English | |
 
 **Reviewable as of M0.** Any of these can change at the kick-off. If one does, update this table.
@@ -181,7 +181,7 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 /dotnet-senior-patterns.md   Pattern list with learning links
 /CLAUDE.md                   Conventions for Claude sessions and the GitHub Action
 /docs/ROADMAP.md             Milestones, status, links to issues
-/docs/patterns/              One interview note per pattern (01-…md to 20-…md), plus 00-prerequisites.md for the junior patterns
+/docs/patterns/              One interview note per pattern (01-…md to 20-…md), plus 00-prerequisites.md for the junior patterns and _TEMPLATE.md
 /GLOSSARY.md                 Project terms: demo, proof test, pattern note, OrderFlow
 /docs/adr/                   Architecture decision records (ADRs), including decisions that change this brief
 /demos/NN-name/              One standalone demo per pattern: a class library (or Minimal API) plus its xUnit test project
@@ -225,6 +225,7 @@ demos/15-optimistic-concurrency/
 
 ### Planning sessions
 1. **Kick-off**, in Claude Code, using this brief. Output: `docs/ROADMAP.md`, `CLAUDE.md`, the notes template and the guide skeleton, committed straight to `main`, and GitHub issues for M0 and M1.
+*Note (2026-12-03): the kick-off output went through the integration branch `kickoff-handoff` and PR #20 instead of being committed straight to `main`, so it arrived together for one review.*
 *Note (2026-12-02): with standalone demos ([ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md)) and the 15-minute planning cap, the two deep dives below are replaced by planning each demo when its issue is written.*
 
 2. ~~**Domain deep dive.**~~ *(superseded)* Model the order, inventory and payment concepts, invariants and events before writing M3 issues.

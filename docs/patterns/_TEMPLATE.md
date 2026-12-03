@@ -8,9 +8,11 @@ Use OrderFlow nouns and GLOSSARY.md terms. Shape reference: PLANNING-BRIEF.md se
 
 # NN · <Pattern name>
 
-**Category:** <Milestone category, e.g. Domain & data> · **Demo:** [`demos/NN-name/`](../../demos/NN-name/) · **Guide:** [<Guide section>](../../PATTERN-GUIDE.md#business-rules--data)
+**Category:** <Composition and configuration | Application flow and structure | Domain and data | Integration and reliability> · **Demo:** [`demos/NN-name/`](../../demos/NN-name/) · **Guide:** [<Guide section>](../../PATTERN-GUIDE.md#<guide-section>)
 
-<!-- Point the Guide link at the PATTERN-GUIDE.md section that holds this pattern's rows. -->
+<!-- Category: the pattern's category in dotnet-senior-patterns.md.
+     Guide: replace <guide-section> with the anchor of the PATTERN-GUIDE.md section that holds this pattern's rows,
+     for example #business-rules--data. -->
 
 ## In one sentence
 <The elevator answer: what the pattern does and why, in one sentence.>
@@ -34,10 +36,11 @@ Use OrderFlow nouns and GLOSSARY.md terms. Shape reference: PLANNING-BRIEF.md se
 ## When NOT to use it
 - <A situation where the pattern adds cost without benefit, and what to do instead.>
 
-## Junior · Senior · Architect
+## Junior vs senior vs architect view
 <!-- Link the junior pattern this grows out of, if any (PLANNING-BRIEF.md section 5).
-     00-prerequisites.md does not exist yet: M0 issue 2 creates it. -->
-- **Junior:** <what a junior does>. Grows out of [<Junior pattern>](00-prerequisites.md#singleton).
+     Anchors are the section headings of 00-prerequisites.md (issue #22), for example
+     #singleton-and-why-di-replaces-it. That file does not exist yet: M0 issue 2 creates it. -->
+- **Junior:** <what a junior does>. Grows out of [<Junior pattern>](00-prerequisites.md#singleton-and-why-di-replaces-it).
 - **Senior:** <how a senior understands and applies it>.
 - **Architect:** <where it sits in the bigger system>.
 
@@ -50,5 +53,10 @@ Use OrderFlow nouns and GLOSSARY.md terms. Shape reference: PLANNING-BRIEF.md se
 ## Proof in this repo
 `ProofTests.Without_<pattern>_<bad outcome>` and `ProofTests.With_<pattern>_<good outcome>` <what they run, and what each one shows: the problem without the pattern, the fix with it>.
 
+<!-- Where a naive version makes no sense (for example the #9 architecture test), name the single test
+     and say what it checks: it fails if the pattern is removed. If the issue sets another shape
+     (for example #17's two proof pairs), list each test. -->
+
 ## Learn more
+<!-- Links from dotnet-senior-patterns.md, plus any found during the work. -->
 - [<Title>](<https://link copied from dotnet-senior-patterns.md>)

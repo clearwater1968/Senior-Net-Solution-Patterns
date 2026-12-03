@@ -20,7 +20,7 @@ All four, in one PR ([brief section 3](PLANNING-BRIEF.md#3-what-done-means-for-e
 
 1. **Working code**: a standalone demo in `demos/NN-name/`, the smallest code that shows the pattern, using OrderFlow nouns.
 2. **Proof test**: the `ProofTests` pair described below.
-3. **Pattern note**: `docs/patterns/NN-name.md`, from the template in `docs/patterns/`.
+3. **Pattern note**: `docs/patterns/NN-name.md`, from the template [`docs/patterns/_TEMPLATE.md`](docs/patterns/_TEMPLATE.md).
 4. **Guide rows**: one or more symptom rows in the root `PATTERN-GUIDE.md`, linking note, demo and proof test.
 
 ## Demo layout
@@ -34,7 +34,8 @@ Follow [brief section 10.1](PLANNING-BRIEF.md#101-inside-a-demo-decided-at-the-k
   - `With_<pattern>_<good outcome>` runs the demo's code and asserts the fix.
   - Where a naive version makes no sense, one test that fails if the pattern is removed.
 - The naive version lives in the test project's `Naive/` folder, with type names starting with `Naive`, never in the demo's main project.
-- Only the proof tests, plus one extra test per variant where the pattern has variants (for example one per strategy in #3).
+- Only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
+- An issue may set a different proof shape; follow it (for example #17 has two proof pairs, and #9 has a single test).
 - `// PATTERN:` comments mark the one to three lines where the pattern happens, and say why.
 - The demo `README.md` is at most ~8 lines: what it shows, the run command (`dotnet test --project demos/NN-name/<Name>.Tests`), links to the pattern note, guide row and proof test.
 - Add both projects to `SeniorNetPatterns.slnx` with `dotnet sln add --solution-folder`.
