@@ -20,6 +20,10 @@
     <Project Path="demos/05-adapter/Adapter.Tests/Adapter.Tests.csproj" />
     <Project Path="demos/05-adapter/Adapter/Adapter.csproj" />
   </Folder>
+  <Folder Name="/demos/07-mediator-pipeline/">
+    <Project Path="demos/07-mediator-pipeline/MediatorPipeline.Tests/MediatorPipeline.Tests.csproj" />
+    <Project Path="demos/07-mediator-pipeline/MediatorPipeline/MediatorPipeline.csproj" />
+  </Folder>
   <Folder Name="/demos/08-result/">
     <Project Path="demos/08-result/ResultPattern.Tests/ResultPattern.Tests.csproj" />
     <Project Path="demos/08-result/ResultPattern/ResultPattern.csproj" />
