@@ -32,7 +32,7 @@ public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception e
 - A header carrying the ID (`traceparent` or the older `X-Correlation-ID`) would show it on successful responses too. The demo keeps it in the error body only; a custom `X-Correlation-ID` is a second ID to generate, pass on and log, where the W3C trace ID already travels by itself.
 
 ## When NOT to use it
-- For **expected** failures such as out of stock or validation: throwing and catching them globally hides business outcomes in exceptions. Return a typed error instead (Result, #8).
+- For **expected** failures such as out of stock or validation: throwing and catching them globally hides business outcomes in exceptions. Return a typed error instead ([Result, #8](08-result.md)).
 - As a substitute for handling an exception where you can actually recover (retry, fall back): catch it there; the global handler is for what nobody could handle.
 
 ## Junior vs senior vs architect view
