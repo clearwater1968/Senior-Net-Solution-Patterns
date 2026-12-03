@@ -1,4 +1,4 @@
-using AcmePay;
+using Adapter.AcmePay;
 
 namespace Adapter.Tests.Naive;
 

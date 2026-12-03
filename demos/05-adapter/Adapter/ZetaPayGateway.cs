@@ -1,4 +1,4 @@
-using ZetaPay;
+using Adapter.ZetaPay;
 
 namespace Adapter;
 

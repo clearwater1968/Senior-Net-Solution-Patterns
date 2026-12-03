@@ -1,8 +1,8 @@
-// A stand-in for a payment provider's SDK package. Its namespace is the vendor's, not ours,
+// A stand-in for a payment provider's SDK package. It has its own namespace, apart from our code,
 // because in a real app these types arrive from a NuGet package we do not control.
-namespace AcmePay;
+namespace Adapter.AcmePay;
 
-// AcmePay wants the amount in the currency's minor unit (cents) as a whole number.
+// AcmePay wants the amount as a whole number of cents.
 public record AcmeChargeRequest(string MerchantReference, long AmountInCents, string CurrencyCode);
 
 // AcmePay's client: it takes a request object and answers with a status string.

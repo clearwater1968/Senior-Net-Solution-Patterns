@@ -10,7 +10,7 @@ Checkout charges the customer through AcmePay. The obvious code calls `AcmePayCl
 
 ## How it looks in .NET
 - `IPaymentGateway.Charge(orderId, amount, currency)` returns our own `PaymentResult`; `CheckoutService` takes only `IPaymentGateway`.
-- `AcmePayGateway` and `ZetaPayGateway` each wrap one vendor client (`AcmePay/`, `ZetaPay/`, in the vendors' own namespaces) and are the only classes that name it. DI picks one: `services.AddSingleton<IPaymentGateway, AcmePayGateway>()`.
+- `AcmePayGateway` and `ZetaPayGateway` each wrap one vendor client (`AcmePay/`, `ZetaPay/`, each in its own namespace) and are the only classes that name it. DI picks one: `services.AddSingleton<IPaymentGateway, AcmePayGateway>()`.
 - In the demo: the `// PATTERN:` lines are the cents conversion and status mapping in `AcmePayGateway` and the `Ok` mapping in `ZetaPayGateway`.
 
 ```csharp

@@ -1,7 +1,7 @@
 // A stand-in for a second payment provider's SDK package, deliberately shaped unlike AcmePay's:
 // a decimal amount instead of cents, plain arguments instead of a request object,
 // and an Ok flag with a transaction ID instead of a status string.
-namespace ZetaPay;
+namespace Adapter.ZetaPay;
 
 public record ZetaPayment(string Reference, decimal Amount, string Currency);
 

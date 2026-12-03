@@ -1,8 +1,8 @@
-using AcmePay;
+using Adapter.AcmePay;
 using Adapter.Tests.Naive;
+using Adapter.ZetaPay;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
-using ZetaPay;
 
 namespace Adapter.Tests;
 
