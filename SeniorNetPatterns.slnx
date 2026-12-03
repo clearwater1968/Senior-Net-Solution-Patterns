@@ -12,4 +12,8 @@
     <Project Path="demos/03-strategy/Strategy.Tests/Strategy.Tests.csproj" />
     <Project Path="demos/03-strategy/Strategy/Strategy.csproj" />
   </Folder>
+  <Folder Name="/demos/04-decorator/">
+    <Project Path="demos/04-decorator/Decorator.Tests/Decorator.Tests.csproj" />
+    <Project Path="demos/04-decorator/Decorator/Decorator.csproj" />
+  </Folder>
 </Solution>
