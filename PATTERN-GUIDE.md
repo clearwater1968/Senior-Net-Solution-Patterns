@@ -32,6 +32,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| An `if`/`switch` on customer type keeps growing, and every new type means editing code that already works | Strategy (#3): one class per rule behind one interface, all registered in DI | More types to navigate: the rule set is no longer on one screen | [note](docs/patterns/03-strategy.md) · [demo](demos/03-strategy/) · [proof](demos/03-strategy/Strategy.Tests/ProofTests.cs) |
+| A new customer type gets the wrong price with no error, because it fell through to a `default` branch | Strategy (#3): look the rule up by type and fail loudly when none is registered | An unknown type now throws, so every type needs a rule before it goes live | [note](docs/patterns/03-strategy.md#the-problem) · [demo](demos/03-strategy/) · [proof](demos/03-strategy/Strategy.Tests/ProofTests.cs) |
 
 ## Integration & reliability
 
