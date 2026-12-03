@@ -41,6 +41,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| Vendor SDK types (request classes, status strings, amounts in cents) are spread through our business code | Adapter (#5): our own interface, shaped by the domain, with one adapter class per vendor | One more interface and a class per vendor, and the translation (units, rounding) needs care | [note](docs/patterns/05-adapter.md) · [demo](demos/05-adapter/) · [proof](demos/05-adapter/Adapter.Tests/ProofTests.cs) |
+| Switching payment provider would mean rewriting checkout, not just changing configuration | Adapter (#5): business code depends on `IPaymentGateway`; DI picks the vendor's adapter | The interface must fit every vendor, so it cannot use any one vendor's shape | [note](docs/patterns/05-adapter.md) · [demo](demos/05-adapter/) · [proof](demos/05-adapter/Adapter.Tests/ProofTests.cs) |
 
 ## Performance
 

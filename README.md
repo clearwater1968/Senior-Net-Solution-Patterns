@@ -41,7 +41,7 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #2 | Options | `demos/02-options/` | done |
 | #3 | Strategy | `demos/03-strategy/` | done |
 | #4 | Decorator | `demos/04-decorator/` | done |
-| #5 | Adapter | `demos/05-adapter/` | not started |
+| #5 | Adapter | `demos/05-adapter/` | done |
 | #6 | CQRS | `demos/06-cqrs/` | not started |
 | #7 | Mediator + pipeline | `demos/07-mediator-pipeline/` | not started |
 | #8 | Result | `demos/08-result/` | not started |
