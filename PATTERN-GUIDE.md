@@ -29,6 +29,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| My API answers 500 when an order is simply out of stock, so the client cannot tell an empty shelf from a crash | Result (#8): return a typed `Error` and map its kind to a `ProblemDetails` status (409 here) in one place at the edge | Every caller must check the result; C# does not force it | [note](docs/patterns/08-result.md) · [demo](demos/08-result/) · [proof](demos/08-result/ResultPattern.Tests/ProofTests.cs) |
+| My handlers throw exceptions for ordinary business rules, and nothing in their signature says they can fail | Result (#8): return `Result<T>`, keep exceptions for the truly unexpected | More code at each call site than a `throw`, and one more shared type | [note](docs/patterns/08-result.md) · [demo](demos/08-result/) · [proof](demos/08-result/ResultPattern.Tests/ProofTests.cs) |
 
 ## Business rules & data
 
