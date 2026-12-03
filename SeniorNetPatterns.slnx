@@ -8,4 +8,8 @@
     <Project Path="demos/02-options/OptionsPattern.Tests/OptionsPattern.Tests.csproj" />
     <Project Path="demos/02-options/OptionsPattern/OptionsPattern.csproj" />
   </Folder>
+  <Folder Name="/demos/03-strategy/">
+    <Project Path="demos/03-strategy/Strategy.Tests/Strategy.Tests.csproj" />
+    <Project Path="demos/03-strategy/Strategy/Strategy.csproj" />
+  </Folder>
 </Solution>
