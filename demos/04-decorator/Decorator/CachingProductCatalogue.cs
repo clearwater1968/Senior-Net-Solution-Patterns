@@ -7,7 +7,7 @@ namespace Decorator;
 // Prices are kept for the decorator's lifetime: expiry and invalidation belong to cache-aside, not here.
 public class CachingProductCatalogue(IProductCatalogue inner) : IProductCatalogue
 {
-    // Concurrent: the decorator is a singleton, so orders placed in parallel read and fill it at once.
+    // Concurrent: one decorator instance may serve orders placed in parallel, which read and fill the cache at once.
     private readonly ConcurrentDictionary<string, decimal> _pricesBySku = new();
 
     // PATTERN: a hit returns the stored price; only a miss calls the wrapped catalogue, so the slow source is asked once per product.

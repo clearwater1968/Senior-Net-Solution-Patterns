@@ -44,6 +44,6 @@ public class ProofTests
 
         // One trip to the slow source, and the cached price is the one it returned.
         Assert.Equal(1, provider.GetRequiredService<CountingProductCatalogue>().Calls);
-        Assert.All(prices, price => Assert.Equal(12.50m, price));
+        Assert.All(prices, price => Assert.Equal(CountingProductCatalogue.Price, price));
     }
 }
