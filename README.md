@@ -44,7 +44,7 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #5 | Adapter | `demos/05-adapter/` | done |
 | #6 | CQRS | `demos/06-cqrs/` | not started |
 | #7 | Mediator + pipeline | `demos/07-mediator-pipeline/` | not started |
-| #8 | Result | `demos/08-result/` | not started |
+| #8 | Result | `demos/08-result/` | done |
 | #9 | Vertical slices | `demos/09-vertical-slices/` | done |
 | #10 | Global error handling | `demos/10-global-error-handling/` | done |
 | #11 | Aggregate & value objects | `demos/11-aggregate-value-objects/` | not started |
