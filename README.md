@@ -38,7 +38,7 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | # | Pattern | Demo folder | Status |
 |---|---|---|---|
 | #1 | DI & lifetimes | `demos/01-dependency-injection/` | done |
-| #2 | Options | `demos/02-options/` | not started |
+| #2 | Options | `demos/02-options/` | done |
 | #3 | Strategy | `demos/03-strategy/` | not started |
 | #4 | Decorator | `demos/04-decorator/` | not started |
 | #5 | Adapter | `demos/05-adapter/` | not started |
