@@ -14,12 +14,13 @@ public class ProofTests
             .AddNaiveOrdering()
             .BuildServiceProvider();
 
-        PlaceOrderInNewScope(provider, "ORD-1");
-        var secondRequestPending = PlaceOrderInNewScope(provider, "ORD-2");
+        var firstRequest = PlaceOrderInNewScope(provider, "ORD-1");
+        var secondRequest = PlaceOrderInNewScope(provider, "ORD-2");
 
-        // The second request's unit of work still holds the first request's order:
-        // both scopes got the same OrderingUnitOfWork, captured by the singleton.
-        Assert.Equal(["ORD-1", "ORD-2"], secondRequestPending);
+        // Both scopes got the same OrderingUnitOfWork, captured by the singleton,
+        // so the second request sees the first request's order.
+        Assert.Same(firstRequest.UnitOfWork, secondRequest.UnitOfWork);
+        Assert.Equal(["ORD-1", "ORD-2"], secondRequest.UnitOfWork.PendingOrders);
     }
 
     [Fact]
@@ -32,15 +33,12 @@ public class ProofTests
             .AddOrdering()
             .BuildServiceProvider(validating);
 
-        using var firstScope = provider.CreateScope();
-        using var secondScope = provider.CreateScope();
-        Assert.NotSame(
-            firstScope.ServiceProvider.GetRequiredService<OrderingUnitOfWork>(),
-            secondScope.ServiceProvider.GetRequiredService<OrderingUnitOfWork>());
+        var firstRequest = PlaceOrderInNewScope(provider, "ORD-1");
+        var secondRequest = PlaceOrderInNewScope(provider, "ORD-2");
 
-        PlaceOrderInNewScope(provider, "ORD-1");
-        var secondRequestPending = PlaceOrderInNewScope(provider, "ORD-2");
-        Assert.Equal(["ORD-2"], secondRequestPending);
+        // Each scope got its own OrderingUnitOfWork, so the second request sees only its own order.
+        Assert.NotSame(firstRequest.UnitOfWork, secondRequest.UnitOfWork);
+        Assert.Equal(["ORD-2"], secondRequest.UnitOfWork.PendingOrders);
 
         // The same validation catches the captive dependency at startup, before any request runs.
         // ValidateOnBuild collects every broken registration in an AggregateException.
@@ -50,11 +48,13 @@ public class ProofTests
         Assert.Contains("Cannot consume scoped service", captiveDependency.Message);
     }
 
-    private static IReadOnlyList<string> PlaceOrderInNewScope(IServiceProvider provider, string orderNumber)
+    // Returns the service the request used, so the test can look at the unit of work it held.
+    private static OrderPlacementService PlaceOrderInNewScope(IServiceProvider provider, string orderNumber)
     {
         // One scope stands in for one HTTP request.
         using var scope = provider.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<OrderPlacementService>();
-        return service.PlaceOrder(orderNumber);
+        service.PlaceOrder(orderNumber);
+        return service;
     }
 }

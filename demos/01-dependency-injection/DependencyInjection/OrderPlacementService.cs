@@ -4,10 +4,8 @@ namespace DependencyInjection;
 // the unit of work it receives: see OrderingRegistration.
 public class OrderPlacementService(OrderingUnitOfWork unitOfWork)
 {
-    // Returns the orders pending in this request's unit of work, so a caller can see what it holds.
-    public IReadOnlyList<string> PlaceOrder(string orderNumber)
-    {
-        unitOfWork.Add(orderNumber);
-        return unitOfWork.PendingOrders;
-    }
+    // The unit of work this service holds, so a caller can check which request's unit of work it is.
+    public OrderingUnitOfWork UnitOfWork { get; } = unitOfWork;
+
+    public void PlaceOrder(string orderNumber) => UnitOfWork.Add(orderNumber);
 }
