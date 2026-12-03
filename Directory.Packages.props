@@ -1,0 +1,10 @@
+<Project>
+  <!-- Central Package Management: every package version in one place.
+       Every other package is added by the first demo that needs it. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+</Project>
