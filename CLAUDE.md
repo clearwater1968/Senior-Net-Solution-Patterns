@@ -38,7 +38,7 @@ Follow [brief section 10.1](PLANNING-BRIEF.md#101-inside-a-demo-decided-at-the-k
 - An issue may set a different proof shape; follow it (for example #17 has two proof pairs, and #9 has a single test).
 - `// PATTERN:` comments mark the one to three lines where the pattern happens, and say why.
 - The demo `README.md` is at most ~8 lines: what it shows, the run command (`dotnet test --project demos/NN-name/<Name>.Tests`), links to the pattern note, guide row and proof test.
-- Add both projects to `SeniorNetPatterns.slnx` with `dotnet sln SeniorNetPatterns.slnx add --solution-folder demos/NN-name <project>` (no leading slash: `/demos/NN-name/` fails on SDK 11.0.100; the solution folder still comes out as `/demos/NN-name/`).
+- Add both projects to `SeniorNetPatterns.slnx` in one call: `dotnet sln SeniorNetPatterns.slnx add --solution-folder demos/NN-name --include-references false demos/NN-name/<Name> demos/NN-name/<Name>.Tests`. On SDK 11.0.100, leave out the leading slash (`/demos/NN-name/` fails; the folder still comes out as `/demos/NN-name/`), and keep `--include-references false`: without it, adding the test project also re-adds the project it references, which fails with "already contains a project with the filename" and leaves the test project out.
 
 ## Code rules
 
