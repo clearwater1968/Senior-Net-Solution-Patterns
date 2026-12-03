@@ -1,2 +1,6 @@
 <Solution>
+  <Folder Name="/demos/" />
+  <Folder Name="/demos/00-ci-smoke/">
+    <Project Path="demos/00-ci-smoke/CiSmoke.Tests/CiSmoke.Tests.csproj" />
+  </Folder>
 </Solution>
