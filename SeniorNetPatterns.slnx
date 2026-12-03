@@ -4,4 +4,8 @@
     <Project Path="demos/01-dependency-injection/DependencyInjection.Tests/DependencyInjection.Tests.csproj" />
     <Project Path="demos/01-dependency-injection/DependencyInjection/DependencyInjection.csproj" />
   </Folder>
+  <Folder Name="/demos/02-options/">
+    <Project Path="demos/02-options/OptionsPattern.Tests/OptionsPattern.Tests.csproj" />
+    <Project Path="demos/02-options/OptionsPattern/OptionsPattern.csproj" />
+  </Folder>
 </Solution>
