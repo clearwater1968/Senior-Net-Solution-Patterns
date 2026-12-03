@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <!-- Brings options, configuration binding and the host that runs ValidateOnStart. -->
+    <!-- The one package the issue allows; it brings the Options and configuration-binding APIs AddShipping uses. -->
     <PackageReference Include="Microsoft.Extensions.Hosting" />
   </ItemGroup>
 
