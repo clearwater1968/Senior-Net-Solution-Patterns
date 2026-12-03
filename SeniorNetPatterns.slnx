@@ -20,4 +20,8 @@
     <Project Path="demos/05-adapter/Adapter.Tests/Adapter.Tests.csproj" />
     <Project Path="demos/05-adapter/Adapter/Adapter.csproj" />
   </Folder>
+  <Folder Name="/demos/10-global-error-handling/">
+    <Project Path="demos/10-global-error-handling/GlobalErrorHandling.Tests/GlobalErrorHandling.Tests.csproj" />
+    <Project Path="demos/10-global-error-handling/GlobalErrorHandling/GlobalErrorHandling.csproj" />
+  </Folder>
 </Solution>
