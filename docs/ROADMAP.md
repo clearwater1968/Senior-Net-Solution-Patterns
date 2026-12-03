@@ -22,9 +22,9 @@ Built in local Claude Code sessions; the @claude Action is not installed until i
 
 | Step | Work | Issue | Status |
 |---|---|---|---|
-| 1 | Build skeleton, CI and README (brief section 10.2) | to be linked | not started |
-| 2 | Prerequisites note `docs/patterns/00-prerequisites.md` (can run in parallel with 1) | to be linked | not started |
-| 3 | Install the @claude Action, `docs/WORKING-WITH-CLAUDE.md`, token rotation date (after 1) | to be linked | not started |
+| 1 | Build skeleton, CI and README (brief section 10.2) | [#21](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/21) | not started |
+| 2 | Prerequisites note `docs/patterns/00-prerequisites.md` (can run in parallel with 1) | [#22](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/22) | not started |
+| 3 | Install the @claude Action, `docs/WORKING-WITH-CLAUDE.md`, token rotation date (after 1) | [#23](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/23) | not started |
 
 ## M1 Composition & configuration
 
