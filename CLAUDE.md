@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-Rules for every Claude session and the @claude Action in this repo. The reasons live in [PLANNING-BRIEF.md](PLANNING-BRIEF.md); the terms (demo, proof test, naive version, pattern note, prerequisites note, OrderFlow) are defined in [GLOSSARY.md](GLOSSARY.md). Progress and build order are in [docs/ROADMAP.md](docs/ROADMAP.md).
+Rules for every Claude session in this repo. The reasons live in [PLANNING-BRIEF.md](PLANNING-BRIEF.md); the terms (demo, proof test, naive version, pattern note, prerequisites note, OrderFlow) are defined in [GLOSSARY.md](GLOSSARY.md). Progress and build order are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## How work starts
 
-- Work starts when the owner comments `@claude` on an issue or PR, or opens a local Claude Code session on an issue. Assigning an issue starts nothing.
-- M0 issues are done in local sessions: the Action is installed by the last M0 issue.
+- Work starts when the owner opens a local Claude Code session on an issue, usually with `/implement`. Assigning or commenting on an issue starts nothing: there is no @claude Action ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)).
+- Work on the issue's own branch, never on `main`. If the session starts on `main`, create the branch before the first commit.
 - Never work on an issue with a `wayfinder:` label. If asked to, reply once and stop.
 
 ## Before you start
