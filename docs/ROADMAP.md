@@ -11,19 +11,15 @@ Each milestone is also a [GitHub milestone](https://github.com/clearwater1968/Se
 - **Status** is one of: not started / in progress / done. A pattern is done when its four deliverables are merged (brief section 3): working code, proof test, pattern note and guide rows. The status here matches the README's demo table.
 - Containers come in only from M3, through Testcontainers ([ADR 0002](adr/0002-testcontainers-only-no-compose-or-aspire.md)).
 
-## @claude Action token
-
-- Token rotation date: TBD (placeholder; filled in by M0's "Install the @claude Action" issue). The subscription token expires after one year.
-
 ## M0 Foundation
 
-Built in local Claude Code sessions; the @claude Action is not installed until issue 3.
+Built in local Claude Code sessions, like every issue after it ([ADR 0004](adr/0004-local-sessions-instead-of-the-claude-action.md)).
 
 | Step | Work | Issue | Status |
 |---|---|---|---|
 | 1 | Build skeleton, CI and README (brief section 10.2) | [#21](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/21) | done |
 | 2 | Prerequisites note `docs/patterns/00-prerequisites.md` (can run in parallel with 1) | [#22](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/22) | done |
-| 3 | Install the @claude Action, `docs/WORKING-WITH-CLAUDE.md`, fill in the [token rotation date](#claude-action-token) (after 1) | [#23](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/23) | not started |
+| 3 | Switch to local `/implement` sessions: ADR 0004, `docs/WORKING-WITH-CLAUDE.md` (after 1) | [#23](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/23) | done |
 
 ## M1 Composition & configuration
 

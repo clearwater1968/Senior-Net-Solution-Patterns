@@ -8,7 +8,7 @@ A learning repo for the 20 most common senior C# / .NET business-solution patter
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): milestones, build order and status.
 - [`PLANNING-BRIEF.md`](PLANNING-BRIEF.md): what the project is and why it is built this way.
 - [`docs/patterns/00-prerequisites.md`](docs/patterns/00-prerequisites.md): the junior patterns the demos assume.
-- [`docs/WORKING-WITH-CLAUDE.md`](docs/WORKING-WITH-CLAUDE.md): how to work with the @claude Action in this repo.
+- [`docs/WORKING-WITH-CLAUDE.md`](docs/WORKING-WITH-CLAUDE.md): how an issue is built with a local Claude Code session.
 
 ## Prerequisites
 

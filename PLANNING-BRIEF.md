@@ -2,7 +2,7 @@
 
 *Written 2026-12-02 · Status: agreed direction, ready for the kick-off planning session*
 
-This brief records the decisions made before any code was written. Any person or Claude session working in this repo, including the GitHub Action, should read this file first. If something here conflicts with a later document (roadmap, CLAUDE.md, an issue), the later document wins, but it should say so and update this brief.
+This brief records the decisions made before any code was written. Any person or Claude session working in this repo should read this file first. If something here conflicts with a later document (roadmap, CLAUDE.md, an issue), the later document wins, but it should say so and update this brief.
 
 Companion file: [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md) is the list of the 20 senior patterns, plus the junior and architect lists, with descriptions and learning links. Pattern numbers (#1–#20) in this brief refer to that file.
 
@@ -149,7 +149,7 @@ The "without the pattern" half of a proof uses a **naive version**: the same fea
 
 | Milestone | Content (recommended build order) | Infrastructure | Planning needed |
 |---|---|---|---|
-| **M0 Foundation** | Three issues, built in local Claude Code sessions (the Action is not installed yet): (1) **build skeleton, CI and README** (`global.json`, `Directory.Build.props`, `Directory.Packages.props`, empty `SeniorNetPatterns.slnx`, `ci.yml`, README); (2) **prerequisites note** (`docs/patterns/00-prerequisites.md`, can run in parallel); (3) **install the @claude Action**, after (1), plus `docs/WORKING-WITH-CLAUDE.md` and the token rotation date. See section 10.2. `CLAUDE.md`, `docs/ROADMAP.md`, the notes template and the empty `PATTERN-GUIDE.md` are written by the kick-off hand-off session, not M0 | – | **Kick-off session** (this brief is its input) |
+| **M0 Foundation** | Three issues, built in local Claude Code sessions: (1) **build skeleton, CI and README** (`global.json`, `Directory.Build.props`, `Directory.Packages.props`, empty `SeniorNetPatterns.slnx`, `ci.yml`, README); (2) **prerequisites note** (`docs/patterns/00-prerequisites.md`, can run in parallel); (3) ~~**install the @claude Action**, after (1), plus `docs/WORKING-WITH-CLAUDE.md` and the token rotation date~~ **switch to local `/implement` sessions** and rewrite `docs/WORKING-WITH-CLAUDE.md` for that loop ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)). See section 10.2. `CLAUDE.md`, `docs/ROADMAP.md`, the notes template and the empty `PATTERN-GUIDE.md` are written by the kick-off hand-off session, not M0 | – | **Kick-off session** (this brief is its input) |
 | **M1 Composition & configuration** | #1 DI & lifetimes → #2 Options → #3 Strategy → #4 Decorator → #5 Adapter | None | Kick-off writes the issues |
 | **M2 Request flow & structure** | #10 Global error handling → #8 Result → #7 Mediator + pipeline → #9 Vertical slices | None (Minimal API, `WebApplicationFactory`) | Each demo planned when its issue is written (≤ 15 min) |
 | **M3 Domain & data** | #11 Aggregate & value objects → #12 Domain events → #14 Specification → #13 Repository vs DbContext → #6 CQRS → #15 Optimistic concurrency | None at first, then Postgres via Testcontainers | Same |
@@ -175,11 +175,11 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 /global.json                 .NET SDK pin and the Microsoft Testing Platform runner
 /Directory.Build.props       Shared build settings (net11.0, nullable, warnings as errors)
 /Directory.Packages.props    Central Package Management: every package version in one place
-/docs/WORKING-WITH-CLAUDE.md How to work with the @claude Action in this repo
+/docs/WORKING-WITH-CLAUDE.md How an issue is built with a local Claude Code session
 /PATTERN-GUIDE.md            Problem-first decision guide (root, easy to find)
 /PLANNING-BRIEF.md           This document
 /dotnet-senior-patterns.md   Pattern list with learning links
-/CLAUDE.md                   Conventions for Claude sessions and the GitHub Action
+/CLAUDE.md                   Conventions for Claude sessions
 /docs/ROADMAP.md             Milestones, status, links to issues
 /docs/patterns/              One interview note per pattern (01-…md to 20-…md), plus 00-prerequisites.md for the junior patterns and _TEMPLATE.md
 /GLOSSARY.md                 Project terms: demo, proof test, pattern note, OrderFlow
@@ -219,7 +219,8 @@ demos/15-optimistic-concurrency/
 - Each demo PR adds its two projects to `SeniorNetPatterns.slnx` with `dotnet sln add --solution-folder`.
 - `.github/workflows/ci.yml` runs on pull requests and pushes to `main`, on `ubuntu-24.04`. It uses `actions/setup-dotnet` with `global-json-file`, runs `dotnet build -c Release`, then `dotnet test --solution SeniorNetPatterns.slnx -c Release --no-build`. The test step is skipped while no `*.Tests.csproj` exists, because `dotnet test` crashes on a solution with no test projects. No coverage and no caching. ~~The owner makes CI a required check on `main`.~~ CI is advisory: the owner checks it is green before merging.
   *Note (2026-12-03): GitHub Free has no branch protection on private repos, so CI is not a required check ([ADR 0003](docs/adr/0003-ci-is-advisory-no-required-check.md)).*
-- The Action's install PR from `/install-github-app` is edited **before it is merged** to add the section 11 guards, so they are live from the first run. Acceptance includes: an `@claude` comment on a `wayfinder:` issue starts no run.
+- ~~The Action's install PR from `/install-github-app` is edited **before it is merged** to add the section 11 guards, so they are live from the first run. Acceptance includes: an `@claude` comment on a `wayfinder:` issue starts no run.~~
+  *Note (2026-12-03): the Action is not installed; issues are built in local sessions ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)).*
 - The README has one paragraph on what the repo is, links (guide first, then the roadmap, this brief, the prerequisites note and `docs/WORKING-WITH-CLAUDE.md`), the prerequisites, how to run everything and one demo, and a 20-row demo table with a status column.
 
 ## 11. Way of working
@@ -233,8 +234,8 @@ demos/15-optimistic-concurrency/
 3. ~~**Reliability deep dive.**~~ *(superseded)* Decide the outbox publishing approach, message format, consumer deduplication storage, and exactly how crashes and duplicates are simulated.
 4. Other milestones get their issues written at the end of the previous milestone, without a separate session.
 
-### Issues (for the GitHub Action)
-Every run of the Action starts with no memory, so each issue must be **self-contained**:
+### Issues
+Every Claude session starts with no memory, so each issue must be **self-contained**:
 - Goal, and which pattern numbers it covers.
 - Scope: what is in and what is explicitly out.
 - Acceptance criteria, including the proof test that must pass.
@@ -242,6 +243,7 @@ Every run of the Action starts with no memory, so each issue must be **self-cont
 - Links to this brief, the roadmap and any relevant ADR in `docs/adr/`.
 
 **How the Action is set up (decided at the kick-off, 2026-12-02).**
+*Note (2026-12-03): superseded, the Action is not installed. Each issue is built in a local Claude Code session with `/implement` on its own branch, and the owner merges ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)). Kept below for the record, and as the guard list if the Action is ever installed.*
 - It authenticates with a **subscription token** (`CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`), not an API key. The ceiling is **$0 on top of the Claude plan**: paid usage credits stay off, so a run that hits a limit stops. GitHub Actions minutes stay inside the free allowance.
 - Only the **`@claude` mention workflow** is installed. There is no automatic PR review, because my own review is the learning step.
 - A run starts only from an **`@claude` comment by the owner** on an issue or PR. The workflow has no `issues:` events, checks `author_association == 'OWNER'`, and skips any issue with a `wayfinder:` label.
@@ -283,7 +285,7 @@ Merging without understanding defeats the purpose. Before merging each PR:
 
 1. ~~Docker Compose now and Aspire later, or Aspire from the start?~~ Decided 2026-12-02: **Testcontainers only**, no Compose and no Aspire ([ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md)).
 2. Should the outbox crash proof use process-level simulation (stop the publisher) or an in-test fault hook?
-3. ~~How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?~~ Decided 2026-12-02: a **subscription token**, $0 extra, owner-only `@claude` comments. See "How the Action is set up" in section 11.
+3. ~~How should Claude be authenticated for the GitHub Action: an Anthropic API key or a Claude subscription token as a repository secret?~~ Decided 2026-12-02: a **subscription token**, $0 extra, owner-only `@claude` comments. See "How the Action is set up" in section 11. Superseded 2026-12-03: no Action, local sessions ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)).
 4. ~~Should the junior-level patterns get short notes too, or only a mention in the guide?~~ Decided 2026-12-02: one combined **prerequisites note** (`docs/patterns/00-prerequisites.md`, all seven, no demos), written in M0, plus one line in the guide. See section 5.
 5. ~~Any personal time budget per milestone to keep issues sized right?~~ Decided 2026-12-02: about **3 hours per week**.
 
@@ -292,4 +294,4 @@ Merging without understanding defeats the purpose. Before merging each PR:
 1. Create an empty GitHub repository and clone it.
 2. Add `PLANNING-BRIEF.md` (this file) and `dotnet-senior-patterns.md` to the root and commit them.
 3. Open Claude Code in the repository and start the kick-off: *"Read PLANNING-BRIEF.md and dotnet-senior-patterns.md. Run the kick-off planning: resolve the open questions with me, then create docs/ROADMAP.md, CLAUDE.md, the notes template, the PATTERN-GUIDE.md skeleton, and GitHub issues for M0 and M1. No application code yet."*
-4. After M0 is merged, run `/install-github-app` in Claude Code to set up the GitHub Action, choose the subscription token and only the `@claude` mention workflow, then start work by commenting `@claude` on an issue.
+4. ~~After M0 is merged, run `/install-github-app` in Claude Code to set up the GitHub Action, choose the subscription token and only the `@claude` mention workflow, then start work by commenting `@claude` on an issue.~~ After M0 is merged, start each issue with a branch and `/implement` in a local Claude Code session ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)).

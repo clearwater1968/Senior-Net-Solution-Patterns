@@ -1,37 +1,35 @@
-# Working with the @claude Action
+# Working with Claude
 
-How M1+ work gets done in this repo. The rules the Action follows are in [`CLAUDE.md`](../CLAUDE.md); why it is set up this way is in [brief section 11](../PLANNING-BRIEF.md#11-way-of-working).
+How an issue gets built in this repo: one local Claude Code session per issue. There is no @claude Action ([ADR 0004](adr/0004-local-sessions-instead-of-the-claude-action.md)). The rules every session follows are in [`CLAUDE.md`](../CLAUDE.md); the reasons are in [brief section 11](../PLANNING-BRIEF.md#11-way-of-working).
 
 ## The loop
 
-1. The owner comments `@claude` on an issue. Nothing else starts a run: not opening, editing, labelling or assigning an issue, and not a comment by anyone else.
-2. One run starts (one at a time; a second comment waits). Claude reads the brief, the roadmap and the issue, and works on a branch.
-3. Claude opens a PR, or posts a Create-PR link, that closes the issue.
-4. The owner reviews it: reads the code and the pattern note, and asks questions as review comments with `@claude` in them. **This review is the learning step.**
-5. The owner merges. Claude never merges.
+1. Update `main` and create the issue's branch: `git switch main`, `git pull`, `git switch -c <nn-short-name>`. `/implement` commits to whatever branch is checked out, so the branch comes first.
+2. Start a Claude Code session in the repo and run `/implement #NN`. Claude reads the brief, the roadmap and the issue, builds it test-first, runs a code review and commits.
+3. Ask Claude to push and open the PR, with the description written by `/pr`. The description records the decisions and trade-offs.
+4. Review the PR: read the code and the pattern note, and ask about anything unclear. **This review is the learning step.**
+5. Check that CI's `build-and-test` is green (GitHub doesn't enforce it: [ADR 0003](adr/0003-ci-is-advisory-no-required-check.md)), then merge it yourself. Claude never merges.
 
-Issues with a `wayfinder:` label are never worked on: an `@claude` comment there starts no run.
+Issues with a `wayfinder:` label are never worked on: Claude replies once and stops.
 
-## Comments to write
+## What to say
 
-- To start an issue: `@claude please implement this issue.` The issue already holds the scope, so keep the comment short.
-- To change a PR: comment on the PR or on a line, saying what to change and why, for example `@claude rename NaiveStock to NaiveReserveStock to match the brief.`
-- To ask: `@claude why does the proof test use two DbContexts?` Claude answers in a comment and changes nothing unless asked.
+- To start: `/implement #24`. The issue holds the scope, so nothing else is needed.
+- To change something: say what and why, for example `rename NaiveStock to NaiveReserveStock to match the brief`.
+- To learn: `why does the proof test use two DbContexts?` Claude answers and changes nothing unless asked.
+- To keep a question on record, ask it as a PR review comment, then paste it into the session.
 
-## While a run works
+## While a session works
 
-- Claude posts a comment with a progress checklist and updates it as it goes. The run shows in the repo's **Actions** tab under **Claude Code**.
-- CI runs on the PR like on any other. Check that `build-and-test` is green before merging: GitHub doesn't enforce it on this private repo ([ADR 0003](adr/0003-ci-is-advisory-no-required-check.md)).
+- The task list under Claude's latest message shows the plan and the current step.
+- Claude may ask when the issue is unclear, rather than guess. Answer in the session, or update the issue if the answer changes its scope.
 
-## When a run stops
+## When a session stops
 
-A run stops at the plan's usage limit (paid usage credits are off), after **30 minutes**, or after **40 turns**. The progress comment then shows where it ended, and the branch keeps any commits it pushed.
-
-- Usage limit: wait for the limit to reset, then comment `@claude continue` on the PR or issue.
-- Timeout or max turns: the task was too big for one run. Comment `@claude continue with <the next part>`, or split the issue.
+- Usage limit reached: wait for the reset, then say `continue`. The branch keeps every commit made so far.
+- Session closed or context lost: start a new session on the same branch, and say which issue and what is left.
+- Too big for one sitting: split the issue, and finish the PR for the part that is done.
 
 ## Links
 
-- [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions): setup, configuration and troubleshooting.
-- [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action): the action's inputs and examples.
-- Token rotation: the date is on the roadmap's [@claude Action token](ROADMAP.md#claude-action-token) line.
+- [Claude Code docs](https://code.claude.com/docs/en/overview): sessions, skills and slash commands.
