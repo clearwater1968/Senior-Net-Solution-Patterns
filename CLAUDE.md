@@ -1,0 +1,58 @@
+# CLAUDE.md
+
+Rules for every Claude session and the @claude Action in this repo. The reasons live in [PLANNING-BRIEF.md](PLANNING-BRIEF.md); the terms (demo, proof test, naive version, pattern note, prerequisites note, OrderFlow) are defined in [GLOSSARY.md](GLOSSARY.md). Progress and build order are in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## How work starts
+
+- Work starts when the owner comments `@claude` on an issue or PR, or opens a local Claude Code session on an issue. Assigning an issue starts nothing.
+- M0 issues are done in local sessions: the Action is installed by the last M0 issue.
+- Never work on an issue with a `wayfinder:` label. If asked to, reply once and stop.
+
+## Before you start
+
+- Read [PLANNING-BRIEF.md](PLANNING-BRIEF.md), [docs/ROADMAP.md](docs/ROADMAP.md) and the issue.
+- When the issue is unclear, ask in a comment instead of guessing.
+- Stay within the issue's scope. Raise anything else as a suggested follow-up issue in the PR description.
+
+## What a pattern PR delivers
+
+All four, in one PR ([brief section 3](PLANNING-BRIEF.md#3-what-done-means-for-each-pattern)):
+
+1. **Working code**: a standalone demo in `demos/NN-name/`, the smallest code that shows the pattern, using OrderFlow nouns.
+2. **Proof test**: the `ProofTests` pair described below.
+3. **Pattern note**: `docs/patterns/NN-name.md`, from the template in `docs/patterns/`.
+4. **Guide rows**: one or more symptom rows in the root `PATTERN-GUIDE.md`, linking note, demo and proof test.
+
+## Demo layout
+
+Follow [brief section 10.1](PLANNING-BRIEF.md#101-inside-a-demo-decided-at-the-kick-off-2026-12-02):
+
+- `demos/NN-name/` holds `README.md`, a class library (or a Minimal API for HTTP-edge patterns) and its xUnit v3 test project. The folder keeps the pattern number, not the build position.
+- Project names are the pattern name in PascalCase (`OptimisticConcurrency`, `OptimisticConcurrency.Tests`), with no `src/` or `tests/` levels. Namespaces match project names.
+- One `ProofTests` class with a pair of tests, both passing:
+  - `Without_<pattern>_<bad outcome>` runs the naive version and asserts the problem happens.
+  - `With_<pattern>_<good outcome>` runs the demo's code and asserts the fix.
+  - Where a naive version makes no sense, one test that fails if the pattern is removed.
+- The naive version lives in the test project's `Naive/` folder, with type names starting with `Naive`, never in the demo's main project.
+- Only the proof tests, plus one extra test per variant where the pattern has variants (for example one per strategy in #3).
+- `// PATTERN:` comments mark the one to three lines where the pattern happens, and say why.
+- The demo `README.md` is at most ~8 lines: what it shows, the run command (`dotnet test --project demos/NN-name/<Name>.Tests`), links to the pattern note, guide row and proof test.
+- Add both projects to `SeniorNetPatterns.slnx` with `dotnet sln add --solution-folder`.
+
+## Code rules
+
+- Prefer clarity over cleverness: this is teaching code. Comment why, not what.
+- Demos share no code. Copy small types on purpose; keep them copied rather than adding a shared library.
+- The root build files (`global.json`, `Directory.Build.props`, `Directory.Packages.props`) are the one thing demos share. They hold settings, never code.
+- Hand-roll the pattern being taught. Libraries that hide it (MediatR, MassTransit, ErrorOr and the like) get a mention in the pattern note only.
+- Everything runs locally and in CI: no Azure or other cloud services, no front-end code.
+
+## Protected files
+
+Don't edit `.github/workflows/`, `PLANNING-BRIEF.md`, `docs/adr/` or `global.json`, and don't change package versions, unless the issue says so. If a decision in the brief has to change, add a short ADR in `docs/adr/` and update the brief.
+
+## Finishing
+
+- Run `dotnet build` and the demo's `dotnet test --project …` before pushing.
+- Finish with a branch and a PR (or the Create-PR link). Never merge: the owner's review is the learning step.
+- The PR description explains the decisions and trade-offs made, not just what changed.
