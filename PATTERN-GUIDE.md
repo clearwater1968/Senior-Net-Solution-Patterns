@@ -29,6 +29,9 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| My API answers a crash with an empty 500, so the client has nothing to report but the time | Global error handling (#10): one `IExceptionHandler` plus `AddProblemDetails()`, so every crash returns the same problem+json body | One place decides every crash response, and the body is vague on purpose: the detail lives only in the log | [note](docs/patterns/10-global-error-handling.md) · [demo](demos/10-global-error-handling/) · [proof](demos/10-global-error-handling/GlobalErrorHandling.Tests/ProofTests.cs) |
+| A customer reports an error, and I can't tell which entry in the logs is theirs | Global error handling (#10): the request's trace ID as the correlation ID in the problem body, matching the caller's `traceparent` and the log scope | The ID is only as useful as the log search behind it; a header echo is extra work if clients need it on success too | [note](docs/patterns/10-global-error-handling.md) · [demo](demos/10-global-error-handling/) · [proof](demos/10-global-error-handling/GlobalErrorHandling.Tests/ProofTests.cs) |
+| I added an `IExceptionHandler` and my unhandled exceptions stopped appearing in the logs | Global error handling (#10): log inside the handler, because the middleware stops logging once a handler returns `true` | Logging is now the handler's job, so every handler in the chain must remember it | [note](docs/patterns/10-global-error-handling.md) · [demo](demos/10-global-error-handling/) · [proof](demos/10-global-error-handling/GlobalErrorHandling.Tests/ProofTests.cs) |
 
 ## Business rules & data
 
