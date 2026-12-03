@@ -53,7 +53,7 @@ Use OrderFlow nouns and GLOSSARY.md terms. Shape reference: PLANNING-BRIEF.md se
 ## Proof in this repo
 `ProofTests.Without_<pattern>_<bad outcome>` and `ProofTests.With_<pattern>_<good outcome>` <what they run, and what each one shows: the problem without the pattern, the fix with it>.
 
-<!-- Where a naive version makes no sense (for example the #9 architecture test), name the single test
+<!-- Where a naive version makes no sense, name the single test
      and say what it checks: it fails if the pattern is removed. If the issue sets another shape
      (for example #17's two proof pairs), list each test. -->
 

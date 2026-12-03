@@ -29,6 +29,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| My code is organised by layer, so one small feature change touches controllers, services and repositories | Vertical slices (#9): one folder per feature with its endpoint, request and handler | Look-alike code is repeated across slices on purpose, and cross-cutting concerns need a home outside them (#7, #10) | [note](docs/patterns/09-vertical-slices.md) · [demo](demos/09-vertical-slices/) · [proof](demos/09-vertical-slices/VerticalSlices.Tests/ProofTests.cs) |
+| Changing how orders are placed breaks cancelling, because one feature reuses another feature's request or handler | Vertical slices (#9): slices never reference each other, shared code lives outside the features, and an architecture test enforces it | One more test and package, and the shared folder must not grow back into a service layer | [note](docs/patterns/09-vertical-slices.md) · [demo](demos/09-vertical-slices/) · [proof](demos/09-vertical-slices/VerticalSlices.Tests/ProofTests.cs) |
 
 ## Business rules & data
 

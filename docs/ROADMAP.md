@@ -39,10 +39,10 @@ Infrastructure: none (Minimal API, `WebApplicationFactory`). Issues written at t
 
 | # | Pattern | Issue | Status |
 |---|---|---|---|
-| #10 | Global error handling | – | not started |
-| #8 | Result | – | not started |
-| #7 | Mediator + pipeline | – | not started |
-| #9 | Vertical slices | – | not started |
+| #10 | Global error handling | [#50](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/50) | not started |
+| #8 | Result | [#51](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/51) | not started |
+| #7 | Mediator + pipeline | [#52](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/52) | not started |
+| #9 | Vertical slices | [#53](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/53) | done |
 
 ## M3 Domain & data
 

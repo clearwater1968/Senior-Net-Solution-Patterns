@@ -205,7 +205,8 @@ demos/15-optimistic-concurrency/
 - **Proof tests:** one `ProofTests` class with a pair of tests that read as the proof, and both pass:
   - `Without_<pattern>_<bad outcome>` runs the naive version and asserts the problem happens, for example `Without_version_check_two_parallel_reservations_oversell`.
   - `With_<pattern>_<good outcome>` runs the demo's code and asserts the fix, for example `With_version_check_second_reservation_gets_conflict`.
-  - Where a naive version makes no sense (for example the #9 architecture test), there is a single test that would fail if the pattern were removed.
+  - Where a naive version makes no sense, there is a single test that would fail if the pattern were removed.
+    *Note (2026-12-03): the example here was the #9 architecture test; #9 now gets a proof pair, so its rule is seen failing on naive types ([ADR 0005](docs/adr/0005-vertical-slices-gets-a-proof-pair.md)).*
 - **Naive version:** in the test project's `Naive/` folder, with type names starting with `Naive`.
 - **Other tests:** only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
 - **`// PATTERN:` comments** mark the one to three lines where the pattern actually happens, and say *why*. Searching the repo for `PATTERN:` lists them all.
