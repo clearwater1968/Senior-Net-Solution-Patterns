@@ -46,7 +46,7 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #7 | Mediator + pipeline | `demos/07-mediator-pipeline/` | not started |
 | #8 | Result | `demos/08-result/` | done |
 | #9 | Vertical slices | `demos/09-vertical-slices/` | done |
-| #10 | Global error handling | `demos/10-global-error-handling/` | not started |
+| #10 | Global error handling | `demos/10-global-error-handling/` | done |
 | #11 | Aggregate & value objects | `demos/11-aggregate-value-objects/` | not started |
 | #12 | Domain events | `demos/12-domain-events/` | not started |
 | #13 | Repository vs DbContext | `demos/13-repository-vs-dbcontext/` | not started |
