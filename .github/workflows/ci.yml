@@ -18,10 +18,10 @@ jobs:
       - name: Build
         run: dotnet build -c Release
 
-      # dotnet test (SDK 11.0.100) crashes on a solution with no test projects,
+      # dotnet test (the pinned SDK) crashes on a solution with no test projects,
       # so the test step runs only once a *.Tests.csproj exists.
       - name: Look for test projects
-        id: detect
+        id: find-tests
         run: |
           if find . -name '*.Tests.csproj' -not -path './.git/*' | grep -q .; then
             echo "has_tests=true" >> "$GITHUB_OUTPUT"
@@ -31,5 +31,5 @@ jobs:
           fi
 
       - name: Test
-        if: steps.detect.outputs.has_tests == 'true'
+        if: steps.find-tests.outputs.has_tests == 'true'
         run: dotnet test --solution SeniorNetPatterns.slnx -c Release --no-build
