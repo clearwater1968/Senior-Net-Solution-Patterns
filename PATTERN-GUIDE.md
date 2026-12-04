@@ -44,6 +44,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 |---|---|---|---|
 | An `if`/`switch` on customer type keeps growing, and every new type means editing code that already works | Strategy (#3): one class per rule behind one interface, all registered in DI | More types to navigate: the rule set is no longer on one screen | [note](docs/patterns/03-strategy.md) · [demo](demos/03-strategy/) · [proof](demos/03-strategy/Strategy.Tests/ProofTests.cs) |
 | A new customer type gets the wrong price with no error, because it fell through to a `default` branch | Strategy (#3): look the rule up by type and fail loudly when none is registered | An unknown type now throws, so every type needs a rule before it goes live | [note](docs/patterns/03-strategy.md#the-problem) |
+| My handler rejects a valid order as empty, because its query forgot `Include(o => o.Lines)` | Repository vs DbContext (#13): one repository per aggregate root, whose `GetAsync` always loads the whole aggregate | Two interfaces and a class more than querying `DbContext` directly, and the repository still needs a database test | [note](docs/patterns/13-repository-vs-dbcontext.md) · [demo](demos/13-repository-vs-dbcontext/) · [proof](demos/13-repository-vs-dbcontext/RepositoryVsDbContext.Tests/ProofTests.cs) |
+| My repository gains a method for every screen, and simple reads go through it for no reason | Repository vs DbContext (#13): `DbContext` is already a unit of work; query it directly for simple slices and reads, keep repositories for aggregates you change | Each handler writes its own query, so it must load what it needs itself | [note](docs/patterns/13-repository-vs-dbcontext.md) · [demo](demos/13-repository-vs-dbcontext/) · [proof](demos/13-repository-vs-dbcontext/RepositoryVsDbContext.Tests/ProofTests.cs) |
 
 ## Integration & reliability
 
@@ -62,5 +64,6 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 | Temptation | Why it hurts | Do this instead |
 |---|---|---|
 | A mediator and pipeline in a small app with a few endpoints | Every call goes through a dispatcher for steps the app doesn't need yet, and "go to definition" no longer finds the handler | Let the endpoint call the handler and validate there; add a pipeline when several handlers share the same steps ([note](docs/patterns/07-mediator-pipeline.md#when-not-to-use-it)) |
+| A generic `IRepository<T>` and `UnitOfWork` wrapped around `DbContext` | It copies `DbSet<T>` with fewer features, lets callers load order lines without their order, and can't know what each aggregate must `Include` | Use `DbContext` directly; add one repository per aggregate root where loading the whole aggregate in one place pays off ([note](docs/patterns/13-repository-vs-dbcontext.md#trade-offs)) |
 
 <!-- Rows are added by the pattern PR that meets the trap; M5 completes the four traps listed in PLANNING-BRIEF.md section 4. -->
