@@ -40,4 +40,8 @@
     <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects.Tests/AggregateValueObjects.Tests.csproj" />
     <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects/AggregateValueObjects.csproj" />
   </Folder>
+  <Folder Name="/demos/14-specification/">
+    <Project Path="demos/14-specification/SpecificationPattern.Tests/SpecificationPattern.Tests.csproj" />
+    <Project Path="demos/14-specification/SpecificationPattern/SpecificationPattern.csproj" />
+  </Folder>
 </Solution>
