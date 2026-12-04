@@ -20,7 +20,17 @@ app.MapPost("/stock-items/{id:guid}/reservations", async (Guid id, InventoryDbCo
     if (!item.Reserve())
         return Results.Problem(statusCode: StatusCodes.Status409Conflict, title: "Out of stock");
 
-    await db.SaveChangesAsync(cancellationToken);
+    try
+    {
+        await db.SaveChangesAsync(cancellationToken);
+    }
+    // PATTERN: the UPDATE matched 0 rows because Version (xmin) moved since this request read the item: another
+    // reservation saved first. Tell the client to reload and try again instead of overwriting that reservation.
+    catch (DbUpdateConcurrencyException)
+    {
+        return Results.Problem(statusCode: StatusCodes.Status409Conflict, title: "The stock changed; try again");
+    }
+
     return Results.Ok(new { item.Id, item.Available });
 });
 
