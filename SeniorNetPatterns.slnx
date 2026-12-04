@@ -36,4 +36,8 @@
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling.Tests/GlobalErrorHandling.Tests.csproj" />
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling/GlobalErrorHandling.csproj" />
   </Folder>
+  <Folder Name="/demos/15-optimistic-concurrency/">
+    <Project Path="demos/15-optimistic-concurrency/OptimisticConcurrency.Tests/OptimisticConcurrency.Tests.csproj" />
+    <Project Path="demos/15-optimistic-concurrency/OptimisticConcurrency/OptimisticConcurrency.csproj" />
+  </Folder>
 </Solution>
