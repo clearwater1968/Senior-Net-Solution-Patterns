@@ -1,3 +1,4 @@
+using AggregateValueObjects.Tests.Naive;
 using Xunit;
 
 namespace AggregateValueObjects.Tests;
@@ -5,6 +6,24 @@ namespace AggregateValueObjects.Tests;
 public class ProofTests
 {
     private const string ProductId = "KEYBOARD-01";
+
+    [Fact]
+    public void Without_aggregate_an_order_can_reach_invalid_state()
+    {
+        var order = new NaiveOrder { Id = Guid.NewGuid() };
+
+        // A raw int takes any number, so a line for -1 keyboards goes in without complaint.
+        order.Lines.Add(new NaiveOrderLine { ProductId = ProductId, Quantity = -1, UnitPrice = 49.90m });
+        order.IsConfirmed = true;
+
+        // The flag is only data: nothing checks it before the public list is changed.
+        order.Lines.Add(new NaiveOrderLine { ProductId = ProductId, Quantity = 1, UnitPrice = 49.90m });
+
+        Assert.Equal(2, order.Lines.Count);
+        Assert.Equal(-1, order.Lines[0].Quantity);
+        Assert.True(order.IsConfirmed);
+        Assert.Equal(0m, order.Total); // a confirmed order for one keyboard that costs nothing
+    }
 
     [Fact]
     public void With_aggregate_invalid_order_state_cannot_be_created()
