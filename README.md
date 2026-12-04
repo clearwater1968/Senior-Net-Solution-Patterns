@@ -42,16 +42,16 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #3 | Strategy | `demos/03-strategy/` | done |
 | #4 | Decorator | `demos/04-decorator/` | done |
 | #5 | Adapter | `demos/05-adapter/` | done |
-| #6 | CQRS | `demos/06-cqrs/` | not started |
+| #6 | CQRS | `demos/06-cqrs/` | done |
 | #7 | Mediator + pipeline | `demos/07-mediator-pipeline/` | done |
 | #8 | Result | `demos/08-result/` | done |
 | #9 | Vertical slices | `demos/09-vertical-slices/` | done |
 | #10 | Global error handling | `demos/10-global-error-handling/` | done |
-| #11 | Aggregate & value objects | `demos/11-aggregate-value-objects/` | not started |
-| #12 | Domain events | `demos/12-domain-events/` | not started |
-| #13 | Repository vs DbContext | `demos/13-repository-vs-dbcontext/` | not started |
-| #14 | Specification | `demos/14-specification/` | not started |
-| #15 | Optimistic concurrency | `demos/15-optimistic-concurrency/` | not started |
+| #11 | Aggregate & value objects | `demos/11-aggregate-value-objects/` | done |
+| #12 | Domain events | `demos/12-domain-events/` | done |
+| #13 | Repository vs DbContext | `demos/13-repository-vs-dbcontext/` | done |
+| #14 | Specification | `demos/14-specification/` | done |
+| #15 | Optimistic concurrency | `demos/15-optimistic-concurrency/` | done |
 | #16 | Outbox | `demos/16-outbox/` | not started |
 | #17 | Idempotency | `demos/17-idempotency/` | not started |
 | #18 | Resilience | `demos/18-resilience/` | not started |
