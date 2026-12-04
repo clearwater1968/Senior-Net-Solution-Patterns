@@ -8,6 +8,7 @@ public sealed class ReserveStockOnOrderPlaced(OrderingDbContext db) : IDomainEve
     {
         foreach (var line in domainEvent.Lines)
         {
+            // No stock row means nothing to reserve: report it as out of stock, with 0 available.
             var stock = await db.StockItems.FindAsync([line.ProductId], ct)
                 ?? throw new OutOfStockException(line.ProductId, line.Quantity, available: 0);
             stock.Reserve(line.Quantity);
