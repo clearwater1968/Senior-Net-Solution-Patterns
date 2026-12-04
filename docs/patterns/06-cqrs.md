@@ -9,20 +9,22 @@ Commands change state through the domain model (tracked entities, their rules, `
 The catalogue page lists names and prices. The easy read reuses the write model: `db.Products.ToListAsync()`, then map to the page's shape. The page looks right, so nothing fails, but every request selects every column, including a long `Description` the page never shows, and puts every product into the change tracker for changes that never come. The cost grows with the catalogue and shows up as slow pages and memory pressure, not as a bug.
 
 ## How it looks in .NET
-- **Command:** `ChangeProductPrice` loads a tracked `Product`, calls `product.ChangePrice(...)` (which refuses a price of zero or less) and `SaveChangesAsync`. EF Core detects the change and writes it ([Learn: Change tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/)).
+- **Command:** `ChangeProductPrice` loads a tracked `Product`, calls `product.ChangePrice(...)` and `SaveChangesAsync`. EF Core detects the change and writes it ([Learn: Change tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/)).
 - **Query:** `GetCatalogue` projects with `AsNoTracking().Select(p => new CatalogueItem(p.Name, p.Price))`; that projection is the `// PATTERN:` line. Both sides share `CatalogueDbContext` and one table: no mediator, no read model.
 - **Tracking:** a result with no entity types isn't tracked at all, so the projection alone already skips the tracker; `AsNoTracking` states the intent and keeps it true if someone later returns an entity ([Learn: Tracking vs. no-tracking](https://learn.microsoft.com/en-us/ef/core/querying/tracking#tracking-and-custom-projections)).
-- **Seeing the SQL:** the proof captures executed commands with `LogTo(..., [RelationalEventId.CommandExecuted], ...)` ([Learn: Simple logging](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging)). While writing a query, `ToQueryString()` shows its SQL without running it ([API](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.entityframeworkqueryableextensions.toquerystring)), so it can't prove how many commands ran; the proof doesn't use it.
+- **Seeing the SQL:** the proof captures executed commands with `LogTo(..., [RelationalEventId.CommandExecuted], ...)` ([Learn: Simple logging](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging)). While writing a query, `ToQueryString()` returns the SQL it would run, for debugging, without running it ([Learn: ToQueryString](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.entityframeworkqueryableextensions.toquerystring), [Learn: EF Core 5.0 simple logging and diagnostics](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-5.0/whatsnew#simple-logging-and-improved-diagnostics)), so it can't prove how many commands ran; the proof doesn't use it. The comment in the code below is what it prints for the catalogue query on Npgsql.
 - **Database:** Postgres in a Testcontainers container, one database per test, created with `EnsureCreated`. A real app uses [migrations](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/).
 
 ```csharp
-// Command: the write model, tracked, with its rule.
+// Command: the write model, tracked, changed through its method.
 var product = await db.Products.SingleOrDefaultAsync(p => p.Id == productId, ct) ?? throw ...;
 product.ChangePrice(newPrice);
 await db.SaveChangesAsync(ct);
 
-// Query: only what the page shows. ToQueryString() gives
-// SELECT p."Name", p."Price" FROM "Products" AS p ORDER BY p."Name"
+// Query: only what the page shows. For this query, ToQueryString() prints:
+//   SELECT p."Name", p."Price"
+//   FROM "Products" AS p
+//   ORDER BY p."Name"
 await db.Products
     .AsNoTracking()
     .OrderBy(p => p.Name)
