@@ -36,8 +36,20 @@
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling.Tests/GlobalErrorHandling.Tests.csproj" />
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling/GlobalErrorHandling.csproj" />
   </Folder>
+  <Folder Name="/demos/11-aggregate-value-objects/">
+    <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects.Tests/AggregateValueObjects.Tests.csproj" />
+    <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects/AggregateValueObjects.csproj" />
+  </Folder>
+  <Folder Name="/demos/12-domain-events/">
+    <Project Path="demos/12-domain-events/DomainEvents.Tests/DomainEvents.Tests.csproj" />
+    <Project Path="demos/12-domain-events/DomainEvents/DomainEvents.csproj" />
+  </Folder>
   <Folder Name="/demos/13-repository-vs-dbcontext/">
     <Project Path="demos/13-repository-vs-dbcontext/RepositoryVsDbContext.Tests/RepositoryVsDbContext.Tests.csproj" />
     <Project Path="demos/13-repository-vs-dbcontext/RepositoryVsDbContext/RepositoryVsDbContext.csproj" />
+  </Folder>
+  <Folder Name="/demos/14-specification/">
+    <Project Path="demos/14-specification/SpecificationPattern.Tests/SpecificationPattern.Tests.csproj" />
+    <Project Path="demos/14-specification/SpecificationPattern/SpecificationPattern.csproj" />
   </Folder>
 </Solution>
