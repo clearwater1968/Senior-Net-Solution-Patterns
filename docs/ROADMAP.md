@@ -50,12 +50,12 @@ Infrastructure: none at first, then Postgres via Testcontainers. Issues written 
 
 | # | Pattern | Issue | Status |
 |---|---|---|---|
-| #11 | Aggregate & value objects | [#70](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/70) | not started |
-| #12 | Domain events | [#71](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/71) | not started |
-| #14 | Specification | [#72](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/72) | not started |
-| #13 | Repository vs DbContext | [#73](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/73) | not started |
-| #6 | CQRS | [#74](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/74) | not started |
-| #15 | Optimistic concurrency | [#75](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/75) | not started |
+| #11 | Aggregate & value objects | [#70](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/70) | done |
+| #12 | Domain events | [#71](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/71) | done |
+| #14 | Specification | [#72](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/72) | done |
+| #13 | Repository vs DbContext | [#73](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/73) | done |
+| #6 | CQRS | [#74](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/74) | done |
+| #15 | Optimistic concurrency | [#75](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/75) | done |
 
 ## M4 Integration & reliability
 
