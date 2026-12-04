@@ -36,4 +36,8 @@
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling.Tests/GlobalErrorHandling.Tests.csproj" />
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling/GlobalErrorHandling.csproj" />
   </Folder>
+  <Folder Name="/demos/12-domain-events/">
+    <Project Path="demos/12-domain-events/DomainEvents.Tests/DomainEvents.Tests.csproj" />
+    <Project Path="demos/12-domain-events/DomainEvents/DomainEvents.csproj" />
+  </Folder>
 </Solution>
