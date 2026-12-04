@@ -13,6 +13,7 @@ public sealed class StockItem(Guid id, string sku, int available)
 
     // The concurrency token. Npgsql maps a [Timestamp] uint to Postgres' xmin system column, which changes on every
     // update, so EF Core adds "AND xmin = <the value it read>" to the UPDATE. No column is added to the table.
+    // PATTERN: the token is what makes the second writer's UPDATE match no row, so its save fails instead of overwriting.
     [Timestamp]
     public uint Version { get; private set; }
 
