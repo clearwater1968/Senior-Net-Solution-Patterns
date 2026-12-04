@@ -105,6 +105,8 @@ Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about
 
 **Reviewable as of M0.** Any of these can change at the kick-off. If one does, update this table.
 
+*Note (2026-12-04): #12 uses SQLite in-memory to show `SaveChanges` without a container. Postgres stays the only container database, and [ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md) still holds.*
+
 ## 7. The shared vocabulary: OrderFlow
 
 OrderFlow is a made-up order-management business. It is **not an application**: each demo borrows its nouns and scenario from it, so the demos read as one story without sharing code (see [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md) and [`GLOSSARY.md`](GLOSSARY.md)). The areas below show which demo takes its scenario from where.
