@@ -31,6 +31,17 @@ public class ProofTests
     }
 
     [Fact]
+    public void With_specification_listing_and_count_agree()
+    {
+        var listing = CatalogueQueries.Listing(Catalogue, Peripherals);
+        var count = CatalogueQueries.CountInCategory(Catalogue, Peripherals);
+
+        // Both queries take the rule from AvailableToOrderSpecification, so they cannot drift apart.
+        Assert.Equal(["Keyboard", "Mouse"], listing.Select(p => p.Name));
+        Assert.Equal(2, count);
+    }
+
+    [Fact]
     public void Specification_alone_accepts_only_active_products_in_stock()
     {
         var availableToOrder = new AvailableToOrderSpecification();
