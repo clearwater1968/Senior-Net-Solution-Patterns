@@ -105,6 +105,8 @@ Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about
 
 **Reviewable as of M0.** Any of these can change at the kick-off. If one does, update this table.
 
+*Note (2026-12-04): #12 uses SQLite in-memory to show `SaveChanges` without a container. Postgres stays the only container database, and [ADR 0002](docs/adr/0002-testcontainers-only-no-compose-or-aspire.md) still holds.*
+
 ## 7. The shared vocabulary: OrderFlow
 
 OrderFlow is a made-up order-management business. It is **not an application**: each demo borrows its nouns and scenario from it, so the demos read as one story without sharing code (see [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md) and [`GLOSSARY.md`](GLOSSARY.md)). The areas below show which demo takes its scenario from where.
@@ -263,6 +265,8 @@ Merging without understanding defeats the purpose. Before merging each PR:
 - I ask questions as review comments, and Claude answers or adjusts.
 - I can explain the pattern in my own words using the notes' interview questions.
 
+*Note (2026-12-04): for pattern PRs this review can now happen after the merge. Claude merges a pattern PR when it is low-danger and touches only the allowlisted files, and I review it through the milestone's tracking issue ([ADR 0006](docs/adr/0006-claude-merges-low-danger-pattern-prs.md)). Every other PR still waits for my review before the merge.*
+
 ## 12. Conventions to carry into CLAUDE.md
 
 - Read `PLANNING-BRIEF.md`, `docs/ROADMAP.md` and the issue before starting.
@@ -280,6 +284,7 @@ Merging without understanding defeats the purpose. Before merging each PR:
 - Don't edit `.github/workflows/`, `PLANNING-BRIEF.md`, `docs/adr/` or `global.json`, and don't change package versions, unless the issue says so.
 - Run `dotnet build` and the demo's `dotnet test --project …` before pushing.
 - Finish with a branch and a PR (or the Create-PR link). Never merge.
+  *Note (2026-12-04): Claude now merges low-danger pattern PRs itself ([ADR 0006](docs/adr/0006-claude-merges-low-danger-pattern-prs.md)); `CLAUDE.md` holds the rule.*
 - When the issue is unclear, ask in a comment instead of guessing.
 
 ## 13. Open questions for the kick-off
