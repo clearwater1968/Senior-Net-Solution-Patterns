@@ -40,4 +40,8 @@
     <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects.Tests/AggregateValueObjects.Tests.csproj" />
     <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects/AggregateValueObjects.csproj" />
   </Folder>
+  <Folder Name="/demos/12-domain-events/">
+    <Project Path="demos/12-domain-events/DomainEvents.Tests/DomainEvents.Tests.csproj" />
+    <Project Path="demos/12-domain-events/DomainEvents/DomainEvents.csproj" />
+  </Folder>
 </Solution>
