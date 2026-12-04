@@ -27,6 +27,36 @@ public class ProofTests(PostgresFixture postgres) : IClassFixture<PostgresFixtur
         await AssertConfirmedWithLinesIntactAsync(orderId, ct);
     }
 
+    [Fact]
+    public async Task DbContext_version_confirms_the_order()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var orderId = await SeedOrderWithTwoLinesAsync(ct);
+
+        await using (var db = new OrderingDbContext(_options))
+        {
+            await new ConfirmOrderWithDbContext(db).HandleAsync(orderId, ct);
+        }
+
+        await AssertConfirmedWithLinesIntactAsync(orderId, ct);
+    }
+
+    [Fact]
+    public async Task DbContext_query_that_forgets_include_rejects_a_valid_order()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var orderId = await SeedOrderWithTwoLinesAsync(ct);
+
+        await using var db = new OrderingDbContext(_options);
+        // The mistake lives here, in the test, never in the demo: the query has no Include(o => o.Lines).
+        var order = await db.Orders.SingleAsync(o => o.Id == orderId, ct);
+
+        // The order has two lines in the database, but none were loaded, so Confirm() sees an empty order.
+        Assert.Empty(order.Lines);
+        var refused = Assert.Throws<DomainException>(order.Confirm);
+        Assert.Equal("order-has-no-lines", refused.Code);
+    }
+
     private async Task<Guid> SeedOrderWithTwoLinesAsync(CancellationToken ct)
     {
         await using var db = new OrderingDbContext(_options);
