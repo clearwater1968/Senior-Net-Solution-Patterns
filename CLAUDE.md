@@ -59,5 +59,24 @@ Don't edit `.github/workflows/`, `PLANNING-BRIEF.md`, `docs/adr/` or `global.jso
 ## Finishing
 
 - Run `dotnet build` and the demo's `dotnet test --project …` before pushing.
-- Finish with a branch and a PR (or the Create-PR link). Never merge: the owner's review is the learning step.
+- Finish with a branch and a PR (or the Create-PR link).
 - The PR description explains the decisions and trade-offs made, not just what changed.
+- Pattern PRs don't touch the status tables in `README.md` and `docs/ROADMAP.md`; one closing ticket per milestone updates them.
+
+### Merging ([ADR 0006](docs/adr/0006-claude-merges-low-danger-pattern-prs.md))
+
+Merge the PR yourself, with a merge commit, only when all of these hold:
+
+- `/pr`'s Merge Danger says a two-way door with a small blast radius.
+- CI `build-and-test` is green on the PR's latest commit.
+- The code review ran, and every finding is fixed or explained in the PR description.
+- `dotnet build` and the demo's `dotnet test` passed locally.
+- Every changed file is in the allowlist: `demos/NN-name/**`, `docs/patterns/NN-name.md`, `PATTERN-GUIDE.md`, `SeniorNetPatterns.slnx`, or `Directory.Packages.props` with new package lines only (no version changes). Any other file (`CLAUDE.md`, the brief, `docs/adr/`, `.github/workflows/`, `global.json`, `Directory.Build.props`, `README.md`, `docs/ROADMAP.md`, `GLOSSARY.md`) leaves the PR to the owner.
+
+If any condition fails, don't merge: leave the PR open for the owner and say which condition failed.
+
+After a merge:
+
+- With the milestone's first merge, create one tracking issue, for example "Review the merged M3 PRs", with no `ready-for-agent` or `wayfinder:` label. Add a checkbox linking each PR you merge. The owner ticks the boxes after reading each PR and closes the issue.
+- Merge one PR at a time, in ticket order. Before merging the next PR, update it from `main`, resolve conflicts on its branch and wait for CI to go green again.
+- A PR waiting for the owner holds back only the PRs that depend on it.
