@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Logging;
+using Cqrs.Tests.Naive;
 using Xunit;
 
 namespace Cqrs.Tests;
@@ -13,8 +14,27 @@ public class ProofTests(PostgresFixture postgres) : IClassFixture<PostgresFixtur
 
     private readonly Guid _mouseId = Guid.NewGuid();
 
+    // The mouse's price is the one ChangeProductPrice changed from 19.90: both reads must see the write.
     private static readonly CatalogueItem[] ExpectedCatalogue =
         [new("Keyboard", 49.90m), new("Monitor", 199.00m), new("Mouse", 24.90m)];
+
+    // Wide text the catalogue never shows: the naive read pays to load it anyway.
+    private static readonly string LongDescription = string.Concat(Enumerable.Repeat("Product page text. ", 200));
+
+    [Fact]
+    public async Task Without_cqrs_catalogue_read_tracks_products_and_loads_every_column()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await SeedAndChangeMousePriceAsync(ct);
+
+        var sql = new List<string>();
+        await using var db = new CatalogueDbContext(ReadOptions(sql));
+        var catalogue = await new NaiveGetCatalogue(db).HandleAsync(ct);
+
+        Assert.Equal(ExpectedCatalogue, catalogue);
+        Assert.Contains(sql, command => command.Contains("\"Description\""));
+        Assert.Equal(3, db.ChangeTracker.Entries().Count());
+    }
 
     [Fact]
     public async Task With_cqrs_catalogue_read_is_one_untracked_select_of_projected_columns()
@@ -58,6 +78,4 @@ public class ProofTests(PostgresFixture postgres) : IClassFixture<PostgresFixtur
             .UseNpgsql(_connectionString)
             .LogTo(sql.Add, [RelationalEventId.CommandExecuted], LogLevel.Information)
             .Options;
-
-    private static readonly string LongDescription = string.Concat(Enumerable.Repeat("Product page text. ", 200));
 }
