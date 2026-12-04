@@ -36,4 +36,8 @@
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling.Tests/GlobalErrorHandling.Tests.csproj" />
     <Project Path="demos/10-global-error-handling/GlobalErrorHandling/GlobalErrorHandling.csproj" />
   </Folder>
+  <Folder Name="/demos/11-aggregate-value-objects/">
+    <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects.Tests/AggregateValueObjects.Tests.csproj" />
+    <Project Path="demos/11-aggregate-value-objects/AggregateValueObjects/AggregateValueObjects.csproj" />
+  </Folder>
 </Solution>
