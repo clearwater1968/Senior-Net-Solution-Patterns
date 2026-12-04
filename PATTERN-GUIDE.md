@@ -64,6 +64,8 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 
 | I notice that… | Consider | Main trade-off | Links |
 |---|---|---|---|
+| My catalogue page shows names and prices, but its query selects every column, long descriptions included | CQRS (#6): a query handler that projects with `AsNoTracking().Select(...)` into a DTO, so the SQL selects only the columns the page shows | Two shapes per concept: the DTO and its query change with the screen, apart from the entity | [note](docs/patterns/06-cqrs.md) · [demo](demos/06-cqrs/) · [proof](demos/06-cqrs/Cqrs.Tests/ProofTests.cs) |
+| My read-only list puts every product in the change tracker, so a bigger list costs more time and memory for changes that never come | CQRS (#6): commands load tracked entities and save; queries read untracked projections from the same `DbContext` | The read skips the entity, so a rule the entity applies must be repeated in the query or a specification (#14) | [note](docs/patterns/06-cqrs.md) · [demo](demos/06-cqrs/) · [proof](demos/06-cqrs/Cqrs.Tests/ProofTests.cs) |
 
 ## When NOT to
 
@@ -71,5 +73,6 @@ One pattern may appear under several symptoms; one symptom may list alternatives
 |---|---|---|
 | A mediator and pipeline in a small app with a few endpoints | Every call goes through a dispatcher for steps the app doesn't need yet, and "go to definition" no longer finds the handler | Let the endpoint call the handler and validate there; add a pipeline when several handlers share the same steps ([note](docs/patterns/07-mediator-pipeline.md#when-not-to-use-it)) |
 | A generic `IRepository<T>` and `UnitOfWork` wrapped around `DbContext` | It copies `DbSet<T>` with fewer features, lets callers load order lines without their order, and can't know what each aggregate must `Include` | Use `DbContext` directly; add one repository per aggregate root where loading the whole aggregate in one place pays off ([note](docs/patterns/13-repository-vs-dbcontext.md#trade-offs)) |
+| CQRS everywhere: a mediator, a read model and a second database for every feature | A separate read store brings eventual consistency, a sync process and a second database to run, and CRUD screens gain files for no saving | Keep one database and one `DbContext`; split commands from queries in code and project the reads; leave a read store to an architect-level decision ([note](docs/patterns/06-cqrs.md#when-not-to-use-it)) |
 
 <!-- Rows are added by the pattern PR that meets the trap; M5 completes the four traps listed in PLANNING-BRIEF.md section 4. -->
