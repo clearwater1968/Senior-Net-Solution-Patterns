@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A plain class library: the domain model needs no packages, database or host. -->
+
+</Project>
