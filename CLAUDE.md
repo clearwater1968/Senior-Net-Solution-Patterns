@@ -51,6 +51,7 @@ Follow [brief section 10.1](PLANNING-BRIEF.md#101-inside-a-demo-decided-at-the-k
 - The root build files (`global.json`, `Directory.Build.props`, `Directory.Packages.props`) are the one thing demos share. They hold settings, never code.
 - Hand-roll the pattern being taught. Libraries that hide it (MediatR, MassTransit, ErrorOr and the like) get a mention in the pattern note only.
 - Everything runs locally and in CI: no Azure or other cloud services, no front-end code.
+- Every guard or branch in a demo's main project is exercised by a test; otherwise leave it out.
 
 ## Protected files
 
@@ -78,5 +79,6 @@ If any condition fails, don't merge: leave the PR open for the owner and say whi
 After a merge:
 
 - With the milestone's first merge, create one tracking issue, for example "Review the merged M3 PRs", with no `ready-for-agent` or `wayfinder:` label. Add a checkbox linking each PR you merge. The owner ticks the boxes after reading each PR and closes the issue.
+- Never close the tracking issue, even when every box is ticked: only the owner closes it. Sessions use the owner's `gh` account, so GitHub can't show who closed it.
 - Merge one PR at a time, in ticket order. Before merging the next PR, update it from `main`, resolve conflicts on its branch and wait for CI to go green again.
 - A PR waiting for the owner holds back only the PRs that depend on it.
