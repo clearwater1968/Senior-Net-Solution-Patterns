@@ -60,6 +60,10 @@
     <Project Path="demos/15-optimistic-concurrency/OptimisticConcurrency.Tests/OptimisticConcurrency.Tests.csproj" />
     <Project Path="demos/15-optimistic-concurrency/OptimisticConcurrency/OptimisticConcurrency.csproj" />
   </Folder>
+  <Folder Name="/demos/18-resilience/">
+    <Project Path="demos/18-resilience/Resilience.Tests/Resilience.Tests.csproj" />
+    <Project Path="demos/18-resilience/Resilience/Resilience.csproj" />
+  </Folder>
   <Folder Name="/demos/20-cache-aside/">
     <Project Path="demos/20-cache-aside/CacheAside.Tests/CacheAside.Tests.csproj" />
     <Project Path="demos/20-cache-aside/CacheAside/CacheAside.csproj" />
