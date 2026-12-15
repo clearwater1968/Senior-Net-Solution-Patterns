@@ -21,8 +21,6 @@ public sealed class Order(Guid id, string currency)
         // PATTERN: the root checks the rule on every change, so a confirmed order can't be altered.
         if (IsConfirmed)
             throw new DomainException("order-already-confirmed", $"Order {Id} is already confirmed.");
-        if (unitPrice.Currency != Currency)
-            throw new DomainException("currency-mismatch", $"Order {Id} is in {Currency}, not {unitPrice.Currency}.");
 
         _lines.Add(new OrderLine(productId, quantity, unitPrice));
     }

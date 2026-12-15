@@ -25,7 +25,7 @@ public class ProofTests : IAsyncLifetime
         {
             var placeOrder = new NaivePlaceOrder(scope.ServiceProvider.GetRequiredService<OrderingDbContext>());
 
-            // The order's own save succeeds; only the second save, for the stock, fails.
+            // The order's own save succeeds; then Reserve throws, so the second save never runs.
             await Assert.ThrowsAsync<OutOfStockException>(
                 () => placeOrder.Handle(orderId, ProductId, new Quantity(3), ct));
         }
