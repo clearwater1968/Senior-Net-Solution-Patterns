@@ -1,5 +1,7 @@
 # Local Claude Code sessions instead of the @claude Action
 
+*Note (2026-12-15): superseded in part by [ADR 0007](0007-agent-factory-in-github-actions.md). Agents now also run in GitHub Actions, started by the `agent:implement` label; local `/implement` sessions stay available.*
+
 The kick-off (2026-12-02, issues #6, #7 and #11) planned to install the @claude GitHub Action in M0 step 3 (#23): the owner comments `@claude` on an issue, an Action run builds it and opens a PR. On 2026-12-03 we decided **not to install the Action**. Every issue, M1 onwards included, is built in a **local Claude Code session**: the owner creates a branch, runs `/implement` on the issue, and Claude finishes with a PR. The owner reviews and merges by hand, as in M0.
 
 ## Considered Options

@@ -4,7 +4,10 @@ Rules for every Claude session in this repo. The reasons live in [PLANNING-BRIEF
 
 ## How work starts
 
-- Work starts when the owner opens a local Claude Code session on an issue, usually with `/implement`. Assigning or commenting on an issue starts nothing: there is no @claude Action ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)).
+- Work starts in one of two ways:
+  - the owner opens a local Claude Code session on an issue, usually with `/implement`;
+  - the owner adds the `agent:implement` label, and the agent factory builds the issue on a GitHub runner, opens a draft PR and hands it to the review workflow ([ADR 0007](docs/adr/0007-agent-factory-in-github-actions.md), [docs/agents/README.md](docs/agents/README.md)). In a factory run, `.factory/implement/prompt.md` says how the work leaves the runner: commit only, and the workflow pushes, opens the PR and decides on the merge.
+- Assigning an issue or commenting `@claude` starts nothing.
 - Work on the issue's own branch, never on `main`. If the session starts on `main`, create the branch before the first commit.
 - Never work on an issue with a `wayfinder:` label. If asked to, reply once and stop.
 
@@ -55,7 +58,7 @@ Follow [brief section 10.1](PLANNING-BRIEF.md#101-inside-a-demo-decided-at-the-k
 
 ## Protected files
 
-Don't edit `.github/workflows/`, `PLANNING-BRIEF.md`, `docs/adr/` or `global.json`, and don't change package versions, unless the issue says so. If a decision in the brief has to change, add a short ADR in `docs/adr/` and update the brief.
+Don't edit `.github/`, `.factory/`, `.githooks/`, `.claude/`, `PLANNING-BRIEF.md`, `docs/adr/` or `global.json`, and don't change package versions, unless the issue says so. If a decision in the brief has to change, add a short ADR in `docs/adr/` and update the brief.
 
 ## Finishing
 
@@ -72,7 +75,9 @@ Merge the PR yourself, with a merge commit, only when all of these hold:
 - CI `build-and-test` is green on the PR's latest commit.
 - The code review ran, and every finding is fixed or explained in the PR description.
 - `dotnet build` and the demo's `dotnet test` passed locally.
-- Every changed file is in the allowlist: `demos/NN-name/**`, `docs/patterns/NN-name.md`, `PATTERN-GUIDE.md`, `SeniorNetPatterns.slnx`, or `Directory.Packages.props` with new package lines only (no version changes). Any other file (`CLAUDE.md`, the brief, `docs/adr/`, `.github/workflows/`, `global.json`, `Directory.Build.props`, `README.md`, `docs/ROADMAP.md`, `GLOSSARY.md`) leaves the PR to the owner.
+- Every changed file is in the allowlist: `demos/NN-name/**`, `docs/patterns/NN-name.md`, `PATTERN-GUIDE.md`, `SeniorNetPatterns.slnx`, or `Directory.Packages.props` with new package lines only (no version changes). Any other file (`CLAUDE.md`, the brief, `docs/adr/`, `.github/`, `.factory/`, `.githooks/`, `.claude/`, `global.json`, `Directory.Build.props`, `README.md`, `docs/ROADMAP.md`, `GLOSSARY.md`) leaves the PR to the owner.
+
+The factory's review workflow applies the same conditions to its PRs and checks them itself ([ADR 0007](docs/adr/0007-agent-factory-in-github-actions.md)).
 
 If any condition fails, don't merge: leave the PR open for the owner and say which condition failed.
 

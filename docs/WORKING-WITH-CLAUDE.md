@@ -1,6 +1,6 @@
 # Working with Claude
 
-How an issue gets built in this repo: one local Claude Code session per issue. There is no @claude Action ([ADR 0004](adr/0004-local-sessions-instead-of-the-claude-action.md)). The rules every session follows are in [`CLAUDE.md`](../CLAUDE.md); the reasons are in [brief section 11](../PLANNING-BRIEF.md#11-way-of-working).
+How an issue gets built in this repo: one local Claude Code session per issue, described below, or the agent factory on GitHub, started by the `agent:implement` label ([docs/agents/README.md](agents/README.md), [ADR 0007](adr/0007-agent-factory-in-github-actions.md)). Both follow the same rules and the same one-ticket-at-a-time order. The rules every session follows are in [`CLAUDE.md`](../CLAUDE.md); the reasons are in [brief section 11](../PLANNING-BRIEF.md#11-way-of-working).
 
 ## The loop
 
