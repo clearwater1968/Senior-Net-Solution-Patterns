@@ -52,10 +52,10 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #13 | Repository vs DbContext | `demos/13-repository-vs-dbcontext/` | done |
 | #14 | Specification | `demos/14-specification/` | done |
 | #15 | Optimistic concurrency | `demos/15-optimistic-concurrency/` | done |
-| #16 | Outbox | `demos/16-outbox/` | not started |
-| #17 | Idempotency | `demos/17-idempotency/` | not started |
-| #18 | Resilience | `demos/18-resilience/` | not started |
-| #19 | Pub/Sub | `demos/19-pub-sub/` | not started |
-| #20 | Cache-aside | `demos/20-cache-aside/` | not started |
+| #16 | Outbox | `demos/16-outbox/` | done |
+| #17 | Idempotency | `demos/17-idempotency/` | done |
+| #18 | Resilience | `demos/18-resilience/` | done |
+| #19 | Pub/Sub | `demos/19-pub-sub/` | done |
+| #20 | Cache-aside | `demos/20-cache-aside/` | done |
 
 The folder names for 06–14 and 16–20 are proposals that each demo's issue confirms.

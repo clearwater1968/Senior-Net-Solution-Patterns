@@ -63,11 +63,11 @@ Infrastructure: in-memory, a fake API, then RabbitMQ and Postgres. Issues writte
 
 | # | Pattern | Issue | Status |
 |---|---|---|---|
-| #20 | Cache-aside | [#96](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/96) | not started |
-| #18 | Resilience | [#97](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/97) | not started |
-| #19 | Pub/Sub | [#98](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/98) | not started |
-| #16 | Outbox | [#99](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/99) | not started |
-| #17 | Idempotency | [#100](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/100) | not started |
+| #20 | Cache-aside | [#96](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/96) | done |
+| #18 | Resilience | [#97](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/97) | done |
+| #19 | Pub/Sub | [#98](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/98) | done |
+| #16 | Outbox | [#99](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/99) | done |
+| #17 | Idempotency | [#100](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/100) | done |
 
 ## M5 Interview pack
 
