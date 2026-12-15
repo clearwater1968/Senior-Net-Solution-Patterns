@@ -28,6 +28,8 @@ Anything else leaves the PR to the owner: `CLAUDE.md`, the brief, `docs/adr/`, `
 - The owner ticks each box after reading the PR and closes the issue when all are ticked. Questions go in as comments there or as new issues.
 - The next milestone's lessons ticket checks that the issue is closed.
 
+*Note (2026-12-14): only the owner closes the tracking issue; a session adds checkboxes but never closes it. Claude sessions use the owner's `gh` account, so GitHub can't show who closed an issue, and M3's tracking issue #84 was closed before four of its five PRs were merged, with their boxes unticked. Decided in the M3 lessons ticket (#86).*
+
 **Order:** one PR at a time, in ticket order, with a merge commit.
 
 - After each merge, Claude updates the next PR from `main`, resolves conflicts on that branch and waits for CI to go green again.
