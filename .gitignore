@@ -485,3 +485,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Claude Code: the skills under .claude/skills are shared; worktrees and
+# personal settings are not.
+.claude/worktrees/
+.claude/settings.local.json

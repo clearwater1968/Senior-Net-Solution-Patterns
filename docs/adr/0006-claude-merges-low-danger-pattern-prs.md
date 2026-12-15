@@ -37,6 +37,8 @@ Anything else leaves the PR to the owner: `CLAUDE.md`, the brief, `docs/adr/`, `
 
 **Scope:** any session in this repo that finishes with `/pr` (`/implement-spec` or `/implement`). The shared `implement-spec` and `pr` skills are unchanged; the rule lives in this repo's `CLAUDE.md`.
 
+*Note (2026-12-15): the review workflow of [ADR 0007](0007-agent-factory-in-github-actions.md) applies the same conditions and allowlist to the PRs the agent factory opens, checked by the workflow. It accepts only a small blast radius, and adds the checkbox to the tracking issue after each merge.*
+
 ## Considered Options
 
 - **The owner merges everything (the old rule)**: the review stays before the merge, but every pattern PR waits for a review sitting, and the next PR's conflicts with `main` pile up meanwhile.

@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "The review's answer. The workflow posts each comment as an inline comment on the pull request, and merges the pull request only when standards and spec are PASS, the door is two-way, the blast radius is small, missing_rules and comments are empty, and the rest of ADR 0006 holds (allowlisted files, up to date with the base, CI green).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["standards", "spec", "door", "blast_radius", "missing_rules", "comments"],
+  "properties": {
+    "standards": {
+      "description": "The Standards axis, after your fixes: the same call as the verdict's `## Standards:` heading.",
+      "type": "string",
+      "enum": ["PASS", "CHANGES REQUESTED"]
+    },
+    "spec": {
+      "description": "The Spec axis, after your fixes: the same call as the verdict's `## Spec:` heading. NO SPEC when the pull request closes no issue.",
+      "type": "string",
+      "enum": ["PASS", "CHANGES REQUESTED", "NO SPEC"]
+    },
+    "door": {
+      "description": "two-way: reverting the merge undoes the change completely. one-way: something outlives a revert (a package version other demos already depend on, anything outside the repository). When unsure, one-way.",
+      "type": "string",
+      "enum": ["one-way", "two-way"]
+    },
+    "blast_radius": {
+      "description": "How much of the repository the change can break. small: one demo folder, its pattern note, its PATTERN-GUIDE.md rows, its SeniorNetPatterns.slnx lines and new Directory.Packages.props lines. medium: several demos, or code or notes they share. large: anything else (CLAUDE.md, the brief, ADRs, global.json, Directory.Build.props, package version changes, README.md, docs/ROADMAP.md, .github/, .factory/, .githooks/, .claude/). When unsure, the larger.",
+      "type": "string",
+      "enum": ["small", "medium", "large"]
+    },
+    "missing_rules": {
+      "description": "The verdict's `## Rules this review wanted and could not find`, one entry per rule. Empty only when there are none.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "comments": {
+      "description": "One entry per finding you left unfixed. Empty is fine.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "line", "body"],
+        "properties": {
+          "path": {
+            "description": "The file, relative to the repository root, with forward slashes.",
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "description": "A line in the file as it is now, inside a hunk of the diff against the base. A comment outside the hunks is dropped.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "body": {
+            "description": "The finding, in Markdown: the rule or spec line it breaks, and what to do instead.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

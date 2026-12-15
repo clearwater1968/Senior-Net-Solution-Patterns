@@ -1,0 +1,6 @@
+# Shell scripts run on the Linux runners: keep them LF in every checkout, or
+# `/bin/sh^M` stops them before they start.
+*.sh            text eol=lf
+.githooks/*     text eol=lf
+# fake-claude.cmd runs only on Windows.
+*.cmd           text eol=crlf

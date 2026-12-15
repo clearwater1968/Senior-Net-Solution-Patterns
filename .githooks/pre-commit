@@ -1,0 +1,8 @@
+#!/bin/sh
+# Every commit the factory's agents make must build and pass the tests, the
+# same check CI's build-and-test runs. The agent workflows turn this hook on
+# with `git config core.hooksPath .githooks`. It is off in your own clone
+# unless you run that command; the Postgres and RabbitMQ demos need Docker.
+set -e
+dotnet build SeniorNetPatterns.slnx --nologo -v q
+dotnet test --solution SeniorNetPatterns.slnx --no-build

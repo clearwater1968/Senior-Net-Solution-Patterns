@@ -246,6 +246,7 @@ Every Claude session starts with no memory, so each issue must be **self-contain
 - Links to this brief, the roadmap and any relevant ADR in `docs/adr/`.
 
 **How the Action is set up (decided at the kick-off, 2026-12-02).**
+*Note (2026-12-15): agents run in GitHub Actions again, as a label-started agent factory ported from ePostIt, not as the `@claude` mention Action described here ([ADR 0007](docs/adr/0007-agent-factory-in-github-actions.md)).*
 *Note (2026-12-03): superseded, the Action is not installed. Each issue is built in a local Claude Code session with `/implement` on its own branch, and the owner merges ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)). Kept below for the record, and as the guard list if the Action is ever installed.*
 - It authenticates with a **subscription token** (`CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`), not an API key. The ceiling is **$0 on top of the Claude plan**: paid usage credits stay off, so a run that hits a limit stops. GitHub Actions minutes stay inside the free allowance.
 - Only the **`@claude` mention workflow** is installed. There is no automatic PR review, because my own review is the learning step.
