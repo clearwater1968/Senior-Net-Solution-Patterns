@@ -68,7 +68,7 @@ sequenceDiagram
         Q->>C: bad message
         C->>H: HandleAsync
         H--xC: throws
-        C->>Q: reject, put it back
+        C->>Q: reject, count the failure
     end
     Note over Q: 3 failures, the limit is 2
     Q->>D: bad message, reason delivery_limit

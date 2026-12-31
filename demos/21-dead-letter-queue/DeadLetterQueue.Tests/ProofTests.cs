@@ -10,7 +10,7 @@ namespace DeadLetterQueue.Tests;
 public class ProofTests(RabbitMqFixture rabbitMq) : IClassFixture<RabbitMqFixture>
 {
     // Only a test that is about to fail waits this long.
-    private static readonly TimeSpan Limit = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(10);
 
     // Each test gets its own queue, so one test never sees another test's messages.
     private readonly string _queue = $"notifications-{Guid.NewGuid()}";
@@ -44,6 +44,7 @@ public class ProofTests(RabbitMqFixture rabbitMq) : IClassFixture<RabbitMqFixtur
         await new NaiveOrderPlacedConsumer(_handler).StartAsync(channel, _queue, Ct);
 
         // The proof: all 50 attempts went to the bad message. That is well past 20, so nack never reaches the default limit.
+        // For the same reason a dead-letter queue alone wouldn't help this consumer: it also has to reject.
         Assert.Equal(Enumerable.Repeat(bad.OrderId, 50), await WaitForAsync(firstAttempts));
 
         // Only the bad message was in the way: as soon as it can be handled, the good one follows.
@@ -157,7 +158,7 @@ public class ProofTests(RabbitMqFixture rabbitMq) : IClassFixture<RabbitMqFixtur
 
     private async Task WaitForAsync(Task expected)
     {
-        var first = await Task.WhenAny(expected, _consumerBroke.Task).WaitAsync(Limit, Ct);
+        var first = await Task.WhenAny(expected, _consumerBroke.Task).WaitAsync(Timeout, Ct);
         await first; // throws here when the consumer broke
     }
 

@@ -15,7 +15,7 @@ public class FakeOrderPlacedHandler : IOrderPlacedHandler
     private readonly TaskCompletionSource<Guid[]> _firstAttempts = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private int _firstAttemptsCount;
 
-    // The order of each attempt so far, failed ones included.
+    // The order ID of each attempt so far, failed ones included.
     public Guid[] Attempts
     {
         get { lock (_lock) return [.. _attempts]; }
