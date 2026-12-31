@@ -1,5 +1,33 @@
 # 04 · Decorator
 
+## Quick memo: the essence of the pattern
+
+A decorator adds behaviour to a service by wrapping it behind the same interface, so neither the service nor its callers change.
+
+What makes it a decorator is that `CachingProductCatalogue` has two different relationships with the same interface:
+
+- **IS-A:** it implements `IProductCatalogue`, so callers can use it in place of the real catalogue.
+- **HAS-A:** it contains an `IProductCatalogue`, so it can pass the call on to the catalogue it wraps.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class IProductCatalogue {
+        <<interface>>
+        +GetPrice(string sku) decimal
+    }
+    class CachingProductCatalogue {
+        -IProductCatalogue inner
+        +GetPrice(string sku) decimal
+    }
+
+    IProductCatalogue <|.. CachingProductCatalogue : implements (IS-A)
+    CachingProductCatalogue o--> IProductCatalogue : wraps (HAS-A)
+```
+
+## What the demo shows
+
 Shows `CachingProductCatalogue` wrapped around a product catalogue in `AddCatalogue`: the same product priced three times reaches the source once, and neither the catalogue nor its callers change. Two examples:
 
 - [`in-memory/`](in-memory/): the cache lives inside the decorator, so everything is a singleton. Run: `dotnet test --project demos/04-decorator/in-memory/Decorator.Tests` · [Proof test](in-memory/Decorator.Tests/ProofTests.cs)
