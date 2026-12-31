@@ -4,7 +4,7 @@
 
 This brief records the decisions made before any code was written. Any person or Claude session working in this repo should read this file first. If something here conflicts with a later document (roadmap, CLAUDE.md, an issue), the later document wins, but it should say so and update this brief.
 
-Companion file: [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md) is the list of the 20 senior patterns, plus the junior and architect lists, with descriptions and learning links. Pattern numbers (#1–#20) in this brief refer to that file.
+Companion file: [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md) is the list of the 23 senior patterns, plus the junior and architect lists, with descriptions and learning links. Pattern numbers (#1–#23) in this brief refer to that file.
 
 ---
 
@@ -20,14 +20,15 @@ Success means I can answer the interview questions in each pattern's notes witho
 ## 2. Scope
 
 **In scope**
-- The 20 senior patterns, each in its own small, standalone **demo** (`demos/NN-name/`) that uses the shared OrderFlow vocabulary. See [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md).
+- The 23 senior patterns, each in its own small, standalone **demo** (`demos/NN-name/`) that uses the shared OrderFlow vocabulary. See [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md).
+  *Note (2026-12-31): the scope was 20 patterns until M5; #21, #22 and #23 were added as M6, and the list is closed again at 23 ([ADR 0008](docs/adr/0008-three-more-patterns-after-the-first-20.md)).*
 - Interview notes for every pattern.
 - A problem-first decision guide in the repo root.
 - Automated tests that *prove* each pattern's value.
 
 **Later (separate planning)**
 - The architect track: modular monolith, extracting a service, saga, strangler fig, and so on.
-- An optional **combined demo** showing several patterns working together (for example outbox, pub/sub and idempotent consumer in one flow), after all 20 demos exist.
+- An optional **combined demo** showing several patterns working together (for example outbox, pub/sub and idempotent consumer in one flow), after all 23 demos exist.
 
 **Out of scope**
 - Any front end. The API is exercised with `.http` files and an OpenAPI UI (Scalar).
@@ -112,11 +113,11 @@ Notes are short: about 1.5 screens, with a soft cap of **about 60 lines** (about
 OrderFlow is a made-up order-management business. It is **not an application**: each demo borrows its nouns and scenario from it, so the demos read as one story without sharing code (see [ADR 0001](docs/adr/0001-standalone-demos-instead-of-one-app.md) and [`GLOSSARY.md`](GLOSSARY.md)). The areas below show which demo takes its scenario from where.
 
 - **Catalogue:** products and prices. Read-heavy, which gives a home to caching (#20), the read side of CQRS (#6) and Specification (#14).
-- **Ordering:** place, confirm and cancel orders. This is the core aggregate with invariants (#11), domain events (#12) and the main vertical slices (#9).
+- **Ordering:** place, confirm and cancel orders. This is the core aggregate with invariants (#11), domain events (#12), the main vertical slices (#9) and the order's lifecycle (#22).
 - **Inventory:** stock levels reserved by orders. Concurrent updates give a home to optimistic concurrency (#15).
 - **Pricing & shipping rules:** rules that vary by customer type, country or weight. A home for Strategy (#3).
 - **Payments:** calls the fake external Payment API through an adapter (#5), with resilience (#18) and idempotency keys (#17).
-- **Notifications:** consumes `OrderPlaced` integration events from RabbitMQ (#19), published through the outbox (#16) and handled idempotently (#17).
+- **Notifications:** consumes `OrderPlaced` integration events from RabbitMQ (#19), published through the outbox (#16) and handled idempotently (#17). A message that always fails goes to a dead-letter queue (#21), and a background queue sends the confirmation emails (#23).
 
 Each demo models only the slice of OrderFlow its pattern needs.
 
@@ -144,6 +145,9 @@ Each demo models only the slice of OrderFlow its pattern needs.
 | 18 | Resilience | Fault injection makes the payment API fail transiently. Without resilience the order fails; with it, the order succeeds. Under sustained failure the circuit opens and the app fails fast. |
 | 19 | Pub/Sub | The notification consumer reacts to `OrderPlaced` without Ordering knowing it exists. Adding a second subscriber needs no change in Ordering. |
 | 20 | Cache-aside | Repeated catalogue reads hit the database once. Updating a product invalidates the cached entry. |
+| 21 | Dead-letter queue | A message that always fails waits in front of a good one. The naive consumer keeps putting it back, so the good message is never handled. With a retry limit and a dead-letter queue, the bad message is set aside and the good one gets through. |
+| 22 | State machine | A shipped order is cancelled. The naive order allows it, because its cancel method forgets to check the status. With one table of allowed moves, the cancel is refused and the order stays shipped. |
+| 23 | Background queue | The app stops while confirmation emails are still waiting. The naive version starts each email with `Task.Run` and loses them; with a hosted worker and a bounded queue, the host waits until every email is sent. |
 
 The "without the pattern" half of a proof uses a **naive version**: the same feature written the obvious way, *without* the pattern, so the test can show the problem the pattern solves. For example, `NaiveReserveStock` reads the stock, subtracts one and saves with no version check, so two parallel orders oversell. The naive version is deliberately not wrong-looking; it is what most people would write first. It lives only in the demo's test project (see section 10.1), never in the demo's main code. The term is defined in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -157,6 +161,7 @@ The "without the pattern" half of a proof uses a **naive version**: the same fea
 | **M3 Domain & data** | #11 Aggregate & value objects → #12 Domain events → #14 Specification → #13 Repository vs DbContext → #6 CQRS → #15 Optimistic concurrency | None at first, then Postgres via Testcontainers | Same |
 | **M4 Integration & reliability** | #20 Cache-aside → #18 Resilience → #19 Pub/Sub → #16 Outbox → #17 Idempotency | In-memory, fake API, then RabbitMQ and Postgres | Same |
 | **M5 Interview pack** | Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md` (one page, all 20), consolidate the question bank | – | No |
+| **M6 More senior patterns** | Three patterns added after the first 20 ([ADR 0008](docs/adr/0008-three-more-patterns-after-the-first-20.md)): #22 State machine → #23 Background queue → #21 Dead-letter queue | None at first, then RabbitMQ via Testcontainers | Same as M2 to M4 |
 | **Later: Architect track** | Separate brief and plan | – | Own kick-off |
 
 Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md), ordered so infrastructure grows gradually: the first eleven demos need no containers. Within a milestone, each demo builds on the *idea* of the one before (for example #19 Pub/Sub → #16 Outbox → #17 Idempotency).
@@ -183,7 +188,7 @@ Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-se
 /dotnet-senior-patterns.md   Pattern list with learning links
 /CLAUDE.md                   Conventions for Claude sessions
 /docs/ROADMAP.md             Milestones, status, links to issues
-/docs/patterns/              One interview note per pattern (01-…md to 20-…md), plus 00-prerequisites.md for the junior patterns and _TEMPLATE.md
+/docs/patterns/              One interview note per pattern (01-…md to 23-…md), plus 00-prerequisites.md for the junior patterns and _TEMPLATE.md
 /GLOSSARY.md                 Project terms: demo, proof test, pattern note, OrderFlow
 /docs/adr/                   Architecture decision records (ADRs), including decisions that change this brief
 /demos/NN-name/              One standalone demo per pattern: a class library (or Minimal API) plus its xUnit test project
@@ -196,7 +201,7 @@ Demos share no code; small types are copied on purpose.
 
 ```
 demos/15-optimistic-concurrency/
-  README.md                         At most ~8 lines: what it shows, how to run it, links
+  README.md                         Quick memo, what it shows, how to run it, links, diagrams
   OptimisticConcurrency/            Class library, or a Minimal API for HTTP-edge patterns
   OptimisticConcurrency.Tests/      xUnit v3
     ProofTests.cs                   The proof
@@ -212,7 +217,8 @@ demos/15-optimistic-concurrency/
 - **Naive version:** in the test project's `Naive/` folder, with type names starting with `Naive`.
 - **Other tests:** only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
 - **`// PATTERN:` comments** mark the one to three lines where the pattern actually happens, and say *why*. Searching the repo for `PATTERN:` lists them all.
-- **README:** one line on what the demo shows, the run command (`dotnet test --project demos/15-optimistic-concurrency/OptimisticConcurrency.Tests`; the Testing Platform needs `--project`), and links to the pattern note, the guide row and the proof test. No explanation; the note does that.
+- **README:** no line limit. In this order: a quick memo (the essence of the pattern and the one rule to remember), what the demo shows (naive against correct), the run command (`dotnet test --project demos/15-optimistic-concurrency/OptimisticConcurrency.Tests`; the Testing Platform needs `--project`), links to the pattern note, the guide row and the proof test, then Mermaid diagrams. Trade-offs and interview questions stay in the note.
+  *Note (2026-12-31): the README was a few lines with no explanation; now it may explain the pattern, as [demo 01's](demos/01-dependency-injection/README.md) does. Existing demos may keep their short README ([ADR 0009](docs/adr/0009-demo-readmes-may-explain-the-pattern.md)).*
 
 ### 10.2 Build and CI (decided at the kick-off, 2026-12-02)
 
@@ -224,7 +230,7 @@ demos/15-optimistic-concurrency/
   *Note (2026-12-03): GitHub Free has no branch protection on private repos, so CI is not a required check ([ADR 0003](docs/adr/0003-ci-is-advisory-no-required-check.md)).*
 - ~~The Action's install PR from `/install-github-app` is edited **before it is merged** to add the section 11 guards, so they are live from the first run. Acceptance includes: an `@claude` comment on a `wayfinder:` issue starts no run.~~
   *Note (2026-12-03): the Action is not installed; issues are built in local sessions ([ADR 0004](docs/adr/0004-local-sessions-instead-of-the-claude-action.md)).*
-- The README has one paragraph on what the repo is, links (guide first, then the roadmap, this brief, the prerequisites note and `docs/WORKING-WITH-CLAUDE.md`), the prerequisites, how to run everything and one demo, and a 20-row demo table with a status column.
+- The README has one paragraph on what the repo is, links (guide first, then the roadmap, this brief, the prerequisites note and `docs/WORKING-WITH-CLAUDE.md`), the prerequisites, how to run everything and one demo, and a 23-row demo table with a status column.
 
 ## 11. Way of working
 
@@ -277,7 +283,8 @@ Merging without understanding defeats the purpose. Before merging each PR:
 - Don't add libraries that hide the pattern being taught; hand-roll it, and mention the library in the notes.
 - Don't add Azure, cloud services or front-end code.
 - Keep the naive version in the demo's test project (`Naive/` folder, `Naive…` type names), never in its main code.
-- Follow the demo layout in section 10.1: `ProofTests` with a Without_/With_ pair, `// PATTERN:` comments on the key lines, and a README of at most ~8 lines.
+- Follow the demo layout in section 10.1: `ProofTests` with a Without_/With_ pair, `// PATTERN:` comments on the key lines, and a README in the shape given there.
+  *Note (2026-12-31): the README no longer has a line limit ([ADR 0009](docs/adr/0009-demo-readmes-may-explain-the-pattern.md)).*
 - Demos share no code. Don't add a shared library to remove copied types.
 - If a decision in this brief has to change, add a short ADR in `docs/adr/` and update the brief.
 - The root build files (`global.json`, `Directory.Build.props`, `Directory.Packages.props`) are the one thing demos share. They hold settings, never code.

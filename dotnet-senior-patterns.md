@@ -1,4 +1,4 @@
-# The 20 Most Important Senior C# / .NET Business-Solution Patterns
+# The 23 Most Important Senior C# / .NET Business-Solution Patterns
 
 *Learning index · compiled 2026-12-01 · scope: line-of-business APIs, back offices, e-commerce, SaaS*
 
@@ -21,9 +21,11 @@ No official ranking exists, so this is a consensus built by hand. A pattern made
 
 Patterns marked **⚠ contested** have strong agreement that you must *know* them but open debate on *how much* to use them. Understanding that debate is part of the senior skill.
 
+*Note (2026-12-31): patterns 21 to 23 were added later, to close gaps the first 20 demos left open ([ADR 0008](docs/adr/0008-three-more-patterns-after-the-first-20.md)). Each sits in the table of its category, so the numbers there are not in one sequence.*
+
 ---
 
-## Senior level: the 20 patterns
+## Senior level: the 23 patterns
 
 ### A. Composition and configuration
 
@@ -54,6 +56,7 @@ Patterns marked **⚠ contested** have strong agreement that you must *know* the
 | 13 | **Repository + Unit of Work** ⚠ contested | A collection-like interface for loading and saving aggregates, with one transaction per unit of work. EF Core's `DbContext`/`DbSet` already implement both. | Use repositories for aggregate roots in a rich domain, or when you need to hide persistence. Use `DbContext` directly for simple slices and queries. Avoid generic `IRepository<T>` wrappers. | [MS e-book: Persistence layer design](https://learn.microsoft.com/en-us/dotnet/standard/microservices-architecture/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design) · [Milan Jovanović: Repository pattern (for)](https://milanjovanovic.tech/blog/repository-pattern-csharp) · [Gunnar Peipman: No need for repositories (against)](https://dev.to/gpeipman/no-need-for-repositories-and-unit-of-work-with-entity-framework-core-48mh) |
 | 14 | **Specification** | Encapsulate a query rule (filter, includes, ordering, paging) as a reusable, testable object. | The same query logic is repeated across handlers, or you want named business queries without a bloated repository. | [Ardalis.Specification (GitHub)](https://github.com/ardalis/Specification) |
 | 15 | **Optimistic concurrency** | A version column (`rowversion`/concurrency token) detects when two users edit the same record. The loser gets `DbUpdateConcurrencyException` and the API returns 409. | Any record more than one user or process can edit: stock levels, balances, approvals. It is the business-correctness bug most often missed below senior level. | [MS Docs: EF Core concurrency conflicts](https://learn.microsoft.com/en-us/ef/core/saving/concurrency) |
+| 22 | **State machine (order lifecycle)** | One table lists every allowed move from one status to the next, and the entity refuses any other. The status has a private setter, so nothing can skip the table. | Any record with a life cycle: orders, invoices, approvals, support tickets. It replaces status checks spread over methods, where one forgotten check lets a shipped order be cancelled. Use the GoF State pattern (a class per state) when behaviour differs per state, not only the allowed moves. | [Refactoring.Guru: State](https://refactoring.guru/design-patterns/state) · [Stateless (GitHub)](https://github.com/dotnet-state-machine/stateless) |
 
 ### D. Integration and reliability
 
@@ -64,6 +67,8 @@ Patterns marked **⚠ contested** have strong agreement that you must *know* the
 | 18 | **Retry + Circuit Breaker + Timeout (resilience)** | Retry transient faults with backoff, stop calling a failing dependency (circuit breaker), and bound every call with a timeout. In .NET: `Microsoft.Extensions.Http.Resilience` (Polly v8), via `AddStandardResilienceHandler()`. | Every outbound HTTP, database or broker call. Retrying non-idempotent operations is dangerous, so pair this with #17. `Microsoft.Extensions.Http.Polly` is deprecated. | [MS Docs: HTTP resilience](https://learn.microsoft.com/dotnet/core/resilience/http-resilience) · [Azure: Retry](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry) · [Azure: Circuit Breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) |
 | 19 | **Publish/Subscribe with integration events** | Publishers emit events to a broker (Azure Service Bus, RabbitMQ). Subscribers react without the publisher knowing them. | Decouple modules or services when the caller doesn't need an immediate answer: notifications, downstream updates, reporting feeds. | [Azure: Publisher-Subscriber](https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber) · [MS e-book: Integration events](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/multi-container-microservice-net-applications/integration-event-based-microservice-communications) |
 | 20 | **Cache-Aside** | Read from the cache, and on a miss load from the database and populate the cache. In .NET 9+, `HybridCache` combines in-memory and distributed caching and adds stampede protection. | Read-heavy, slow-changing data such as catalogues, reference data and permissions. The senior decisions are invalidation, TTLs and accepting staleness. | [Azure: Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [MS Docs: HybridCache](https://learn.microsoft.com/aspnet/core/performance/caching/hybrid) |
+| 21 | **Dead-letter queue and retry limit** | Count the failed attempts at a message and, after a limit, move it to a separate queue instead of trying it again. The messages behind it get through. | Every message consumer: sooner or later a message arrives that can never succeed. Someone must watch the dead-letter queue, fix the cause and replay. A replay delivers the message again, so pair this with #17. | [RabbitMQ: Dead letter exchanges](https://www.rabbitmq.com/docs/dlx) · [RabbitMQ: Poison message handling](https://www.rabbitmq.com/docs/quorum-queues#poison-message-handling) · [Enterprise Integration Patterns: Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html) |
+| 23 | **Background queue** | A request puts slow work on a bounded in-memory queue and returns. A hosted worker (`BackgroundService` reading a `Channel<T>`) does the work and empties the queue before the app stops. | Slow work the caller doesn't wait for, such as a confirmation email. It replaces `_ = Task.Run(...)`, which the host doesn't know about. The queue lives in memory, so a crash loses it: work that must survive needs an outbox (#16) or a broker (#19). | [MS Docs: Hosted services](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services) · [MS Docs: Channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) · [Azure: Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) |
 
 ---
 
@@ -108,8 +113,8 @@ Here the patterns are about **trade-offs across systems and teams**: consistency
 
 1. **Composition first (1–5).** Everything else is wired through DI and options.
 2. **Flow (6–10).** Build one feature as a vertical slice with a handler, Result, validation pipeline and global error handling.
-3. **Domain and data (11–15).** Give that feature a real aggregate, a domain event and concurrency protection.
-4. **Reliability (16–20).** Publish an integration event through an outbox, consume it idempotently, call an external API with resilience, and cache a read.
+3. **Domain and data (11–15, 22).** Give that feature a real aggregate, a domain event, concurrency protection and a table of allowed status moves.
+4. **Reliability (16–21, 23).** Publish an integration event through an outbox, consume it idempotently, set aside a message that always fails, call an external API with resilience, cache a read, and move slow work to a background queue.
 5. **Then the architect layer.** Split the app into a modular monolith before considering microservices.
 
 ## Background sources for the consensus

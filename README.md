@@ -1,6 +1,6 @@
 # Senior .NET Solution Patterns
 
-A learning repo for the 20 most common senior C# / .NET business-solution patterns. Each pattern gets a small, standalone demo in `demos/NN-name/`, a proof test that shows the problem without the pattern and the fix with it, a one-page pattern note, and rows in a problem-first decision guide. All examples use the same small order-processing domain (OrderFlow), and everything runs locally and in CI.
+A learning repo for the 23 most common senior C# / .NET business-solution patterns. Each pattern gets a small, standalone demo in `demos/NN-name/`, a proof test that shows the problem without the pattern and the fix with it, a one-page pattern note, and rows in a problem-first decision guide. All examples use the same small order-processing domain (OrderFlow), and everything runs locally and in CI.
 
 ## Start here
 
@@ -59,5 +59,8 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #18 | Resilience | `demos/18-resilience/` | done |
 | #19 | Pub/Sub | `demos/19-pub-sub/` | done |
 | #20 | Cache-aside | `demos/20-cache-aside/` | done |
+| #21 | Dead-letter queue | `demos/21-dead-letter-queue/` | not started |
+| #22 | State machine | `demos/22-state-machine/` | not started |
+| #23 | Background queue | `demos/23-background-queue/` | not started |
 
 The folder names for 06–14 and 16–20 are proposals that each demo's issue confirms.

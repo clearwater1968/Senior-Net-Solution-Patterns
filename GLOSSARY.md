@@ -1,6 +1,6 @@
 # Senior .NET Patterns
 
-A learning repository with one small, self-contained demo for each of the 20 senior .NET patterns, all set in a shared made-up business.
+A learning repository with one small, self-contained demo for each of the 23 senior .NET patterns, all set in a shared made-up business.
 
 ## Language
 
