@@ -85,6 +85,10 @@
     <Project Path="demos/20-cache-aside/CacheAside.Tests/CacheAside.Tests.csproj" />
     <Project Path="demos/20-cache-aside/CacheAside/CacheAside.csproj" />
   </Folder>
+  <Folder Name="/demos/21-dead-letter-queue/">
+    <Project Path="demos/21-dead-letter-queue/DeadLetterQueue.Tests/DeadLetterQueue.Tests.csproj" />
+    <Project Path="demos/21-dead-letter-queue/DeadLetterQueue/DeadLetterQueue.csproj" />
+  </Folder>
   <Folder Name="/demos/22-state-machine/">
     <Project Path="demos/22-state-machine/StateMachine.Tests/StateMachine.Tests.csproj" />
     <Project Path="demos/22-state-machine/StateMachine/StateMachine.csproj" />
