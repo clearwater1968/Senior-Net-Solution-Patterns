@@ -31,7 +31,7 @@ Run: `dotnet test --project demos/22-state-machine/StateMachine.Tests`
 
 ## Diagrams
 
-Green is a status the order may end in, and red is the mistake.
+Red is the status that a forgotten check lets every order reach. Green is a status where the order's life ends.
 
 ### Without a state machine
 
