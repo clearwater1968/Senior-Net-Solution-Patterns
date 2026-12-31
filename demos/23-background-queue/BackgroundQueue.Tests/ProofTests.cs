@@ -28,7 +28,7 @@ public class ProofTests
         for (var i = 0; i < 3; i++)
             await _sender.NextStartedAsync(Ct).WaitAsync(Limit, Ct);
 
-        // The sender is still held, and the host stops anyway. In a real app the process ends here.
+        // The proof: the sender is still held, and StopAsync finishes anyway. In a real app the process ends here.
         var sentWhenStopped = await StopAsync(host).WaitAsync(Limit, Ct);
 
         Assert.Empty(sentWhenStopped);
@@ -89,9 +89,11 @@ public class ProofTests
         _sender.FailFor = refused;
         _sender.Release();
         Assert.Equal(refused, await _sender.NextStartedAsync(Ct).WaitAsync(Limit, Ct));
+
+        // If the failure had ended the worker's loop, this second send would never begin.
         Assert.Equal(accepted, await _sender.NextStartedAsync(Ct).WaitAsync(Limit, Ct));
 
-        // Stopping waits for the worker. It would throw here if the failure had escaped from ExecuteAsync.
+        // Stopping waits for the worker, so the list is complete.
         var sentWhenStopped = await StopAsync(host).WaitAsync(Limit, Ct);
 
         Assert.Equal([accepted], sentWhenStopped);

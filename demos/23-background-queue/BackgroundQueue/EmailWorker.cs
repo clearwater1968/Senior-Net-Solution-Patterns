@@ -7,7 +7,7 @@ public class EmailWorker(EmailQueue queue, IEmailSender sender, ILogger<EmailWor
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // stoppingToken is not used on purpose. It fires when the host begins to stop, which is exactly when
+        // stoppingToken is not used on purpose. It fires when the host stops this worker, which is exactly when
         // the emails still in the queue have to go out. The loop ends when the queue is completed and empty.
         await foreach (var orderId in queue.ReadAllAsync())
         {

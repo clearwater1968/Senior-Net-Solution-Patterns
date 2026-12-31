@@ -82,12 +82,11 @@ sequenceDiagram
 
 ## Why doesn't the worker use `stoppingToken`?
 
-Because it would lose emails. The queue sample on [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/extensions/queue-service) loops with `while (!stoppingToken.IsCancellationRequested)` and passes the token to the work, but the token fires when the shutdown begins, which is exactly when the waiting emails have to go out. Changing `EmailWorker` gives this for the same three orders (the demo doesn't include these variants):
+Because the emails still in the queue would be at risk. The token fires [when the worker's `StopAsync` is called](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services#backgroundservice-base-class), which is exactly when they have to go out. The [queue sample on Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/extensions/queue-service) uses the token in both places below, which suits work that may be dropped. The demo doesn't include these variants.
 
-| The worker | Emails sent | Why |
-|---|---|---|
-| ignores `stoppingToken` (the demo) | 3 | the loop ends when the queue is closed and empty |
-| leaves the loop when `stoppingToken` has fired | 1 | the email being sent goes out, and the two in the queue are left behind |
-| passes `stoppingToken` to `SendAsync` | 0 | the email being sent is cancelled, and so is each one after it |
+| Where the token is used | What happens to the waiting emails |
+|---|---|
+| `while (!stoppingToken.IsCancellationRequested)` around the reads | the email being sent goes out, then the loop ends and the rest stay in the queue |
+| `SendAsync(orderId, stoppingToken)` | a sender that honours the token gives up the email it is sending, and each later one gets a token that has already fired |
 
-Use the token when the work may be dropped, such as refreshing a cache. The price of ignoring it is a slower shutdown, and the [host's timeout](../../docs/patterns/23-background-queue.md#trade-offs) still sets the limit.
+To see the second one, pass `stoppingToken` to `SendAsync` in `EmailWorker`: the shutdown test fails. What ignoring the token costs is in the [note](../../docs/patterns/23-background-queue.md#trade-offs).

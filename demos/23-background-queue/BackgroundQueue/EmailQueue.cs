@@ -13,6 +13,7 @@ public class EmailQueue(int capacity)
     // Ends once the queue is completed and empty, not before.
     public IAsyncEnumerable<Guid> ReadAllAsync() => _channel.Reader.ReadAllAsync();
 
-    // No new emails from here on; the ones already queued can still be read.
-    public void Complete() => _channel.Writer.Complete();
+    // No new emails from here on; the ones already queued can still be read. TryComplete, because a host can be
+    // stopped twice, and Writer.Complete() throws the second time.
+    public void Complete() => _channel.Writer.TryComplete();
 }
