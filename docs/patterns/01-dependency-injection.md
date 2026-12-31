@@ -27,7 +27,7 @@ services.BuildServiceProvider(validating);     // a captive dependency throws he
 - Validation costs some startup time, which is why it is off by default outside Development. Turn it on in tests (or in all environments) so the check still runs in CI.
 
 ## When NOT to use it
-- A singleton that really needs scoped work (a background `IHostedService`) should not take the scoped service in its constructor: inject `IServiceScopeFactory` and create a scope per unit of work. For EF Core, `IDbContextFactory<T>` (available since EF Core 5) creates a fresh context per unit of work without a scope.
+- A singleton that really needs scoped work (a background `IHostedService`, like the worker in [#23](23-background-queue.md) once it needs a `DbContext`) should not take the scoped service in its constructor: inject `IServiceScopeFactory` and create a scope per unit of work. For EF Core, `IDbContextFactory<T>` (available since EF Core 5) creates a fresh context per unit of work without a scope.
 - Value objects and small pure helpers don't need the container: `new` them up.
 - Keyed services (.NET 8+) and factory registrations solve "which implementation" questions, not lifetime ones; reach for them only when one interface has several implementations.
 

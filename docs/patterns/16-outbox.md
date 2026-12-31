@@ -34,7 +34,7 @@ foreach (var message in pending)
 - **At least once, never exactly once.** A crash between publishing and saving `ProcessedAt` publishes the event again on the next pass. Consumers must be idempotent, keyed on `MessageId` (pattern #17).
 - **Latency.** Subscribers hear about the order one relay interval later, not at once.
 - **One relay here.** Two relays running the same query would both publish every row. Concurrent relays claim rows with `SELECT … FOR UPDATE SKIP LOCKED`, so each row goes to one of them ([PostgreSQL: the locking clause](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)).
-- **A table to look after.** Processed rows pile up and need a clean-up job. A failed publish stops the pass, so a row that can never be published blocks the rows behind it: a real relay needs a retry limit and an alert.
+- **A table to look after.** Processed rows pile up and need a clean-up job. A failed publish stops the pass, so a row that can never be published blocks the rows behind it: a real relay needs a retry limit, a "failed" status and an alert, the same idea as a dead-letter queue ([#21](21-dead-letter-queue.md)).
 
 ## When NOT to use it
 - The change and the side effect live in one database and one process: a domain event (#12) handled in the same transaction is enough.

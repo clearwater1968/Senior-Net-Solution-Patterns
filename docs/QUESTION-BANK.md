@@ -105,6 +105,14 @@ Questions keep their number from the note. If a number is missing here, that que
 - **4.** [Why `xmin` on Postgres?](patterns/15-optimistic-concurrency.md#interview-questions)
 - **5.** [What do you return to the client?](patterns/15-optimistic-concurrency.md#interview-questions)
 
+### State machine (#22)
+
+- **1.** [How do you stop a shipped order from being cancelled?](patterns/22-state-machine.md#interview-questions)
+- **2.** [Why is that better than an `if` in `Cancel()`?](patterns/22-state-machine.md#interview-questions)
+- **3.** [When would you use the GoF State pattern instead?](patterns/22-state-machine.md#interview-questions)
+- **4.** [The table allows both moves and two users act at once. What happens?](patterns/22-state-machine.md#interview-questions)
+- **5.** [What should the API return for a refused move?](patterns/22-state-machine.md#interview-questions)
+
 ## Integration & reliability
 
 ### Adapter (#5)
@@ -142,6 +150,22 @@ Questions keep their number from the note. If a number is missing here, that que
 - **3.** [Does the outbox give exactly-once delivery?](patterns/16-outbox.md#interview-questions)
 - **4.** [How do you run more than one relay?](patterns/16-outbox.md#interview-questions)
 - **5.** [Polling relay or CDC?](patterns/16-outbox.md#interview-questions)
+
+### Dead-letter queue (#21)
+
+- **1.** [What is a poison message?](patterns/21-dead-letter-queue.md#interview-questions)
+- **2.** [`basic.reject` or `basic.nack`?](patterns/21-dead-letter-queue.md#interview-questions)
+- **3.** [What do you do with a message in the dead-letter queue?](patterns/21-dead-letter-queue.md#interview-questions)
+- **4.** [Retry or dead-letter?](patterns/21-dead-letter-queue.md#interview-questions)
+- **5.** [A quorum queue has no dead-letter queue. What happens to a poison message?](patterns/21-dead-letter-queue.md#interview-questions)
+
+### Background queue (#23)
+
+- **1.** [What is wrong with `_ = Task.Run(...)` in a request?](patterns/23-background-queue.md#interview-questions)
+- **2.** [Why does your worker ignore `stoppingToken`?](patterns/23-background-queue.md#interview-questions)
+- **3.** [What happens to the queue in a crash?](patterns/23-background-queue.md#interview-questions)
+- **4.** [Why a bounded queue?](patterns/23-background-queue.md#interview-questions)
+- **5.** [What happens when `ExecuteAsync` throws?](patterns/23-background-queue.md#interview-questions)
 
 ## Performance
 
