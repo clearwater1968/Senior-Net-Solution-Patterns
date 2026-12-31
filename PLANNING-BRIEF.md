@@ -145,9 +145,9 @@ Each demo models only the slice of OrderFlow its pattern needs.
 | 18 | Resilience | Fault injection makes the payment API fail transiently. Without resilience the order fails; with it, the order succeeds. Under sustained failure the circuit opens and the app fails fast. |
 | 19 | Pub/Sub | The notification consumer reacts to `OrderPlaced` without Ordering knowing it exists. Adding a second subscriber needs no change in Ordering. |
 | 20 | Cache-aside | Repeated catalogue reads hit the database once. Updating a product invalidates the cached entry. |
-| 21 | Dead-letter queue | A message that always fails waits in front of a good one. The naive consumer keeps putting it back, so the good message is never handled. With a retry limit and a dead-letter queue, the bad message is set aside and the good one gets through. |
+| 21 | Dead-letter queue | A message that always fails waits in front of a good one. The naive consumer puts it back every time, so it is retried without end. With a retry limit and a dead-letter queue, the bad message is set aside and the good one gets through. |
 | 22 | State machine | A shipped order is cancelled. The naive order allows it, because its cancel method forgets to check the status. With one table of allowed moves, the cancel is refused and the order stays shipped. |
-| 23 | Background queue | The app stops while confirmation emails are still waiting. The naive version starts each email with `Task.Run` and loses them; with a hosted worker and a bounded queue, the host waits until every email is sent. |
+| 23 | Background queue | The app stops while confirmation emails are still waiting. The naive version starts each email with `Task.Run` and loses them; with a hosted worker and a bounded queue, the host waits for them, up to its shutdown timeout. |
 
 The "without the pattern" half of a proof uses a **naive version**: the same feature written the obvious way, *without* the pattern, so the test can show the problem the pattern solves. For example, `NaiveReserveStock` reads the stock, subtracts one and saves with no version check, so two parallel orders oversell. The naive version is deliberately not wrong-looking; it is what most people would write first. It lives only in the demo's test project (see section 10.1), never in the demo's main code. The term is defined in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -165,6 +165,7 @@ The "without the pattern" half of a proof uses a **naive version**: the same fea
 | **Later: Architect track** | Separate brief and plan | – | Own kick-off |
 
 Milestones follow the four categories of [`dotnet-senior-patterns.md`](dotnet-senior-patterns.md), ordered so infrastructure grows gradually: the first eleven demos need no containers. Within a milestone, each demo builds on the *idea* of the one before (for example #19 Pub/Sub → #16 Outbox → #17 Idempotency).
+*Note (2026-12-31): M6 is the exception. It fills gaps in two of the categories, so its three demos don't build on each other ([ADR 0008](docs/adr/0008-three-more-patterns-after-the-first-20.md)).*
 
 **The order is a recommendation, not a dependency chain** (decided at the kick-off, 2026-12-02). Only M0 must come first. Demos share no code, so any demo can be pulled forward, for example before an interview. Issues are still written one milestone at a time. Demo folders keep their **pattern number** (`demos/15-optimistic-concurrency/`), not their build position, so they match `docs/patterns/15-…` and the guide.
 
@@ -217,7 +218,7 @@ demos/15-optimistic-concurrency/
 - **Naive version:** in the test project's `Naive/` folder, with type names starting with `Naive`.
 - **Other tests:** only the proof tests, plus a few extra tests where the pattern has variants (for example one per strategy in #3).
 - **`// PATTERN:` comments** mark the one to three lines where the pattern actually happens, and say *why*. Searching the repo for `PATTERN:` lists them all.
-- **README:** no line limit. In this order: a quick memo (the essence of the pattern and the one rule to remember), what the demo shows (naive against correct), the run command (`dotnet test --project demos/15-optimistic-concurrency/OptimisticConcurrency.Tests`; the Testing Platform needs `--project`), links to the pattern note, the guide row and the proof test, then Mermaid diagrams. Trade-offs and interview questions stay in the note.
+- **README:** no line limit. In this order: a quick memo (the essence of the pattern and the one rule to remember), what the demo shows (naive against correct), the run command (`dotnet test --project demos/15-optimistic-concurrency/OptimisticConcurrency.Tests`; the Testing Platform needs `--project`), links to the pattern note, the guide row and the proof test, then Mermaid diagrams, and a further section only for a question the reader is likely to ask next. The pattern's trade-offs and interview questions stay in the note.
   *Note (2026-12-31): the README was a few lines with no explanation; now it may explain the pattern, as [demo 01's](demos/01-dependency-injection/README.md) does. Existing demos may keep their short README ([ADR 0009](docs/adr/0009-demo-readmes-may-explain-the-pattern.md)).*
 
 ### 10.2 Build and CI (decided at the kick-off, 2026-12-02)

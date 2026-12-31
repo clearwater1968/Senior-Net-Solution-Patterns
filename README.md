@@ -63,4 +63,4 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #22 | State machine | `demos/22-state-machine/` | not started |
 | #23 | Background queue | `demos/23-background-queue/` | not started |
 
-The folder names for 06–14 and 16–20 are proposals that each demo's issue confirms.
+The folder names for 21–23 are proposals that each demo's issue confirms.
