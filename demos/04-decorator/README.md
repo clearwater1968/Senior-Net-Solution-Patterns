@@ -13,7 +13,7 @@ All five show the [`ef-core/`](ef-core/) example. The caller is any controller o
 
 ### Sequence: without the decorator
 
-Every request goes to the database, though the price never changes.
+Every request goes to the database, though the price never changes: three requests, three queries.
 
 ```mermaid
 sequenceDiagram
@@ -25,13 +25,12 @@ sequenceDiagram
 
     loop Each of 3 requests (a new scope every time)
         Caller->>+Catalogue: GetPrice("SKU-001")
-        Catalogue->>+Db: Products.Where(...).SingleAsync()
+        Catalogue->>+Db: Products.Where(...).Select(...).SingleAsync()
         Db->>+Sql: SELECT Price
         Sql-->>-Db: 12.50
         Db-->>-Catalogue: 12.50
         Catalogue-->>-Caller: 12.50
     end
-    Note over Caller,Sql: 3 requests, 3 queries
 ```
 
 ### Sequence: with the decorator
@@ -61,7 +60,7 @@ sequenceDiagram
         Decorator->>+Cache: look up the price (added)
         Cache-->>-Decorator: miss
         Decorator->>+Catalogue: GetPrice("SKU-001") (passed on)
-        Catalogue->>+Db: Products.Where(...).SingleAsync()
+        Catalogue->>+Db: Products.Where(...).Select(...).SingleAsync()
         Db->>+Sql: SELECT Price
         Sql-->>-Db: 12.50
         Db-->>-Catalogue: 12.50
@@ -125,7 +124,7 @@ flowchart TB
 
 ### Architecture
 
-Who depends on whom, and the lifetime of each part.
+Who calls whom at runtime, and the lifetime of each part.
 
 ```mermaid
 flowchart TB
@@ -154,7 +153,7 @@ flowchart TB
 
 ### Classes
 
-`CachingProductCatalogue` both implements `IProductCatalogue` and wraps one: that pair of arrows is the decorator pattern. It has no arrow to `EfProductCatalogue`, because only the registration connects the two.
+`CachingProductCatalogue` both implements `IProductCatalogue` and wraps one: that pair of arrows is the decorator pattern. It has no arrow to `EfProductCatalogue`: the code knows only the interface, and the registration connects the two.
 
 ```mermaid
 classDiagram
@@ -189,5 +188,5 @@ classDiagram
     CachingProductCatalogue o--> IProductCatalogue : wraps (inner)
     CachingProductCatalogue --> IMemoryCache : caches in
     EfProductCatalogue --> CatalogueDbContext : queries
-    CatalogueDbContext --> Product : Products
+    CatalogueDbContext --> "*" Product : Products
 ```

@@ -1,3 +1,4 @@
+// Copied from demos/06-cqrs, trimmed: keyed by SKU, with only the price.
 namespace DecoratorEfCore;
 
 public sealed class Product(string sku, decimal price)

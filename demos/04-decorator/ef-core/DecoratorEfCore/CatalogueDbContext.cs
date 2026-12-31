@@ -1,3 +1,4 @@
+// Copied from demos/06-cqrs, plus the key: EF Core does not recognise Sku as one by its name.
 using Microsoft.EntityFrameworkCore;
 
 namespace DecoratorEfCore;

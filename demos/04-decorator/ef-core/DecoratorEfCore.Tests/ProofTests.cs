@@ -22,7 +22,7 @@ public class ProofTests : IAsyncLifetime
     [Fact]
     public async Task Without_decorator_every_request_queries_the_database()
     {
-        // The demo's wiring with the decorator taken out: the catalogue itself is the IProductCatalogue.
+        // The demo's wiring, but a later registration wins: the catalogue itself is the IProductCatalogue.
         await using var provider = BuildProvider(services =>
             services.AddScoped<IProductCatalogue, EfProductCatalogue>());
 
@@ -67,7 +67,7 @@ public class ProofTests : IAsyncLifetime
             options.LogTo(_sql.Add, [RelationalEventId.CommandExecuted], LogLevel.Information));
         overrides?.Invoke(services);
 
-        // validateScopes: making the decorator a singleton again would throw here instead of quietly keeping one DbContext.
+        // validateScopes: making the decorator a singleton would throw here instead of quietly keeping one DbContext.
         return services.BuildServiceProvider(validateScopes: true);
     }
 

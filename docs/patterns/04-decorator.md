@@ -35,14 +35,14 @@ services.AddSingleton<IProductCatalogue>(sp => new CachingProductCatalogue(sp.Ge
 
 ## Trade-offs
 - The lifetime matters: a cache must outlive the lookups it serves. If it lives in the decorator, the decorator must be a singleton; a transient one starts empty on every resolve and saves nothing. If the inner service is scoped, move the cache out into a singleton and make the decorator scoped.
-- A cached price can be out of date. The in-memory example keeps it until restart; the EF Core one for at most five minutes.
+- A cached price can be out of date. The in-memory example keeps it until restart; the EF Core one for at most five minutes, because an absolute expiration caps how long an entry is served ([Learn](https://learn.microsoft.com/aspnet/core/performance/caching/memory)).
 - Hand-wired decoration is a factory per decorator. [Scrutor](https://github.com/khellang/Scrutor)'s `services.Decorate<IProductCatalogue, CachingProductCatalogue>()` replaces the existing registration with the wrapped one and keeps its lifetime, at the cost of a package and less visible wiring.
 - Stacked decorators (caching around logging around retry) are hard to follow when debugging, and their order changes behaviour.
 - `GetOrAdd` may call the inner catalogue more than once if two orders miss the same SKU at the same moment; it never caches a failed lookup. `IMemoryCache.GetOrCreateAsync` isn't atomic either ([Learn](https://learn.microsoft.com/aspnet/core/performance/caching/memory)).
 
 ## When NOT to use it
 - The behaviour applies to every handler in the app (validation, logging of each request): a mediator pipeline (#7) or middleware does that once, instead of one decorator per interface.
-- A changed price must show at once, or servers must share the cache: that is cache-aside (#20), which removes the entry on a write. The decorator here only sees reads.
+- A changed price must show at once: that is cache-aside (#20), which removes the entry on a write. The decorator here only sees reads. Servers that must share a cache need a distributed one ([#20](20-cache-aside.md#trade-offs)).
 - Calls to an `HttpClient`: use a `DelegatingHandler` (added with `AddHttpMessageHandler`), which is the decorator pattern built into the HTTP pipeline.
 
 ## Junior vs senior vs architect view

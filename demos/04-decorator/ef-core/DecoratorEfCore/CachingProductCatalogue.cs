@@ -6,7 +6,7 @@ namespace DecoratorEfCore;
 // injected IMemoryCache and not in this class, so the decorator itself can be created anew for every scope.
 public class CachingProductCatalogue(IProductCatalogue inner, IMemoryCache cache) : IProductCatalogue
 {
-    // PATTERN: a hit returns the cached price; only a miss calls the wrapped catalogue, so the database is asked once per product.
+    // PATTERN: a hit returns the cached price; only a miss calls the wrapped catalogue, so the database is asked once per product until the entry expires.
     public Task<decimal> GetPrice(string sku, CancellationToken ct = default) =>
         cache.GetOrCreateAsync($"catalogue:price:{sku}", entry =>
         {
