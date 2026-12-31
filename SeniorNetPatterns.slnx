@@ -89,4 +89,8 @@
     <Project Path="demos/22-state-machine/StateMachine.Tests/StateMachine.Tests.csproj" />
     <Project Path="demos/22-state-machine/StateMachine/StateMachine.csproj" />
   </Folder>
+  <Folder Name="/demos/23-background-queue/">
+    <Project Path="demos/23-background-queue/BackgroundQueue.Tests/BackgroundQueue.Tests.csproj" />
+    <Project Path="demos/23-background-queue/BackgroundQueue/BackgroundQueue.csproj" />
+  </Folder>
 </Solution>
