@@ -1,6 +1,6 @@
 # Roadmap
 
-Where the project stands. The reasons behind every decision are in [`PLANNING-BRIEF.md`](../PLANNING-BRIEF.md) (milestones: section 9). Pattern numbers (#1–#20) refer to [`dotnet-senior-patterns.md`](../dotnet-senior-patterns.md). Terms such as *demo*, *proof test*, *naive version* and *pattern note* are defined in [`GLOSSARY.md`](../GLOSSARY.md).
+Where the project stands. The reasons behind every decision are in [`PLANNING-BRIEF.md`](../PLANNING-BRIEF.md) (milestones: section 9). Pattern numbers (#1–#23) refer to [`dotnet-senior-patterns.md`](../dotnet-senior-patterns.md). Terms such as *demo*, *proof test*, *naive version* and *pattern note* are defined in [`GLOSSARY.md`](../GLOSSARY.md).
 
 Each milestone is also a [GitHub milestone](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/milestones); every issue is assigned to one.
 
@@ -78,6 +78,16 @@ No new patterns. Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md`
 | Guide polish: [`PATTERN-GUIDE.md`](../PATTERN-GUIDE.md) | [#112](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/112) | done |
 | Cheat sheet: [`docs/INTERVIEW-CHEATSHEET.md`](INTERVIEW-CHEATSHEET.md) | [#113](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/113) | done |
 | Question bank: [`docs/QUESTION-BANK.md`](QUESTION-BANK.md) | [#114](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/114) | done |
+
+## M6 More senior patterns
+
+Infrastructure: none at first, then RabbitMQ via Testcontainers. Three patterns added after the first 20 ([ADR 0008](adr/0008-three-more-patterns-after-the-first-20.md)). Issues written after M5 was done.
+
+| # | Pattern | Issue | Status |
+|---|---|---|---|
+| #22 | State machine | [#125](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/125) | not started |
+| #23 | Background queue | [#126](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/126) | not started |
+| #21 | Dead-letter queue | [#127](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/127) | not started |
 
 ## Later: Architect track
 
