@@ -4,6 +4,8 @@ New to design patterns? Start with the seven junior patterns in the [prerequisit
 
 Find what you're seeing, then follow the link. Each pattern has a **note** (rehearse it), a **demo** (the code) and a **proof** (the test that shows it matters). They cover the pattern's main case, so a row's exact symptom or fix may appear only in the note.
 
+Found your pattern? Rehearse it with the one-page [cheat sheet](docs/INTERVIEW-CHEATSHEET.md) and the [question bank](docs/QUESTION-BANK.md).
+
 **Sections:** [Configuration & wiring](#configuration--wiring) · [Request flow & errors](#request-flow--errors) · [Business rules & data](#business-rules--data) · [Integration & reliability](#integration--reliability) · [Performance](#performance) · [When NOT to](#when-not-to)
 
 ## Configuration & wiring
