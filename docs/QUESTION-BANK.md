@@ -1,7 +1,7 @@
 # Question bank
 
-Answer each question aloud, then follow its link to check yourself: the model answers in the notes are the reference.
-The numbers are the note's own, so a gap means that question is listed under another pattern, marked "also in".
+Answer each question aloud, then follow its link to check yourself against the model answer in the pattern note.
+Questions keep their number from the note. If a number is missing here, that question is listed under another pattern, after "also in".
 
 ## Configuration & wiring
 
