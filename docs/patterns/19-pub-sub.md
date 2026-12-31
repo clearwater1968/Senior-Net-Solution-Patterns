@@ -32,7 +32,7 @@ await channel.BasicConsumeAsync(queue.QueueName, autoAck: false, consumer, ct);
 ## Trade-offs
 - **At-least-once, so duplicates.** With manual acks, a message whose consumer dies before acking is delivered again ([Consumer acknowledgements and publisher confirms](https://www.rabbitmq.com/docs/confirms)). Every handler must cope with seeing the same `MessageId` twice: the idempotent consumer, pattern #17.
 - **A publish can be lost.** The demo leaves publisher confirms off, so a finished `BasicPublishAsync` doesn't mean the broker has the message (same page). Worse, a real Ordering saves the order and then publishes: a crash in between loses the event for an order that exists. Pattern #16, the outbox, closes that gap. Confirms are a per-channel option in v7 ([tutorial 7](https://www.rabbitmq.com/tutorials/tutorial-seven-dotnet)).
-- **Eventual consistency and harder debugging.** Inventory reserves stock some time after the order is placed, maybe never if its handler keeps failing. Following one order means following messages across services; correlation IDs and tracing become essential.
+- **Eventual consistency and harder debugging.** Inventory reserves stock some time after the order is placed, maybe never if its handler keeps failing: a dead-letter queue ([#21](21-dead-letter-queue.md)) sets such a message aside. Following one order means following messages across services; correlation IDs and tracing become essential.
 - **A contract to version.** `OrderPlaced` is now a public contract: renaming a field breaks subscribers you may not know about. Add fields; don't rename or remove them.
 
 ## When NOT to use it

@@ -11,7 +11,7 @@ An `Order` with public setters, a public `List<OrderLine>` and an `int Quantity`
 ## How it looks in .NET
 - **Value objects:** `Quantity` and `Money` are `readonly record struct`s with a validating constructor. `record` gives [value equality](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record#value-equality): `new Money(10m, "EUR") == new Money(10m, "EUR")` is `true`, with no `Equals` to write. `Money` also refuses to add two currencies.
 - **Aggregate root:** `Order` keeps its lines in a private list, shows them as `IReadOnlyList<OrderLine>`, and changes them only through `AddLine(...)` and `Confirm()`. `Total` sums the lines' `Money`.
-- **Broken rule:** `AddLine` after `Confirm()` throws `DomainException` with the code `order-already-confirmed`.
+- **Broken rule:** `AddLine` after `Confirm()` throws `DomainException` with the code `order-already-confirmed`. That guards the order's data; which status may follow which is a state machine's job ([#22](22-state-machine.md)).
 - **The bridge:** `OrderService.AddLine` catches `DomainException` and returns `Result<Order>.Failure` with a Conflict-kind `Error`, so callers get #8's result style. `Result.cs` is copied from `demos/08-result`.
 - `// PATTERN:` lines: the guard in `Quantity`'s constructor, the confirmed check in `Order.AddLine`, and the `catch` in `OrderService`.
 

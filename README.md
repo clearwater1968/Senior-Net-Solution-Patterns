@@ -5,7 +5,7 @@ A learning repo for the 23 most common senior C# / .NET business-solution patter
 ## Start here
 
 - [`PATTERN-GUIDE.md`](PATTERN-GUIDE.md): start from a symptom, find the pattern that fixes it.
-- [`docs/INTERVIEW-CHEATSHEET.md`](docs/INTERVIEW-CHEATSHEET.md): all 20 patterns on one page, for the last ten minutes before an interview.
+- [`docs/INTERVIEW-CHEATSHEET.md`](docs/INTERVIEW-CHEATSHEET.md): all 23 patterns on one page, for the last ten minutes before an interview.
 - [`docs/QUESTION-BANK.md`](docs/QUESTION-BANK.md): every interview question from the pattern notes, each linking to its answer.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): milestones, build order and status.
 - [`PLANNING-BRIEF.md`](PLANNING-BRIEF.md): what the project is and why it is built this way.
@@ -59,8 +59,6 @@ The status matches [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | #18 | Resilience | `demos/18-resilience/` | done |
 | #19 | Pub/Sub | `demos/19-pub-sub/` | done |
 | #20 | Cache-aside | `demos/20-cache-aside/` | done |
-| #21 | Dead-letter queue | `demos/21-dead-letter-queue/` | not started |
-| #22 | State machine | `demos/22-state-machine/` | not started |
-| #23 | Background queue | `demos/23-background-queue/` | not started |
-
-The folder names for 21–23 are proposals that each demo's issue confirms.
+| #21 | Dead-letter queue | `demos/21-dead-letter-queue/` | done |
+| #22 | State machine | `demos/22-state-machine/` | done |
+| #23 | Background queue | `demos/23-background-queue/` | done |

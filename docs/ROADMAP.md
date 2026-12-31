@@ -85,9 +85,9 @@ Infrastructure: none at first, then RabbitMQ via Testcontainers. Three patterns 
 
 | # | Pattern | Issue | Status |
 |---|---|---|---|
-| #22 | State machine | [#125](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/125) | not started |
-| #23 | Background queue | [#126](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/126) | not started |
-| #21 | Dead-letter queue | [#127](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/127) | not started |
+| #22 | State machine | [#125](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/125) | done |
+| #23 | Background queue | [#126](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/126) | done |
+| #21 | Dead-letter queue | [#127](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/127) | done |
 
 ## Later: Architect track
 

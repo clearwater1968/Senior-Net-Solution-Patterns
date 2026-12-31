@@ -1,6 +1,6 @@
 # Interview cheat sheet
 
-All 20 patterns, for the last ten minutes before an interview. Each name links to the pattern's note, which has the detail.
+All 23 patterns, for the last ten minutes before an interview. Each name links to the pattern's note, which has the detail.
 
 ## A. Composition and configuration
 
@@ -31,6 +31,7 @@ All 20 patterns, for the last ten minutes before an interview. Each name links t
 | [Repository vs DbContext (#13)](patterns/13-repository-vs-dbcontext.md) | Load whole aggregates in one place | Forgotten `Include` | Extra layer | Simple CRUD |
 | [Specification (#14)](patterns/14-specification.md) | One business rule as one expression | Rule copies drift | Must fit SQL | One query only |
 | [Optimistic concurrency (#15)](patterns/15-optimistic-concurrency.md) | Save checks version; the loser fails | Last item oversold | 409s to handle | Only one writer |
+| [State machine (#22)](patterns/22-state-machine.md) | One table lists every allowed move | Cancel after ship | Generic `Apply` | One simple rule |
 
 ## D. Integration and reliability
 
@@ -41,6 +42,8 @@ All 20 patterns, for the last ten minutes before an interview. Each name links t
 | [Resilience (#18)](patterns/18-resilience.md) | Time out, retry, then break the circuit | Blip fails an order | Duplicate calls | Keyless POST retry |
 | [Pub/Sub (#19)](patterns/19-pub-sub.md) | Publish once, one queue per subscriber | Ordering calls all | Harder to debug | Answer needed now |
 | [Cache-aside (#20)](patterns/20-cache-aside.md) | Read cache first, remove entry on write | Repeated queries | Stale until TTL | Never-stale data |
+| [Dead-letter queue (#21)](patterns/21-dead-letter-queue.md) | Move a message aside after N failures | Bad message blocks | Queue to watch | Strict sequence |
+| [Background queue (#23)](patterns/23-background-queue.md) | Hosted worker drains a bounded queue | Restart loses email | Crash loses it | Must never be lost |
 
 **Before these:** the seven junior patterns, in the [prerequisites note](patterns/00-prerequisites.md).
 
