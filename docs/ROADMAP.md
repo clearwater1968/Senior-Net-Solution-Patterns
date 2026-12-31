@@ -73,6 +73,12 @@ Infrastructure: in-memory, a fake API, then RabbitMQ and Postgres. Issues writte
 
 No new patterns. Polish `PATTERN-GUIDE.md`, write `docs/INTERVIEW-CHEATSHEET.md` (one page, all 20) and consolidate the question bank. Issues written at the end of the previous milestone.
 
+| Work | Issue | Status |
+|---|---|---|
+| Guide polish: [`PATTERN-GUIDE.md`](../PATTERN-GUIDE.md) | [#112](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/112) | done |
+| Cheat sheet: [`docs/INTERVIEW-CHEATSHEET.md`](INTERVIEW-CHEATSHEET.md) | [#113](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/113) | done |
+| Question bank: [`docs/QUESTION-BANK.md`](QUESTION-BANK.md) | [#114](https://github.com/clearwater1968/Senior-Net-Solution-Patterns/issues/114) | done |
+
 ## Later: Architect track
 
 Separate brief, plan and kick-off (modular monolith, extracting a service, saga, strangler fig, and so on). Not a GitHub milestone yet.

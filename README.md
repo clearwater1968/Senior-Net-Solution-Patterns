@@ -5,6 +5,8 @@ A learning repo for the 20 most common senior C# / .NET business-solution patter
 ## Start here
 
 - [`PATTERN-GUIDE.md`](PATTERN-GUIDE.md): start from a symptom, find the pattern that fixes it.
+- [`docs/INTERVIEW-CHEATSHEET.md`](docs/INTERVIEW-CHEATSHEET.md): all 20 patterns on one page, for the last ten minutes before an interview.
+- [`docs/QUESTION-BANK.md`](docs/QUESTION-BANK.md): every interview question from the pattern notes, each linking to its answer.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): milestones, build order and status.
 - [`PLANNING-BRIEF.md`](PLANNING-BRIEF.md): what the project is and why it is built this way.
 - [`docs/patterns/00-prerequisites.md`](docs/patterns/00-prerequisites.md): the junior patterns the demos assume.
