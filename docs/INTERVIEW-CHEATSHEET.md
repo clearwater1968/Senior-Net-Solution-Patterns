@@ -10,7 +10,7 @@ All 20 patterns, for the last ten minutes before an interview. Each name links t
 | [Options (#2)](patterns/02-options.md) | Typed settings, validated at startup | Config fails late | Bad value stops app | Same in every env |
 | [Strategy (#3)](patterns/03-strategy.md) | One class per rule, picked at runtime | Mispriced new type | More types | Few, stable variants |
 | [Decorator (#4)](patterns/04-decorator.md) | Same-interface wrapper adds behaviour | Caching in pricing | Cache lifetime | All handlers need it |
-| [Adapter (#5)](patterns/05-adapter.md) | Own interface, one class per vendor | Vendor types inside | A class per vendor | Only our own code |
+| [Adapter (#5)](patterns/05-adapter.md) | Own interface, one class per vendor | Vendor types leak | A class per vendor | Only our own code |
 
 ## B. Application flow and structure
 
