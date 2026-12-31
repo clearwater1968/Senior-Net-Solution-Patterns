@@ -12,9 +12,14 @@
     <Project Path="demos/03-strategy/Strategy.Tests/Strategy.Tests.csproj" />
     <Project Path="demos/03-strategy/Strategy/Strategy.csproj" />
   </Folder>
-  <Folder Name="/demos/04-decorator/">
-    <Project Path="demos/04-decorator/Decorator.Tests/Decorator.Tests.csproj" />
-    <Project Path="demos/04-decorator/Decorator/Decorator.csproj" />
+  <Folder Name="/demos/04-decorator/" />
+  <Folder Name="/demos/04-decorator/in-memory/">
+    <Project Path="demos/04-decorator/in-memory/Decorator.Tests/Decorator.Tests.csproj" />
+    <Project Path="demos/04-decorator/in-memory/Decorator/Decorator.csproj" />
+  </Folder>
+  <Folder Name="/demos/04-decorator/ef-core/">
+    <Project Path="demos/04-decorator/ef-core/DecoratorEfCore.Tests/DecoratorEfCore.Tests.csproj" />
+    <Project Path="demos/04-decorator/ef-core/DecoratorEfCore/DecoratorEfCore.csproj" />
   </Folder>
   <Folder Name="/demos/05-adapter/">
     <Project Path="demos/05-adapter/Adapter.Tests/Adapter.Tests.csproj" />
